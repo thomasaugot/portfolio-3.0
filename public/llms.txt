@@ -1,0 +1,54 @@
+# Thomas Augot
+
+> Freelance full-stack developer based in Fuerteventura, Canary Islands, Spain (UTC+0). Builds custom web apps, websites and mobile apps end to end, from design to the server, for clients in the Canary Islands, mainland Spain, France and the rest of Europe. Works in Spanish, French and English. Replies within 24 hours.
+
+Originally from Nantes, France, living in Spain for six years. Four years of professional development with React, Next.js and Node. Works full time at Galaga Agency and takes selected freelance projects alongside. Writes all the code himself.
+
+## Services
+
+- Web apps, end to end: custom Next.js and React applications with auth, dashboards, payments and real-time data.
+- Backend and infrastructure: Node and PostgreSQL APIs, Supabase (including self-hosted), Firebase, Docker, CI/CD.
+- Mobile apps for iOS and Android: React Native and Expo, offline mode, native modules, store releases.
+- Performance, SEO and analytics: Core Web Vitals, technical SEO, structured data, GA4 and GTM.
+- Headless CMS: Sanity and Payload CMS, so non-technical teams can publish on their own.
+- 3D and scroll-driven websites: GSAP, Three.js, WebGL, frame-sequence scrolling.
+- Domains, DNS and SSL: registration, DNS, certificates, redirects, email routing.
+- AI integration: LLMs, RAG, agents and chat interfaces inside a product.
+
+## How he works
+
+- Discovery call (30 minutes), then a written proposal with a fixed price paid by milestone.
+- Work is visible on a staging URL while it is built.
+- Code, hosting, domain and database are in the client's own accounts from day one. No lock-in.
+- Documentation and a warranty period after launch.
+- Invoices from the Canary Islands: 7% IGIC for island clients instead of 21% IVA, no IGIC for businesses on the mainland or elsewhere in Europe.
+- Usually available to start within one to two weeks.
+
+## Selected work
+
+- [Binter Canarias: field operations platform](https://helloimtom.dev/en/work/binter-montajes-app)
+- [Gran Canaria Frontón King: world championship site and live event PWA](https://helloimtom.dev/en/work/fronton-king)
+- [Materia Prima: editorial magazine on a headless CMS](https://helloimtom.dev/en/work/materia-prima)
+- [Dos x Dos Grupo Imagen: corporate website and admin panel](https://helloimtom.dev/en/work/dosxdosgrupoimagen-web)
+- [Dos x Dos Grupo Imagen: app for installation teams](https://helloimtom.dev/en/work/dosxdos-montadores-app)
+- [Energía Solar Canarias: solar plant monitoring CRM](https://helloimtom.dev/en/work/energia-solar-canarias)
+- [Galaga Agency: website](https://helloimtom.dev/en/work/galaga-agency-website)
+- [Galaga Agency: time-clock system](https://helloimtom.dev/en/work/reloj-laboral-galaga)
+- [ARECO España: website](https://helloimtom.dev/en/work/areco-web)
+- [Charpente Menuiserie Durand: website](https://helloimtom.dev/en/work/charpente-menuiserie-durand)
+- [Phoenix on the Beach: CrossFit competition website](https://helloimtom.dev/en/work/phoenix-on-the-beach)
+- [Halden: scroll-driven 3D concept site](https://helloimtom.dev/en/work/halden)
+- [Cinder: scroll-driven restaurant concept site](https://helloimtom.dev/en/work/cinder)
+
+## What people say
+
+- "Thomas integrated offline mode, iOS support, and BLE communication on our mobile app, then led the Supabase migration that replaced Bubble.io and cut our costs significantly." Armand Petit, CTO, Osly Solutions
+- "Thomas stood out not only for his technical expertise but also for his eagerness to help others." Kayla Kenney, Front End Developer, Frigate Global
+
+## Contact
+
+- Website: https://helloimtom.dev (English), https://helloimtom.dev/es (Spanish), https://helloimtom.dev/fr (French)
+- Email: thomas.augot@gmail.com
+- Book a call: https://calendly.com/thomas_augot
+- LinkedIn: https://www.linkedin.com/in/thomas-augot/
+- GitHub: https://github.com/thomasaugot
