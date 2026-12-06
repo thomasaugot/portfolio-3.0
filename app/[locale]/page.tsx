@@ -1,7 +1,6 @@
 import { HomePageClient } from "@/components/pages/home/HomePageClient"
 import { getAllPosts } from "@/lib/blog"
 import type { Locale } from "@/lib/seo"
-import { FaqJsonLd } from "@/components/seo/FaqJsonLd"
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -13,10 +12,5 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     readingMin: p.readingMin,
   }))
 
-  return (
-    <>
-      <FaqJsonLd locale={safe} />
-      <HomePageClient latestPosts={latestPosts} />
-    </>
-  )
+  return <HomePageClient latestPosts={latestPosts} />
 }

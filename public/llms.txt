@@ -14,6 +14,7 @@ Originally from Nantes, France, living in Spain for six years. Four years of pro
 - 3D and scroll-driven websites: GSAP, Three.js, WebGL, frame-sequence scrolling.
 - Domains, DNS and SSL: registration, DNS, certificates, redirects, email routing.
 - AI integration: LLMs, RAG, agents and chat interfaces inside a product.
+- Brand activations and QR experiences: event apps and live-event PWAs, QR codes that open content, games or offers, with scan tracking and dashboards.
 
 ## How he works
 
