@@ -1,39 +1,49 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useTranslations } from "next-intl"
 import { useAppReadyContext } from "@/contexts/AppReadyContext"
 
-const LINES = [
-  { type: "prompt", text: "ls what-i-build/" },
-  { type: "ok", text: "websites      # your team edits texts and photos itself ✓" },
-  { type: "ok", text: "web-apps      # customers book, pay, log in ✓" },
-  { type: "ok", text: "mobile-apps   # iPhone + Android, one codebase ✓" },
-  { type: "ok", text: "the-rest      # servers, domains, email, SEO ✓" },
-  { type: "blank", text: "" },
-  { type: "prompt", text: "cat how-it-works.json" },
-  { type: "key", text: "{" },
-  { type: "pair", key: "  \"first_call\"", value: " \"30 min, no pitch deck\"," },
-  { type: "pair", key: "  \"price\"", value: " \"fixed, in writing, from €1,500\"," },
-  { type: "pair", key: "  \"build\"", value: " \"you follow it on a private link\"," },
-  { type: "pair", key: "  \"yours\"", value: " [\"code\", \"domain\", \"hosting\"]" },
-  { type: "key", text: "}" },
-  { type: "blank", text: "" },
-  { type: "prompt", text: "status" },
-  { type: "out", text: "open for projects · reply < 24h" },
-  { type: "blank", text: "" },
-]
+interface TerminalCopy {
+  aria: string
+  ls: string
+  items: string[]
+  cat: string
+  pairs: { k: string; v: string }[]
+  status_cmd: string
+  status: string
+}
+
+type Line = { type: "prompt" | "ok" | "key" | "out" | "blank"; text: string } | { type: "pair"; key: string; value: string }
+
+const BLANK: Line = { type: "blank", text: "" }
 
 const IDLE_CMDS = ["git status", "npm run build", "docker compose ps", "git log --oneline -3", "npx tsc --noEmit"]
 
 export function HomeTerminal() {
   const { loaderGone } = useAppReadyContext()
+  const copy = useTranslations("home.hero").raw("terminal") as TerminalCopy
+  const LINES: Line[] = [
+    { type: "prompt", text: copy.ls },
+    ...copy.items.map((text): Line => ({ type: "ok", text })),
+    BLANK,
+    { type: "prompt", text: copy.cat },
+    { type: "key", text: "{" },
+    ...copy.pairs.map((pair): Line => ({ type: "pair", key: `  "${pair.k}"`, value: ` ${pair.v}` })),
+    { type: "key", text: "}" },
+    BLANK,
+    { type: "prompt", text: copy.status_cmd },
+    { type: "out", text: copy.status },
+    BLANK,
+  ]
+  const total = LINES.length
   const [visibleCount, setVisibleCount] = useState(0)
   const [idle, setIdle] = useState("")
   const bodyRef = useRef<HTMLDivElement>(null)
 
   // Once the intro has played, the prompt occasionally types a command, pauses, and clears.
   useEffect(() => {
-    if (visibleCount < LINES.length) return
+    if (visibleCount < total) return
     let timer = 0, cancelled = false, n = 0
     const run = () => {
       const cmd = IDLE_CMDS[n++ % IDLE_CMDS.length]
@@ -49,7 +59,7 @@ export function HomeTerminal() {
     }
     timer = window.setTimeout(run, 6000)
     return () => { cancelled = true; window.clearTimeout(timer) }
-  }, [visibleCount])
+  }, [visibleCount, total])
 
   useEffect(() => {
     if (!loaderGone) return
@@ -57,13 +67,13 @@ export function HomeTerminal() {
     const interval = setInterval(() => {
       i++
       setVisibleCount(i)
-      if (i >= LINES.length) clearInterval(interval)
+      if (i >= total) clearInterval(interval)
       if (bodyRef.current) {
         bodyRef.current.scrollTop = bodyRef.current.scrollHeight
       }
     }, 80)
     return () => clearInterval(interval)
-  }, [loaderGone])
+  }, [loaderGone, total])
 
   return (
     <div
@@ -73,7 +83,7 @@ export function HomeTerminal() {
         "before:content-[''] before:absolute before:inset-0 before:pointer-events-none",
         "before:bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.012)_0_1px,transparent_1px_3px)]",
       ].join(" ")}
-      aria-label="Code terminal — decorative"
+      aria-label={copy.aria}
       role="img"
     >
       {/* Title bar */}
@@ -108,14 +118,13 @@ export function HomeTerminal() {
           )
           if (line.type === "pair") return (
             <div key={idx} className={`whitespace-pre min-h-[1.5em]${h}`}>
-              <span className="text-primary">{(line as { key: string; value: string }).key}</span>
+              <span className="text-primary">{line.key}</span>
               <span className="text-text-muted">:</span>
-              <span className="text-(--color-str)">{(line as { key: string; value: string }).value}</span>
+              <span className="text-(--color-str)">{line.value}</span>
             </div>
           )
           if (line.type === "ok") return <div key={idx} className={`whitespace-pre min-h-[1.5em] text-ok${h}`}>{line.text}</div>
           if (line.type === "key") return <div key={idx} className={`whitespace-pre min-h-[1.5em] text-primary${h}`}>{line.text}</div>
-          if (line.type === "str") return <div key={idx} className={`whitespace-pre min-h-[1.5em] text-(--color-str)${h}`}>{line.text}</div>
           return <div key={idx} className={`whitespace-pre min-h-[1.5em] text-text-muted${h}`}>{line.text}</div>
         })}
         <div className={`whitespace-pre min-h-[1.5em]${visibleCount >= LINES.length ? "" : " invisible"}`}>

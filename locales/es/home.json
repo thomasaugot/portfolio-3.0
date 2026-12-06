@@ -1,62 +1,93 @@
 {
   "hero": {
     "eyebrow": "[ Desarrollador full-stack freelance · Fuerteventura ]",
-    "h1a": "Construyo",
+    "h1a": "Desarrollo",
     "h1b": "apps web",
     "h1b2": "",
-    "h1c": "listas para producción",
+    "h1c": "sólidas,",
     "h1d": "rápido",
     "h1e": "y bien.",
-    "sub": "Hola, soy Thomas. Hago webs, aplicaciones web y apps móviles para negocios, incluidas webs con reservas y paneles que tu equipo edita solo. Cuatro años de React, Next.js y Node, programando frente al océano en Fuerteventura.",
-    "sub_short": "Hola, soy Thomas. Cuatro años de React, Next.js y Node, programando frente al océano en Fuerteventura.",
-    "cta1": "Iniciar un proyecto",
-    "cta2": "Ver proyectos"
+    "sub": "Hola, soy Thomas. Hago páginas web, aplicaciones y apps móviles para empresas: webs con reservas online, paneles que tu equipo gestiona sin ayuda. Llevo cuatro años trabajando con React, Next.js y Node, y programo frente al mar en Fuerteventura.",
+    "sub_short": "Hola, soy Thomas. Llevo cuatro años trabajando con React, Next.js y Node, y programo frente al mar en Fuerteventura.",
+    "cta1": "Empezar un proyecto",
+    "cta2": "Ver proyectos",
+    "terminal": {
+      "aria": "Terminal que enumera lo que hago y cómo funciona un proyecto",
+      "ls": "ls lo-que-hago/",
+      "items": [
+        "webs           # tu equipo cambia textos y fotos ✓",
+        "apps-web       # tus clientes reservan y pagan ✓",
+        "apps-moviles   # iPhone y Android, un solo código ✓",
+        "lo-demas       # servidores, dominios, correo, SEO ✓"
+      ],
+      "cat": "cat como-funciona.json",
+      "pairs": [
+        {
+          "k": "primera_llamada",
+          "v": "\"30 min, sin presentación comercial\","
+        },
+        {
+          "k": "precio",
+          "v": "\"cerrado, por escrito, desde 1.500 €\","
+        },
+        {
+          "k": "desarrollo",
+          "v": "\"lo sigues en un enlace privado\","
+        },
+        {
+          "k": "tuyo",
+          "v": "[\"código\", \"dominio\", \"hosting\"]"
+        }
+      ],
+      "status_cmd": "estado",
+      "status": "disponible · respuesta en menos de 24 h"
+    }
   },
-  "trusted_label": "Entregado para",
+  "trusted_label": "Han confiado en mí",
   "sections": {
     "services_meta": "[ SERVICIOS ]",
-    "services_title": "Lo que recibes cuando me contratas.",
+    "services_title": "Lo que puedo hacer por ti.",
     "showcase_meta": "[ EN MOVIMIENTO ]",
     "showcase_title": "Webs que se ven como una película.",
     "difference_meta": "[ POR QUÉ YO ]",
-    "difference_title": "La diferencia.",
+    "difference_title": "Lo que cambia conmigo.",
     "process_meta": "[ MÉTODO ]",
-    "process_title": "De « hablemos » a producción.",
+    "process_title": "De la primera llamada a la puesta en marcha.",
     "stack_meta": "[ STACK ]",
     "stack_title": "Las herramientas con las que trabajo cada día.",
     "work_meta": "[ PROYECTOS ]",
-    "work_title": "Cosas reales, en producción.",
+    "work_title": "Proyectos reales, funcionando.",
     "testimonials_meta": "[ OPINIONES ]",
-    "testimonials_title": "Lo que dicen las personas con las que he trabajado.",
+    "testimonials_title": "Lo que dicen quienes han trabajado conmigo.",
     "about_meta": "[ SOBRE MÍ ]",
-    "about_title": "Programador de oficio. Nómada el resto del tiempo.",
+    "about_title": "Programador de oficio. Viajero el resto del tiempo.",
     "faq_meta": "[ FAQ ]",
-    "faq_title": "Lo que la gente pregunta antes de empezar.",
+    "faq_title": "Lo que me suelen preguntar antes de empezar.",
     "contact_meta": "[ CONTACTO ]",
-    "contact_title": "¿Un proyecto, una pregunta? Escríbeme.",
+    "contact_title": "¿Tienes un proyecto o una duda? Escríbeme.",
     "difference_personal_meta": "[ QUIÉN SOY ]",
-    "difference_personal_title": "Un par de cosas sobre mí.",
+    "difference_personal_title": "Algo más sobre mí.",
     "activation_meta": "[ ACTIVACIÓN DE MARCA ]",
-    "activation_title": "Activaciones de marca que hacen entrar a la gente.",
+    "activation_title": "Activaciones de marca que llenan el local.",
     "montadores_meta": "[ APPS MÓVILES ]",
-    "montadores_title": "Apps móviles sincronizadas con tu CRM.",
+    "montadores_title": "Apps móviles conectadas a tu CRM.",
     "cms_meta": "[ GESTIÓN DE CONTENIDOS ]",
     "cms_title": "Tu web, en manos de tu equipo."
   },
   "showcase": {
-    "sub": "Webs guiadas por el scroll: una sola película continua que avanza mientras la gente hace scroll, con el contenido encima. Esto es Cinder, un concepto de smash burgers en Corralejo que creé para enseñar cómo se siente: la hamburguesa se monta sola, capa a capa, a medida que haces scroll.",
-    "caption": "Grabado de la web real. Tu scroll lo está moviendo.",
-    "cta_demo": "Prueba la demo en vivo",
-    "cta_case": "Cómo está hecho",
-    "concept": "Proyecto concepto. Cinder es un restaurante ficticio.",
+    "sub": "Webs que avanzan al ritmo del scroll: una sola película continua, con el contenido por encima. Esto es Cinder, un restaurante ficticio de smash burgers en Corralejo que hice para enseñar el resultado: la hamburguesa se monta sola, capa a capa, a medida que bajas por la página.",
+    "caption": "Grabado en la web real. La película avanza con tu scroll.",
+    "cta_demo": "Probar la demo",
+    "cta_case": "Ver cómo está hecho",
+    "concept": "Proyecto de demostración. Cinder es un restaurante ficticio.",
     "skip": "Saltar la película",
-    "canvas_label": "Una grabación de la web de Cinder al hacer scroll: dos carnes reciben el queso, cae el pan y la hamburguesa se monta con cada capa y su productor de la isla etiquetados"
+    "canvas_label": "Grabación de la web de Cinder al hacer scroll: el queso se funde sobre dos carnes, cae el pan y la hamburguesa se monta capa a capa, cada una etiquetada con su productor de la isla"
   },
   "services": [
     {
       "n": "S/01",
       "t": "Apps web a medida",
-      "d": "Una web donde tus clientes reservan, pagan o entran a su zona privada. Del diseño a producción: aplicaciones Next.js y React a medida, con auth, dashboards, pagos y tiempo real. Entregadas rápido, y limpias.",
+      "d": "Una web donde tus clientes reservan, pagan o entran en su área privada. Me encargo de todo, del diseño a la publicación: aplicaciones a medida con Next.js y React, con inicio de sesión, paneles, pagos y tiempo real. Entregadas rápido y bien hechas.",
       "tags": [
         "Next.js 16",
         "React 19",
@@ -67,8 +98,8 @@
     },
     {
       "n": "S/02",
-      "t": "Backend & infraestructura",
-      "d": "Lo que hace funcionar tu web por detrás: los datos, las cuentas de usuario y los servidores, para que no se caiga. APIs Node + Postgres, Supabase, Firebase, CI/CD, Docker, CDN/cache. Lo aburrido que no falla a las 3 a.m.",
+      "t": "Backend e infraestructura",
+      "d": "Todo lo que hace funcionar tu web por detrás: los datos, las cuentas de usuario y los servidores. Trabajo serio, que aguanta día y noche. API con Node y Postgres, Supabase, Firebase, CI/CD, Docker, CDN y caché.",
       "tags": [
         "Node.js",
         "Express",
@@ -80,8 +111,8 @@
     },
     {
       "n": "S/03",
-      "t": "Apps móviles (iOS · Android)",
-      "d": "Tu app en el móvil de tus clientes o de tu equipo, en App Store y Google Play, con una sola base de código para iOS y Android. Apps React Native multiplataforma, modo offline, módulos nativos, actualizaciones OTA.",
+      "t": "Apps móviles (iOS y Android)",
+      "d": "Tu app en el móvil de tus clientes o de tu equipo, en App Store y Google Play, con un solo código para iOS y Android. Apps con React Native, modo sin conexión, módulos nativos y actualizaciones sin pasar por las tiendas.",
       "tags": [
         "React Native",
         "Expo",
@@ -91,8 +122,8 @@
     },
     {
       "n": "S/04",
-      "t": "Rendimiento, SEO & analítica",
-      "d": "Que tu web cargue rápido y aparezca en Google cuando te buscan. Lighthouse 95+, Core Web Vitals en verde, SEO técnico, GA4 y GTM.",
+      "t": "Rendimiento, SEO y analítica",
+      "d": "Una web que carga rápido y que aparece en Google cuando te buscan. Lighthouse por encima de 95, Core Web Vitals en verde, SEO técnico, GA4 y GTM.",
       "tags": [
         "Core Web Vitals",
         "Schema",
@@ -102,8 +133,8 @@
     },
     {
       "n": "S/05",
-      "t": "CMS headless · Sanity · Payload",
-      "d": "Un panel para cambiar textos, fotos y precios tú mismo, sin llamar a nadie. Integraciones de Sanity Studio y Payload CMS para que equipos no técnicos publiquen sin romper el build. Modelos pensados para editores.",
+      "t": "CMS headless: Sanity, Payload",
+      "d": "Un panel para cambiar tú mismo textos, fotos y precios, sin llamar a nadie. Integro Sanity Studio o Payload CMS para que tu equipo publique sin miedo a romper nada, con modelos de contenido pensados para quien escribe.",
       "tags": [
         "Sanity",
         "Payload",
@@ -113,8 +144,8 @@
     },
     {
       "n": "S/06",
-      "t": "Webs 3D guiadas por el scroll",
-      "d": "Una web que se mueve como una película mientras la gente hace scroll. Imagen cinematográfica, secuencias de fotogramas, escenas Three.js y WebGL en vivo. Para los proyectos donde con que funcione no basta.",
+      "t": "Webs 3D animadas con el scroll",
+      "d": "Una web que avanza como una película a medida que bajas por la página. Imagen de cine, secuencias de fotogramas, escenas en Three.js y WebGL en tiempo real. Para los proyectos en los que no basta con que la web funcione.",
       "href": "#showcase",
       "tags": [
         "GSAP",
@@ -127,7 +158,7 @@
     {
       "n": "S/07",
       "t": "Dominios, DNS y SSL",
-      "d": "Tu dirección web y tu correo profesional, configurados y funcionando. Registro de dominios, DNS, certificados SSL, redirecciones, enrutamiento de email. Pasé un año en GoDaddy haciendo exactamente esto, así que lo conozco bien.",
+      "d": "Tu dirección web y tu correo profesional, configurados y funcionando. Registro de dominios, DNS, certificados SSL, redirecciones y correo. Estuve un año en GoDaddy haciendo exactamente esto, así que lo conozco bien.",
       "tags": [
         "DNS",
         "SSL/TLS",
@@ -138,7 +169,7 @@
     {
       "n": "S/08",
       "t": "Integración de IA",
-      "d": "Un asistente de chat o herramientas con IA dentro de tu web o tu producto, cuando de verdad aportan. LLMs, pipelines RAG, agentes IA, interfaces de chat: integrados o construidos desde cero. OpenAI, Gemini, LangChain.",
+      "d": "Un asistente de chat o herramientas de IA dentro de tu web o de tu producto, donde de verdad aportan algo. Modelos de lenguaje, RAG, agentes, interfaces de chat: integrados en lo que ya tienes o desarrollados desde cero. OpenAI, Gemini, LangChain.",
       "tags": [
         "OpenAI",
         "Gemini",
@@ -151,54 +182,54 @@
   "difference": [
     {
       "n": "D/01",
-      "t": "Un solo perfil, todo el stack",
-      "d": "Frontend, backend, base de datos, infraestructura, dominios y DNS, gestionados por una sola persona que ve el conjunto. Sin traspasos entre tres freelances, sin «esa parte no es mía»."
+      "t": "Una sola persona para todo el proyecto",
+      "d": "Frontend, backend, base de datos, infraestructura, dominios y DNS: lo lleva una sola persona, que ve el conjunto. Sin pasarse el trabajo entre tres freelances, sin «eso no es cosa mía»."
     },
     {
       "n": "D/02",
       "t": "Facturo desde Canarias",
-      "d": "Estoy dado de alta en Canarias, fuera del ámbito del IVA europeo. Si estás en las islas pagas un 7% de IGIC en lugar de un 21% de IVA, y las facturas a empresas de la Península o del resto de Europa van sin IGIC. Además, los costes en la isla son más bajos, y mis tarifas también."
+      "d": "Estoy dado de alta en Canarias, fuera del territorio del IVA europeo. Si estás en las islas pagas un 7 % de IGIC en lugar de un 21 % de IVA, y las facturas a empresas de la Península o del resto de Europa van sin IGIC. Además, vivir en la isla cuesta menos, y eso se nota en mis tarifas."
     },
     {
       "n": "D/03",
-      "t": "Transparencia total, sin trampas ocultas",
-      "d": "Alcance claro, precios claros, un progreso que ves mientras se construye. Sin desarrollo de caja negra, sin facturas sorpresa, sin un vago «ya casi está»."
+      "t": "Todo claro, sin sorpresas",
+      "d": "Alcance claro, precios claros y un avance que puedes ver en todo momento. Sin desarrollo a puerta cerrada, sin facturas inesperadas, sin un «ya casi está» que no termina nunca."
     },
     {
       "n": "D/04",
-      "t": "Eres dueño de todo, para siempre",
-      "d": "Tu código, tu hosting (el servidor donde vive la web), tu dominio y tu base de datos están en cuentas a tu nombre, no en las mías. Te creo incluso tu cuenta de GitHub, el lugar donde se guarda el código, para que sea tuyo de por vida. Si dejamos de trabajar juntos, te quedas el 100 % de tu producto, sin depender de mí."
+      "t": "Todo es tuyo, y lo sigue siendo",
+      "d": "Tu código, tu hosting (el servidor donde está la web), tu dominio y tu base de datos están en cuentas a tu nombre, no al mío. Te creo incluso la cuenta de GitHub, donde se guarda el código, para que sea tuyo. Si dejamos de trabajar juntos, te quedas con todo tu producto y no dependes de mí."
     }
   ],
   "process": [
     {
       "n": "01",
-      "t": "Llamada de descubrimiento",
-      "d": "30 minutos, sin presentación. Hablamos de necesidades, restricciones, bloqueos. Te digo si soy el adecuado.",
+      "t": "Primera llamada",
+      "d": "30 minutos, sin presentación comercial. Hablamos de lo que necesitas, de tus limitaciones y de lo que te está frenando. Te digo con franqueza si soy la persona adecuada.",
       "time": "30 min"
     },
     {
       "n": "02",
-      "t": "Propuesta y precio cerrado",
-      "d": "Webs desde 1.500 €. Tras la llamada de 30 minutos acordamos un precio cerrado, que se paga por hitos. Todo por escrito: alcance, hitos y lo que no incluye. Lo que se añada después se presupuesta por escrito antes de empezarlo.",
+      "t": "Presupuesto y precio cerrado",
+      "d": "Webs desde 1.500 €. Después de la llamada acordamos un precio cerrado, que se paga por fases. Todo queda por escrito: el alcance, las fases y lo que no está incluido. Cualquier cosa que se añada por el camino se presupuesta por escrito antes de empezarla.",
       "time": "Por escrito"
     },
     {
       "n": "03",
       "t": "Desarrollo",
-      "d": "El trabajo se sube a una URL de staging a medida que avanza, así que puedes seguirlo cuando quieras. Cada hito llega con la lista de lo que incluye: lo revisas, y lo que no corresponda a lo acordado se corrige sin coste. Textos y fotos: los aportas tú, o te ayudo a ordenarlos; redactar o fotografiar no va incluido, salvo que lo pactemos. La frecuencia de los puntos de seguimiento la fijamos juntos en el contrato.",
-      "time": "Por hito"
+      "d": "El trabajo se va publicando en una dirección de pruebas, así que puedes seguirlo cuando quieras. Cada fase se entrega con la lista de lo que incluye: la revisas, y lo que no se ajuste a lo acordado se corrige sin coste. Los textos y las fotos los pones tú, y te ayudo a ordenarlos; la redacción y la fotografía no están incluidas, salvo que lo acordemos. Cada cuánto hacemos seguimiento lo decidimos juntos en el contrato.",
+      "time": "Por fase"
     },
     {
       "n": "04",
-      "t": "Lanzamiento y entrega",
-      "d": "El lanzamiento se hace en cuentas a tu nombre, con el código en tu propio repositorio (tu espacio en GitHub) desde el primer día. Recibes la documentación: cómo está montado, cómo volver a publicarlo o restaurarlo, el manual del panel y la lista de cuentas y accesos.",
+      "t": "Publicación y entrega",
+      "d": "La web se publica en cuentas a tu nombre, con el código en tu propio repositorio (tu espacio en GitHub) desde el primer día. Te entrego la documentación: cómo está montada, cómo volver a publicarla o restaurarla, el manual del panel y la lista de cuentas y accesos.",
       "time": "Entrega"
     },
     {
       "n": "05",
       "t": "Garantía",
-      "d": "Tras el lanzamiento, cualquier defecto respecto a lo acordado se corrige sin coste durante una garantía cuya duración se fija en el contrato. El mantenimiento se acuerda aparte y por adelantado, solo si lo quieres. Nunca quedas atado a mí: el código, el hosting y el dominio son tuyos y cualquier otra persona puede retomarlos.",
+      "d": "Una vez publicada, cualquier fallo respecto a lo acordado se corrige sin coste durante un periodo de garantía cuya duración figura en el contrato. El mantenimiento se acuerda aparte y por adelantado, solo si lo quieres. Nunca quedas atado a mí: el código, el hosting y el dominio son tuyos, y cualquier otro desarrollador puede continuar el trabajo.",
       "time": "Según contrato"
     }
   ],
@@ -275,12 +306,12 @@
     {
       "n": "W/03",
       "client": "Materia Prima",
-      "tag": "Revista editorial + CMS headless",
+      "tag": "Revista digital con CMS headless",
       "type": "Full-stack · CMS",
       "year": "2026",
       "role": "Full-stack",
       "stack": "Next.js 16 · React 19 · Payload CMS v3 · SQLite · Lexical · Tailwind CSS 4 · GSAP · Lenis · MailerSend · Sharp · Docker",
-      "body": "Revista digital independiente de gastronomía lanzada desde cero. Payload CMS v3 embebido en Next.js 16 (un solo código, un solo contenedor) para que la redacción publique artículos, gestione categorías, etiquetas, colaboradoras y newsletter de forma autónoma. Optimización automática a WebP, tiempo de lectura calculado, editor Lexical con imágenes inline y embeds de YouTube, y cero coste de SaaS: self-hosted en VPS privado con volúmenes Docker persistentes.",
+      "body": "Una revista independiente de gastronomía, creada desde cero. Payload CMS v3 va integrado en Next.js 16 (un solo código, un solo contenedor): la redacción publica sus artículos y gestiona por su cuenta categorías, etiquetas, colaboradoras y newsletter. Imágenes convertidas a WebP de forma automática, tiempo de lectura calculado, editor Lexical con imágenes dentro del texto y vídeos de YouTube incrustados. Sin cuotas de ningún servicio: todo está alojado en un VPS privado, con volúmenes Docker persistentes.",
       "link": "Caso de estudio →",
       "slug": "materia-prima",
       "href": "https://materiaprimamagazine.com/",
@@ -289,12 +320,12 @@
     {
       "n": "W/04",
       "client": "Gran Canaria Frontón King",
-      "tag": "Web del Campeonato + PWA del evento en directo",
+      "tag": "Web del campeonato y PWA del evento en directo",
       "type": "Full-stack · PWA",
       "year": "2026",
       "role": "Full-stack",
       "stack": "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · next-intl · Supabase · PostgreSQL · Web Push · PWA · MapLibre · GSAP · Lenis · Vitest · Docker",
-      "body": "Dos productos para la última prueba del IBC World Tour de bodyboard en Gáldar. Una web de marketing en cinco idiomas (programa, riders, guía de viaje con mapa interactivo, inscripción) y una PWA que responde a \"¿hoy se compite?\" durante una ventana de catorce días: heats en directo sincronizados con SurfScores, motor de condiciones alimentado por previsiones de oleaje, notificaciones push, liga fantasy, retos QR, galería con moderación, áreas de rider y patrocinador con autenticación separada y un back office completo. Supabase autoalojado, Docker en un VPS privado.",
+      "body": "Dos productos para la última prueba del IBC World Tour de bodyboard, en Gáldar. Una web en cinco idiomas (programa, riders, guía de viaje con mapa interactivo, inscripción) y una PWA que responde a la pregunta «¿hoy se compite?» durante un periodo de espera de catorce días: mangas en directo sincronizadas con SurfScores, análisis de las condiciones a partir de la previsión de oleaje, notificaciones push, liga fantasy, retos con código QR, galería de fotos moderada, zonas para riders y patrocinadores con accesos separados y un panel de administración completo. Supabase autoalojado, Docker en un VPS privado.",
       "link": "Caso de estudio →",
       "slug": "fronton-king",
       "href": "https://frontonking.com",
@@ -304,12 +335,12 @@
     {
       "n": "W/05",
       "client": "Bea Miranda",
-      "tag": "Sitio editorial para periodista gastronómica",
-      "type": "Marketing site · Editorial",
+      "tag": "Web editorial para una periodista gastronómica",
+      "type": "Web corporativa · Editorial",
       "year": "2026",
       "role": "Full-stack",
       "stack": "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · GSAP · Lenis · React Hook Form · Nodemailer · Docker",
-      "body": "Sitio editorial a medida para periodista gastronómica formada en el Basque Culinary Center. Estética print-first con tipografía expresiva, animaciones discretas con GSAP y scroll suave Lenis. Centraliza trayectoria, publicaciones (Materia Prima, Cuadernos en Crudo) y un canal directo de contacto para patrocinios y colaboraciones, con cumplimiento legal completo (aviso legal, privacidad).",
+      "body": "Web a medida para una periodista gastronómica formada en el Basque Culinary Center. Una estética que viene de la prensa en papel, tipografía con carácter, animaciones discretas con GSAP y scroll suave con Lenis. Reúne su trayectoria, sus publicaciones (Materia Prima, Cuadernos en Crudo) y un contacto directo para patrocinios y colaboraciones, con todos los textos legales (aviso legal, política de privacidad).",
       "link": "beamiranda.es →",
       "slug": "bea-miranda",
       "href": "https://beamiranda.es"
@@ -317,12 +348,12 @@
     {
       "n": "W/05",
       "client": "Binter Canarias",
-      "tag": "Plataforma de operaciones de campo",
+      "tag": "Plataforma para el trabajo de campo",
       "type": "Full-stack · PWA",
       "year": "2026",
       "role": "Full-stack",
       "stack": "React 19 · TypeScript · Vite · Tailwind CSS 4 · Zustand · GSAP · Leaflet · Node.js · Express · PostgreSQL · Socket.io · JWT · PWA",
-      "body": "PWA full-stack construida para los equipos de instalación de Binter, para coordinar campañas publicitarias en Canarias. Check-ins en tiempo real, subida de fotos, reporte de incidencias y flujo de aprobación de tres niveles, con soporte offline mediante service worker Workbox.",
+      "body": "PWA completa para los equipos de montaje de Binter, pensada para coordinar las campañas publicitarias en Canarias. Registro de llegadas en tiempo real, subida de fotos, aviso de incidencias y aprobación en tres niveles. También funciona sin conexión, gracias a un service worker de Workbox.",
       "link": "Caso de estudio →",
       "slug": "binter-montajes-app",
       "featured": false
@@ -330,12 +361,12 @@
     {
       "n": "W/06",
       "client": "Dos × Dos Grupo Imagen",
-      "tag": "Sitio corporativo 2.0 + Panel de administración",
+      "tag": "Web corporativa 2.0 y panel de administración",
       "type": "Full-stack · CMS",
       "year": "2025",
       "role": "Full-stack",
       "stack": "Next.js 16 · TypeScript · Payload CMS 3 · SQLite · SCSS Modules · Zustand · GSAP · GA4 · Tag Manager",
-      "body": "Rediseño completo del sitio del estudio de diseño de lujo, con un panel admin a medida basado en un editor Lexical. El equipo ahora publica portafolio y blog de forma autónoma. Integración con Zoho CRM para gestión de leads, SEO técnico con esquemas JSON-LD y un panel Analytics personalizado.",
+      "body": "Rediseño completo de la web de este estudio de diseño de alta gama, con un panel de administración a medida construido sobre el editor Lexical. Ahora el equipo publica su portfolio y su blog sin depender de nadie. Integración con Zoho CRM para gestionar los contactos comerciales, SEO técnico con datos estructurados JSON-LD y un panel de estadísticas a medida.",
       "link": "dospordosgrupoimagen.com →",
       "slug": "dosxdosgrupoimagen-web",
       "href": "https://www.dospordosgrupoimagen.com/",
@@ -347,9 +378,9 @@
       "tag": "Montadores App: app nativa para técnicos de campo",
       "type": "React Native · iOS & Android",
       "year": "2026",
-      "role": "Líder móvil",
+      "role": "Responsable de móvil",
       "stack": "React Native · Expo · TypeScript · SQLite · MMKV · Google Maps · Zoho CRM · PHP REST API",
-      "body": "App nativa iOS y Android para equipos de instalación en campo. Cubre todo el flujo: rutas asignadas, llegadas validadas por GPS, captura de fotos y firma digital, reporte de incidencias y notificaciones push. Offline-first, con sincronización automática al recuperar conexión.",
+      "body": "App nativa para iOS y Android para los equipos de montaje. Cubre toda la jornada: rutas asignadas, llegadas validadas por GPS, fotos y firma digital, aviso de incidencias y notificaciones push. Funciona sin conexión y se sincroniza sola en cuanto vuelve la cobertura.",
       "link": "Caso de estudio →",
       "slug": "dosxdos-montadores-app",
       "featured": true
@@ -357,12 +388,12 @@
     {
       "n": "W/08",
       "client": "Energía Solar Canarias",
-      "tag": "CRM de monitorización de plantas solares",
+      "tag": "CRM para supervisar instalaciones solares",
       "type": "Plataforma full-stack · Móvil",
       "year": "2025",
       "role": "Front-end",
       "stack": "Next.js 14 · JavaScript · Tailwind CSS · Redux Toolkit · WebView · iOS/Android",
-      "body": "Plataforma unificada que consolida datos de Victron, SolarEdge y GoodWe en un único dashboard cliente: producción, consumo, estado de baterías y ahorros en un solo lugar. Combinada con un CRM admin para gestión de plantas y usuarios. Entregada como apps nativas iOS y Android vía WebView.",
+      "body": "Una plataforma que reúne los datos de Victron, SolarEdge y GoodWe en un único panel para el cliente: producción, consumo, estado de las baterías y ahorro, todo en el mismo sitio. Va acompañada de un CRM de administración para gestionar las instalaciones y los usuarios. Disponible también como app para iOS y Android, mediante WebView.",
       "link": "Caso de estudio →",
       "slug": "energia-solar-canarias",
       "href": "https://app.energiasolarcanarias.com/"
@@ -370,12 +401,12 @@
     {
       "n": "W/09",
       "client": "Galaga Agency",
-      "tag": "Sitio Galaga Agency 2.0",
-      "type": "Sitio de marketing · Three.js",
+      "tag": "Web de Galaga Agency 2.0",
+      "type": "Web corporativa · Three.js",
       "year": "2025",
       "role": "Full-stack",
       "stack": "Next.js 16 · TypeScript · Tailwind CSS · GSAP · Three.js · GA4 · Tag Manager",
-      "body": "Rediseño completo de la web de la agencia, desde cero. Entornos 3D en tiempo real, animaciones al hacer scroll y escenas que reaccionan al ratón, todo con Three.js y GSAP. Google Analytics y Tag Manager conectados para ver qué funciona de verdad.",
+      "body": "Rediseño completo de la web de la agencia, empezando de cero. Entornos 3D en tiempo real, animaciones con el scroll y escenas que reaccionan al ratón, todo con Three.js y GSAP. Google Analytics y Tag Manager están configurados para medir qué funciona de verdad.",
       "link": "galagaagency.com →",
       "slug": "galaga-agency-website",
       "href": "https://galagaagency.com/"
@@ -383,24 +414,24 @@
     {
       "n": "W/10",
       "client": "Galaga Agency",
-      "tag": "Reloj Laboral: sistema digital de registro horario",
-      "type": "Plataforma de software full-stack",
+      "tag": "Reloj Laboral: registro horario digital",
+      "type": "Software full-stack",
       "year": "2025",
       "role": "Full-stack",
       "stack": "React 19 · TypeScript · Vite · Tailwind CSS · Node.js · Express · PostgreSQL · WebSockets · GSAP",
-      "body": "Plataforma PERN que ayuda a empresas españolas a cumplir con la ley laboral digital de 2025. Dashboards separados para empleados, administradores e inspectores oficiales, seguimiento en tiempo real, exportaciones PDF mensuales, flujos de corrección y trazado de auditoría completo.",
+      "body": "Plataforma PERN que ayuda a las empresas españolas a cumplir la normativa de 2025 sobre el registro horario digital. Paneles separados para empleados, administradores e inspectores de trabajo, seguimiento en tiempo real, exportación mensual en PDF, solicitudes de corrección y registro de auditoría completo.",
       "link": "Caso de estudio →",
       "slug": "reloj-laboral-galaga"
     },
     {
       "n": "W/11",
       "client": "ARECO España",
-      "tag": "ARECO: sitio para el mercado español",
-      "type": "Sitio de marketing · Sanity CMS",
+      "tag": "ARECO: web para el mercado español",
+      "type": "Web corporativa · Sanity CMS",
       "year": "2026",
       "role": "Full-stack",
       "stack": "Next.js 16 · React 19 · TypeScript · Sanity CMS · Tailwind CSS · GSAP · Lenis · Resend · Docker",
-      "body": "Sitio dedicado al mercado hispanohablante para el líder global en nebulización. Cada sección (hero, sectores, stats, testimonios) está respaldada por un esquema de Sanity y es editable desde el studio sin ayuda de desarrollador. GSAP ScrollTrigger para parallax, contadores, marquees y carruseles de vídeo.",
+      "body": "Web para el mercado hispanohablante del líder mundial en nebulización. Cada sección (cabecera, sectores, cifras, testimonios) se apoya en un esquema de Sanity y se edita desde el estudio, sin necesidad de un desarrollador. GSAP ScrollTrigger se encarga del parallax, los contadores, las marquesinas y los carruseles de vídeo.",
       "link": "areco-nextjs.galagaagency.com →",
       "slug": "areco-web",
       "href": "https://areco-nextjs.galagaagency.com"
@@ -408,12 +439,12 @@
     {
       "n": "W/12",
       "client": "Charpente Menuiserie Durand",
-      "tag": "Sitio web para empresa de carpintería",
-      "type": "Sitio de marketing · SEO",
+      "tag": "Web para una empresa de carpintería",
+      "type": "Web corporativa · SEO",
       "year": "2023",
       "role": "Full-stack",
       "stack": "Next.js · TypeScript · Tailwind CSS · EmailJS",
-      "body": "Web para una empresa francesa de carpintería que no tenía presencia online. SEO técnico con los esquemas adecuados, formulario de contacto con EmailJS, diseño limpio y responsive, pensado para que la encuentren a nivel local.",
+      "body": "Web para una empresa francesa de carpintería y estructuras de madera que no tenía ninguna presencia en internet. SEO técnico con los datos estructurados adecuados, formulario de contacto con EmailJS y un diseño sobrio y adaptable, pensado para que la encuentren los clientes de su zona.",
       "link": "cmdurand.fr →",
       "slug": "charpente-menuiserie-durand",
       "href": "https://www.cmdurand.fr/"
@@ -421,12 +452,12 @@
     {
       "n": "W/13",
       "client": "Phoenix on the Beach",
-      "tag": "Sitio web para competición de CrossFit",
+      "tag": "Web de una competición de CrossFit",
       "type": "Full-stack · CMS · Tiempo real",
       "year": "2026",
       "role": "Full-stack",
       "stack": "Next.js · TypeScript · Tailwind CSS · Supabase · GSAP · Lenis · next-intl",
-      "body": "Sitio web bilingüe completo para una competición de CrossFit de 3 días en Playa de Melenara, Gran Canaria. Incluye un CMS completo con Supabase: los organizadores gestionan equipos, series, clasificaciones, horarios, patrocinadores, estándares de movimiento y galería de fotos desde un panel de administración protegido, sin tocar código. El sitio público ofrece clasificación en tiempo real, cuadrículas de series, librería de estándares con vídeos, cuenta atrás y un sistema de transición de páginas tipo cortina de tinta con animaciones GSAP.",
+      "body": "Web bilingüe para una competición de CrossFit de tres días en la playa de Melenara, en Gran Canaria. Todo el contenido se gestiona con Supabase: la organización lleva equipos, series, clasificaciones, horarios, patrocinadores, estándares de movimiento y galería de fotos desde un panel de administración protegido, sin tocar código. La parte pública tiene clasificación en tiempo real, cuadro de series, biblioteca de estándares en vídeo, cuenta atrás y transiciones de página en forma de cortina de tinta, animadas con GSAP.",
       "link": "phoenixonthebeach2026.es →",
       "slug": "phoenix-on-the-beach",
       "href": "https://phoenixonthebeach2026.es",
@@ -435,12 +466,12 @@
     {
       "n": "W/02",
       "client": "Halden",
-      "tag": "Concepto · Sitio 3D con scroll",
-      "type": "Concepto · Sitio 3D con scroll",
+      "tag": "Concepto · Web 3D animada con el scroll",
+      "type": "Concepto · Web 3D animada con el scroll",
       "year": "2026",
       "role": "Diseño + Front-end",
       "stack": "Vite · React 19 · TypeScript · Tailwind CSS 4 · GSAP ScrollTrigger · Lenis · three.js · Gemini Omni · Gemini 3 Pro Image · Blender",
-      "body": "Proyecto conceptual para una empresa ficticia de jets privados con sede en París-Le Bourget, pensado para explorar la narración guiada por el scroll. La página cuenta un solo vuelo, París-Sídney sin escalas: una película continua (seis clips de 1080p generados con IA en Gemini Omni, cada uno empezando en el último fotograma del anterior) se reproduce como secuencia de imágenes JPEG sobre un canvas mientras se hace scroll, con un reloj de vuelo y un altímetro que sube hasta 15 500 m y vuelve a 0. Incluye un globo de puntos en three.js con arcos de rutas y un panel de salidas de tipo split-flap, un diario de cabina de las diecinueve horas a bordo que oscurece la página durante la noche, un selector de plan con sus precios y un formulario de reserva con forma de tarjeta de embarque. Una sola tipografía, papel y tinta, sin color de acento: el único color es el de las imágenes. Halden no es una empresa real ni un trabajo para un cliente.",
+      "body": "Proyecto ficticio para una compañía imaginaria de jets privados con base en París-Le Bourget, hecho para llevar más lejos la narración con el scroll. La página cuenta un solo vuelo, París-Sídney sin escalas: una película continua (seis clips en 1080p generados con IA en Gemini Omni, cada uno empezando en el último fotograma del anterior) se reproduce fotograma a fotograma sobre un canvas a medida que bajas, con un reloj de vuelo y un altímetro que sube hasta 15 500 m y vuelve a 0. Tiene además un globo de puntos en three.js con los arcos de las rutas, un panel de salidas de lamas, un diario de cabina de las diecinueve horas a bordo que oscurece la página durante la noche, un selector de tarifa con sus precios y un formulario de reserva con forma de tarjeta de embarque. Una sola tipografía, papel y tinta, sin color de acento: el único color es el de las imágenes. Halden no es una empresa real ni un encargo de un cliente.",
       "link": "halden-opal.vercel.app →",
       "slug": "halden",
       "href": "https://halden-opal.vercel.app",
@@ -449,12 +480,12 @@
     {
       "n": "W/01",
       "client": "Cinder",
-      "tag": "Concepto · Web de restaurante con scroll",
+      "tag": "Concepto · Web de restaurante animada con el scroll",
       "type": "Concepto · Web de restaurante",
       "year": "2026",
       "role": "Diseño + Front-end",
       "stack": "Vite · React 19 · TypeScript · Tailwind CSS 4 · GSAP ScrollTrigger · Lenis · Gemini Omni · Vitest",
-      "body": "Proyecto conceptual para un restaurante ficticio de smash burgers en Corralejo, Fuerteventura, planteado como una web que un dueño real podría usar y que funciona sobre una sola película. Cinco clips de 1080p generados con IA en Gemini Omni y encadenados (el smash en la plancha, el montaje, las capas que se separan, el corte, el pase) se reproducen como secuencias de imágenes detrás del contenido mientras se hace scroll. Las letras de CINDER se abren hacia el vídeo, un ticket de cocina imprime la comanda con sellos de tinta, los productores de la isla aparecen etiquetados sobre la hamburguesa, y la carta, los enlaces de delivery y recogida, el horario y el mapa van por encima de la película. En inglés, español y francés. Cinder no es un restaurante real ni un trabajo para un cliente.",
+      "body": "Proyecto ficticio para un restaurante imaginario de smash burgers en Corralejo, Fuerteventura, planteado como una web que un hostelero de verdad podría usar y sostenido por una sola película. Cinco clips en 1080p generados con IA en Gemini Omni y encadenados (la carne aplastada en la plancha, el montaje, las capas que se separan, el corte, el pase) se reproducen como secuencias de fotogramas detrás del contenido a medida que bajas. Las letras de CINDER se abren sobre el vídeo, un ticket de cocina imprime la comanda a golpe de sello, los productores de la isla aparecen etiquetados sobre la hamburguesa, y la carta, los enlaces de reparto y recogida, el horario y el mapa pasan por encima de la película. En inglés, español y francés. Cinder no es un restaurante real ni un encargo de un cliente.",
       "link": "cinder-rouge.vercel.app →",
       "slug": "cinder",
       "href": "https://cinder-rouge.vercel.app",
@@ -462,36 +493,36 @@
     }
   ],
   "about": {
-    "lede1": "Thomas, treintañero, ",
+    "lede1": "Thomas, treinta y tantos, ",
     "lede_accent": "desarrollador full-stack",
-    "lede2": " en las Islas Canarias, ",
+    "lede2": " afincado en Canarias, ",
     "lede_italic": "donde el verano nunca termina.",
     "lede3": "",
-    "body": "Originario de Nantes, Francia, afincado en España desde hace 6 años. Varias vidas antes del código (cocina, aviación, atención al cliente, por medio mundo) hasta que me enganché de verdad. Primero autodidacta, después bootcamp, y hoy entregando cosas reales cada semana. Trabajo en remoto, sin importar la zona horaria.",
+    "body": "Soy de Nantes, Francia, y vivo en España desde hace seis años. Tuve varias vidas antes de programar (cocina, aviación, atención al cliente, por medio mundo) hasta que me metí de lleno. Empecé aprendiendo por mi cuenta, después hice un bootcamp, y desde entonces entrego trabajo real cada semana. Trabajo en remoto, estés en la zona horaria que estés.",
     "facts": [
       {
-        "k": "De",
+        "k": "Origen",
         "v": "Nantes, Francia"
       },
       {
-        "k": "Ubicación",
-        "v": "Fuerteventura · Islas Canarias"
+        "k": "Vivo en",
+        "v": "Fuerteventura, Islas Canarias"
       },
       {
         "k": "Idiomas",
-        "v": "Français · English · Español"
+        "v": "Francés, inglés y español"
       },
       {
         "k": "Precio",
-        "v": "Solo proyectos, a precio cerrado. Webs desde 1.500 €"
+        "v": "Solo por proyecto, a precio cerrado. Webs desde 1.500 €"
       },
       {
-        "k": "Trabajando con",
-        "v": "Galaga Agency · freelance en paralelo"
+        "k": "Trabajo",
+        "v": "Galaga Agency, y freelance en paralelo"
       },
       {
-        "k": "Fuera de horas",
-        "v": "No hecho para quedarse quieto."
+        "k": "Fuera del trabajo",
+        "v": "No sé estarme quieto."
       }
     ],
     "trip": [
@@ -541,54 +572,54 @@
       "geo": "geo, pines y arcos",
       "drag_hint": "arrastra para girar",
       "legend": "lugares donde he vivido",
-      "aria": "Globo interactivo con los lugares donde he vivido y viajado"
+      "aria": "Globo interactivo con los lugares donde he vivido y por los que he viajado"
     }
   },
   "faq": [
     {
       "q": "¿Cuándo puedes empezar?",
-      "a": "Normalmente con 1 o 2 semanas de aviso. Para lanzamientos ajustados a veces tengo hueco antes: escríbeme."
+      "a": "Normalmente en una o dos semanas. Si el lanzamiento corre prisa, a veces tengo un hueco antes: dímelo."
     },
     {
-      "q": "¿Trabajas solo o con equipo?",
-      "a": "Solo: hablas con la persona que construye. Trabajo a tiempo completo en Galaga Agency y acepto proyectos freelance selectos aparte."
+      "q": "¿Trabajas solo o en equipo?",
+      "a": "Solo: hablas directamente con la persona que programa. Trabajo a jornada completa en Galaga Agency y, aparte, acepto algunos proyectos como freelance."
     },
     {
-      "q": "¿Y los precios?",
-      "a": "Por proyecto, a precio cerrado y alcance fijo. Las webs empiezan desde 1.500 €. Te envío una estimación escrita en 48 h tras la llamada. Trabajo por proyectos, no como personal de plantilla, pero si tienes algo en mente cuéntamelo y lo vemos."
+      "q": "¿Cuánto cuesta?",
+      "a": "Trabajo por proyecto, a precio cerrado y con el alcance definido. Las webs empiezan en 1.500 €. Te mando un presupuesto por escrito en las 48 horas siguientes a la primera llamada. No trabajo por horas ni cedido a un equipo, pero si tienes otra cosa en mente, cuéntamelo y lo vemos."
     },
     {
-      "q": "¿Puedes mantener un proyecto existente?",
-      "a": "Sí: auditorías, refactors, traspasos. Te diré honestamente si se salva o si conviene rehacer."
+      "q": "¿Puedes hacerte cargo de un proyecto que ya existe?",
+      "a": "Sí: auditorías, limpieza de código, proyectos a medias. Te digo con sinceridad si merece la pena conservarlo o si es mejor rehacerlo."
     },
     {
-      "q": "¿Dónde estás, qué zonas horarias cubres?",
-      "a": "Fuerteventura, España (UTC+0 / WET). Las zonas horarias no me frenan. Europa, las Américas, Asia, nos adaptamos."
+      "q": "¿Dónde estás y en qué horario trabajas?",
+      "a": "En Fuerteventura, España (UTC+0, hora canaria). La diferencia horaria no es un problema: Europa, América, Asia, me adapto."
     },
     {
-      "q": "¿Codeas o supervisas?",
-      "a": "Codeo. Cada línea. La persona a la que escribes a las 2pm es la misma que despliega a medianoche."
+      "q": "¿Programas tú o supervisas?",
+      "a": "Programo yo, de la primera línea a la última. La persona a la que escribes a las dos de la tarde es la misma que publica a medianoche."
     }
   ],
   "contact": {
     "heading1": "Cuéntamelo",
     "heading_accent": "todo.",
     "heading_italic": "Te escucho.",
-    "body": "Cuéntame qué tienes en mente. Lo leo todo yo mismo y respondo en menos de 24h.",
-    "direct": "O escribe directamente:",
+    "body": "Cuéntame qué tienes en mente. Leo todos los mensajes yo mismo y respondo en menos de 24 horas.",
+    "direct": "O escríbeme directamente:",
     "call_label": "¿Prefieres una llamada?",
     "call_cta": "Reservar 30 min ↗",
     "f_name": "Nombre",
-    "f_email": "Email",
+    "f_email": "Correo electrónico",
     "f_company": "Empresa",
     "f_project": "Tipo de proyecto",
-    "f_message": "¿Cuál es el brief?",
+    "f_message": "Tu proyecto, en pocas palabras",
     "f_submit": "Enviar",
     "projects": [
       "App web",
-      "Sitio marketing",
+      "Web corporativa",
       "App móvil",
-      "Auditoría / refactor",
+      "Auditoría / mejora de código",
       "Otro"
     ],
     "whatsapp_message": "Hola Thomas, me gustaría hablar de una web para mi negocio.",
@@ -596,38 +627,38 @@
     "whatsapp_cta": "Escríbeme por WhatsApp"
   },
   "socials": {
-    "section_meta": "[ ENCUÉNTRAME ]",
-    "section_title": "En internet.",
+    "section_meta": "[ EN OTROS SITIOS ]",
+    "section_title": "Dónde encontrarme.",
     "items": [
       {
         "key": "medium",
         "label": "Medium",
         "handle": "@thomasaugot",
-        "desc": "Lo que aprendo construyendo productos, y de haber aprendido a programar tarde.",
+        "desc": "Lo que aprendo desarrollando productos, y por haber empezado a programar tarde.",
         "cta": "Leer mis artículos →"
       },
       {
         "key": "github",
         "label": "GitHub",
         "handle": "thomasaugot",
-        "desc": "Repositorios open source, proyectos paralelos y el código detrás de lo que lanzo.",
+        "desc": "Repositorios de código abierto, proyectos personales y el código que hay detrás de lo que entrego.",
         "cta": "Ver el código →"
       },
       {
         "key": "linkedin",
         "label": "LinkedIn",
         "handle": "in/thomasaugot",
-        "desc": "Historial profesional, recomendaciones y novedades.",
-        "cta": "Conectar →"
+        "desc": "Trayectoria profesional, recomendaciones y novedades.",
+        "cta": "Ver mi perfil →"
       }
     ]
   },
   "work_ui": {
     "back_home": "← Inicio",
-    "h1a": "Proyectos",
-    "h1b": "seleccionados.",
+    "h1a": "Selección",
+    "h1b": "de proyectos.",
     "years": "2023 a 2026",
-    "footer_cta": "¿Quieres construir algo?",
+    "footer_cta": "¿Tienes un proyecto en mente?",
     "footer_link": "Hablemos →",
     "scroll_more": "más ↓",
     "back_work": "← Proyectos",
@@ -636,37 +667,37 @@
     "meta_role": "Rol",
     "meta_stack": "Stack",
     "private": "Privado",
-    "live_site": "Sitio en línea ↗",
-    "live_app": "App en línea ↗",
+    "live_site": "Ver la web ↗",
+    "live_app": "Ver la app ↗",
     "view_all": "Ver proyectos →"
   },
   "difference_personal": [
     {
       "n": "D/01",
-      "t": "Llegué tarde al código, y fue a propósito",
-      "d": "Antes: cocinas, aviación, atención al cliente. Luego un bootcamp, sin carrera de informática. Aprendí a entregar bajo presión mucho antes de escribir una línea de código, y se nota en cómo trabajo: con calma, sin rodeos, y sale."
+      "t": "Llegué tarde a la programación. Y fue una decisión.",
+      "d": "Antes hubo cocinas, aviación y atención al cliente. Después un bootcamp, no una carrera de informática. Aprendí a cumplir plazos bajo presión mucho antes de escribir mi primera línea de código, y se nota en cómo trabajo: con calma, sin rodeos, y el trabajo sale."
     },
     {
       "n": "D/02",
-      "t": "Quiero entender la máquina entera",
-      "d": "No me gusta depender de un servicio que no entiendo. Por eso gestiono yo mismo mi servidor, mi base de datos y mi CI. No para lucirlo en el currículum, sino para saber exactamente qué sostiene qué, y poder arreglarlo yo."
+      "t": "Necesito entender cómo funciona todo",
+      "d": "No me gusta depender de un servicio que no entiendo. Por eso llevo yo mismo mi servidor, mi base de datos y mis despliegues. No para adornar el currículum, sino para saber exactamente qué depende de qué, y poder arreglarlo yo."
     },
     {
       "n": "D/03",
-      "t": "Que funcione es lo mínimo. Quiero que se sienta.",
-      "d": "El ritmo, el peso, cómo responde una página cuando haces scroll. A eso vuelvo siempre: animación y 3D. Y sí, me quedaré una hora más con una transición que nadie había pedido."
+      "t": "Que funcione es lo mínimo. Quiero que además dé gusto usarlo.",
+      "d": "El ritmo, el peso, cómo responde una página cuando bajas por ella: a eso vuelvo siempre, a la animación y al 3D. Y sí, soy capaz de pasarme una hora más con una transición que nadie me había pedido."
     }
   ],
   "activation": {
-    "scan": "Uno de verdad: escanéalo y abre mi formulario de contacto.",
+    "scan": "Este es de verdad: escanéalo y se abre mi formulario de contacto.",
     "step_1": "La caja se abre",
-    "step_2": "El ticket regalo que comprueba el camarero",
-    "sub": "Juegos, regalos, ofertas y rutas que viven en el móvil. Se abren desde un código QR o un enlace, sin instalar nada, y cada interacción llega a un panel en directo: ves qué ha funcionado de verdad.",
-    "case": "Aquí, Hola Cracovia: los turistas de un free tour en Cracovia abren una caja regalo en un restaurante colaborador y el camarero ve qué tiene que servir.",
-    "caption": "Grabado de la app con datos de prueba.",
+    "step_2": "El vale regalo, que comprueba el camarero",
+    "sub": "Juegos, regalos, ofertas y recorridos que se viven en el móvil. Se abren con un código QR o un enlace, sin instalar nada, y cada interacción llega en directo a un panel: ves qué ha funcionado de verdad.",
+    "case": "Aquí, Hola Cracovia: los participantes de un free tour por Cracovia abren una caja regalo en un restaurante colaborador, y el camarero ve qué tiene que servirles.",
+    "caption": "Grabado en la app, con datos de prueba.",
     "cta": "Hablemos de una activación",
-    "note": "En desarrollo, lanzamiento en 2027.",
-    "video_label": "Una grabación de la app Hola Cracovia en un móvil: la caja regalo se abre y después el ticket que comprueba el camarero"
+    "note": "En desarrollo, lanzamiento previsto en 2027.",
+    "video_label": "Grabación de la app Hola Cracovia en un móvil: se abre la caja regalo y después aparece el vale que comprueba el camarero"
   },
   "montadores": {
     "step_1": "Inicio de sesión",
@@ -674,10 +705,10 @@
     "step_3": "Trabajos de la ruta",
     "step_4": "El trabajo y su parte",
     "step_5": "Notificaciones",
-    "sub": "Apps nativas para iOS y Android, hechas con React Native y conectadas al sistema que tu oficina ya usa. Lo que la oficina planifica llega al móvil, lo que pasa en el sitio vuelve, y la app sigue funcionando sin cobertura.",
-    "case": "Aquí, Montadores, para Dos×Dos Grupo Imagen. Se sincroniza con el CRM de la empresa, Zoho: los montadores reciben sus rutas por isla y los trabajos de cada una, y lo que hacen en el sitio (registro por GPS, fotos, firma, incidencias, gastos) vuelve al CRM.",
+    "sub": "Apps nativas para iOS y Android, hechas con React Native y conectadas al sistema que ya usa tu oficina. Lo que la oficina planifica llega al móvil, lo que pasa sobre el terreno vuelve a la oficina, y la app sigue funcionando sin cobertura.",
+    "case": "Aquí, Montadores, para Dos×Dos Grupo Imagen. La app se sincroniza con Zoho, el CRM de la empresa: los montadores reciben sus rutas por isla con los trabajos de cada una, y todo lo que hacen sobre el terreno (registro por GPS, fotos, firma, incidencias, gastos) vuelve al CRM.",
     "caption": "Pantallas de la app en producción.",
-    "cta": "Hablemos de una app",
+    "cta": "Hablemos de una app móvil",
     "note": "En producción desde 2026.",
     "video_label": "La app Dos×Dos Montadores en un móvil: el acceso, las rutas por isla, los trabajos de una ruta, el detalle de un trabajo y los avisos"
   },
@@ -688,31 +719,31 @@
     "sub": "Un panel hecho a la medida de tu web: escribes un artículo, cambias una foto o un texto, le das a publicar y ya está en línea. Sin tocar código y sin esperar a nadie.",
     "case": "Aquí, Phoenix on the Beach, una competición de CrossFit de tres días en Gran Canaria: la organización gestiona equipos, series, clasificaciones, el programa, los patrocinadores y la galería de fotos desde su propio panel.",
     "caption": "Grabado con datos de prueba.",
-    "cta": "Quiero gestionar mi web",
+    "cta": "Quiero gestionar mi web yo mismo",
     "note": "En línea desde 2026.",
     "video_label": "Un portátil que muestra la clasificación pública de Phoenix on the Beach, luego su panel, donde se introducen y guardan los resultados de una prueba, y después la clasificación actualizada. Delante, la clasificación pública en un móvil"
   },
   "cms_materia_prima": {
     "sub": "Un panel hecho a la medida de tu web: escribes un artículo, cambias una foto o un texto, le das a publicar y ya está en línea. Sin tocar código y sin esperar a nadie.",
-    "case": "Aquí, Materia Prima, revista de gastronomía desde Canarias: su redacción publica artículos en español e inglés, ordena categorías y colaboradores y gestiona la publicidad y la newsletter desde su propio panel.",
+    "case": "Aquí, Materia Prima, una revista de gastronomía hecha en Canarias: la redacción publica sus artículos en español y en inglés, ordena categorías y colaboradores, y gestiona la publicidad y la newsletter desde su propio panel.",
     "caption": "Un artículo escrito en el panel y publicado en la portada.",
-    "cta": "Quiero gestionar mi web",
+    "cta": "Quiero gestionar mi web yo mismo",
     "note": "En línea desde 2026.",
     "video_label": "El panel de Materia Prima: se escribe el título y el extracto de un artículo, se publica y aparece como lo más reciente en la portada de la revista"
   },
   "all_work": {
     "meta": "[ PROYECTOS ]",
-    "link": "Todo lo que he construido",
-    "note": "Webs, apps móviles, paneles y plataformas, de la primera llamada a producción."
+    "link": "Todo lo que he hecho",
+    "note": "Webs, apps móviles, paneles y plataformas, de la primera llamada a la puesta en marcha."
   },
   "testimonials": {
     "translated_note": "Traducido del inglés",
     "items": [
       {
-        "q": "Thomas integró el modo offline, la compatibilidad con iOS y la comunicación BLE en nuestra app móvil, y después dirigió la migración a Supabase que sustituyó a Bubble.io y redujo nuestros costes de forma notable. Su dominio de React Native, su independencia y su creatividad para resolver problemas fueron un gran activo para el equipo."
+        "q": "Thomas incorporó el modo sin conexión, la compatibilidad con iOS y la comunicación BLE a nuestra app móvil, y después dirigió la migración a Supabase, que sustituyó a Bubble.io y redujo nuestros costes de forma notable. Su dominio de React Native, su autonomía y su ingenio para resolver problemas aportaron mucho al equipo."
       },
       {
-        "q": "Thomas destacó no solo por su pericia técnica, sino también por sus ganas de ayudar a los demás. Trabajando con FlutterFlow, React Native, React y PostgreSQL, demostró siempre una gran capacidad para resolver problemas y un conocimiento profundo del proceso de desarrollo."
+        "q": "Thomas destacó por su nivel técnico, pero también por sus ganas de ayudar a los demás. Con FlutterFlow, React Native, React o PostgreSQL, siempre supo resolver los problemas y demostró que conoce a fondo el proceso de desarrollo."
       }
     ]
   }

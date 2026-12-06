@@ -26,8 +26,8 @@ const b = (h: Tri, p: Tri): CaseBlock => ({ h, p })
 
 export const CASE_LABELS = {
   brief: t("The brief", "El encargo", "Le contexte"),
-  built: t("What I built", "Lo que construí", "Ce que j'ai construit"),
-  how: t("How it's built", "Cómo está hecho", "Comment c'est construit"),
+  built: t("What I built", "Lo que hice", "Ce que j'ai réalisé"),
+  how: t("How it's built", "Cómo está hecho", "Comment c'est fait"),
   stack: t("Stack", "Stack", "Stack"),
   live: t("See it live", "Verlo en línea", "Voir en ligne"),
   privateNote: t(
@@ -37,8 +37,8 @@ export const CASE_LABELS = {
   ),
   conceptNote: t(
     "Concept project: self-initiated, not client work, and the company in it does not exist.",
-    "Proyecto conceptual: iniciativa propia, no es trabajo para un cliente y la empresa que aparece no existe.",
-    "Projet conceptuel : initiative personnelle, pas un travail client, et l'entreprise présentée n'existe pas.",
+    "Proyecto de demostración: lo hice por iniciativa propia, no es un encargo de un cliente, y la empresa que aparece no existe.",
+    "Projet de démonstration : je l'ai réalisé de ma propre initiative, ce n'est pas une commande client, et l'entreprise présentée n'existe pas.",
   ),
   prev: t("Previous project", "Proyecto anterior", "Projet précédent"),
   next: t("Next project", "Proyecto siguiente", "Projet suivant"),
@@ -55,7 +55,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     brief: t(
       "Materia Prima is an independent digital gastronomy magazine from the Canary Islands, launched from zero. It needed a site its editors run on their own: publish, organise, send the newsletter, with no developer in the loop and no SaaS subscription to keep paying.",
       "Materia Prima es una revista digital independiente de gastronomía de Canarias, lanzada desde cero. Necesitaba una web que sus editoras manejaran solas: publicar, organizar y enviar el boletín sin depender de un desarrollador ni de una suscripción a un SaaS.",
-      "Materia Prima est un magazine gastronomique indépendant des îles Canaries, lancé de zéro. Il lui fallait un site que ses éditrices gèrent seules : publier, organiser, envoyer la newsletter, sans développeur dans la boucle et sans abonnement SaaS à payer.",
+      "Materia Prima est un magazine gastronomique indépendant des îles Canaries, créé de zéro. Il lui fallait un site que la rédaction gère seule : publier, organiser, envoyer la newsletter, sans dépendre d'un développeur et sans abonnement à payer.",
     ),
     built: [
       b(
@@ -67,19 +67,19 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         ),
       ),
       b(
-        t("A dashboard the editors actually use", "Un panel que las editoras usan de verdad", "Un tableau de bord que les éditrices utilisent vraiment"),
+        t("A dashboard the editors actually use", "Un panel que las editoras usan de verdad", "Un tableau de bord que la rédaction utilise vraiment"),
         t(
           "Articles are written in a rich editor with inline images (full, large, medium or small width, with captions) and YouTube embeds. Categories, tags, contributors and comments are managed in the same place, and all the admin screens are in Spanish.",
           "Los artículos se escriben en un editor de texto enriquecido con imágenes dentro del texto (ancho completo, grande, mediano o pequeño, con pie de foto) y vídeos de YouTube. Categorías, etiquetas, autoras y comentarios se gestionan en el mismo sitio, y todo el panel está en español.",
-          "Les articles s'écrivent dans un éditeur riche avec images intégrées (pleine largeur, grande, moyenne ou petite, avec légende) et vidéos YouTube. Catégories, tags, contributrices et commentaires se gèrent au même endroit, et tout l'admin est en espagnol.",
+          "Les articles s'écrivent dans un éditeur de texte enrichi, avec des images dans le texte (pleine largeur, grande, moyenne ou petite, avec légende) et vidéos YouTube. Les catégories, les mots-clés, les contributrices et les commentaires se gèrent au même endroit, et toute l'administration est en espagnol.",
         ),
       ),
       b(
         t("Newsletter, ads and a site that follows the seasons", "Boletín, publicidad y una web que sigue las estaciones", "Newsletter, publicité et un site qui suit les saisons"),
         t(
           "Subscribers and newsletters live in the dashboard, with sending in daily batches. Ads and sponsors are managed there too, and the accent colour of the public site follows the season, automatically by month or pinned by hand. An analytics view inside the admin reads Google Analytics.",
-          "Suscriptores y boletines viven en el panel, con envío en tandas diarias. La publicidad y los patrocinios también se gestionan ahí, y el color de acento de la web sigue la estación, de forma automática según el mes o fijado a mano. Una vista de analítica dentro del panel lee Google Analytics.",
-          "Abonnés et newsletters vivent dans le tableau de bord, avec un envoi par lots quotidiens. Publicités et sponsors s'y gèrent aussi, et la couleur d'accent du site suit la saison, automatiquement selon le mois ou fixée à la main. Une vue d'analytique dans l'admin lit Google Analytics.",
+          "Los suscriptores y los boletines se gestionan en el panel, con envío en tandas diarias. La publicidad y los patrocinios también se gestionan ahí, y el color de acento de la web sigue la estación, de forma automática según el mes o fijado a mano. Una vista de analítica dentro del panel lee Google Analytics.",
+          "Les abonnés et les newsletters se gèrent dans le tableau de bord, avec un envoi par lots quotidiens. La publicité et les sponsors aussi, et la couleur d'accent du site suit la saison, automatiquement selon le mois ou fixée à la main. Une page de statistiques dans l'administration affiche les données de Google Analytics.",
         ),
       ),
     ],
@@ -88,8 +88,8 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         t("One codebase, one container", "Un solo código, un solo contenedor", "Un seul code, un seul conteneur"),
         t(
           "Payload CMS 3 runs inside the Next.js app: the public site and the admin at /admin are the same project and ship as one Docker container. There is no separate CMS to host, secure or keep in sync.",
-          "Payload CMS 3 vive dentro de la app de Next.js: la web pública y el panel en /admin son el mismo proyecto y se despliegan en un único contenedor Docker. No hay un CMS aparte que alojar, proteger o sincronizar.",
-          "Payload CMS 3 tourne dans l'application Next.js : le site public et l'admin sur /admin forment un seul projet, livré dans un seul conteneur Docker. Pas de CMS séparé à héberger, sécuriser ou synchroniser.",
+          "Payload CMS 3 funciona dentro de la app de Next.js: la web pública y el panel en /admin son el mismo proyecto y se despliegan en un único contenedor Docker. No hay un CMS aparte que alojar, proteger o sincronizar.",
+          "Payload CMS 3 tourne dans l'application Next.js : le site public et l'administration sur /admin forment un seul projet, livré dans un seul conteneur Docker. Pas de CMS séparé à héberger, sécuriser ou synchroniser.",
         ),
       ),
       b(
@@ -124,7 +124,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     brief: t(
       "Gran Canaria Frontón King is the final stop of the IBC World Tour bodyboard championship, held in Gáldar. The event has a fourteen-day waiting period of which only six days are run, and the organisers decide the evening before. Spectators, riders and sponsors all ask the same thing: is it on today?",
       "Gran Canaria Frontón King es la última parada del campeonato mundial de bodyboard IBC World Tour, en Gáldar. El evento tiene un periodo de espera de catorce días de los que solo se disputan seis, y los organizadores deciden la tarde anterior. Espectadores, riders y patrocinadores preguntan lo mismo: ¿hay competición hoy?",
-      "Gran Canaria Frontón King est la dernière étape du championnat du monde de bodyboard IBC World Tour, à Gáldar. L'événement dispose de quatorze jours d'attente dont six seulement sont courus, et les organisateurs décident la veille au soir. Spectateurs, riders et sponsors posent tous la même question : est-ce que ça court aujourd'hui ?",
+      "Gran Canaria Frontón King est la dernière étape du championnat du monde de bodyboard IBC World Tour, à Gáldar. L'événement s'étale sur une période d'attente de quatorze jours, dont six seulement sont courus, et les organisateurs décident la veille au soir. Spectateurs, riders et sponsors posent tous la même question : est-ce qu'on court aujourd'hui ?",
     ),
     built: [
       b(
@@ -136,7 +136,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         ),
       ),
       b(
-        t("An app that answers “is it on today?”", "Una app que responde «¿hay competición hoy?»", "Une application qui répond à « ça court aujourd'hui ? »"),
+        t("An app that answers “is it on today?”", "Una app que responde «¿hay competición hoy?»", "Une application qui répond à « est-ce qu'on court aujourd'hui ? »"),
         t(
           "The home screen gives the verdict first, with the reasons behind it, then the heat in the water, the running order and the scores. Push notifications reach people when a day is confirmed and before each slot, so nobody refreshes a page for two weeks.",
           "La pantalla de inicio da primero el veredicto, con sus motivos, y después la serie en el agua, el orden de salida y las puntuaciones. Las notificaciones push llegan cuando se confirma un día y antes de cada tramo, así nadie tiene que refrescar una página durante dos semanas.",
@@ -144,11 +144,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         ),
       ),
       b(
-        t("Three doors, one back office", "Tres puertas y un panel interno", "Trois portes et un back office"),
+        t("Three doors, one back office", "Tres puertas y un panel interno", "Trois entrées et un back-office"),
         t(
           "Visitors browse freely, riders see their own heat and results, and sponsors get their own area and QR challenges. A public photo gallery is moderated before anything shows, and there is a prediction game for the wait between heats. Staff run all of it from a back office.",
           "Los visitantes navegan libremente, los riders ven su serie y sus resultados, y los patrocinadores tienen su zona y retos con QR. Una galería pública de fotos se modera antes de mostrar nada, y hay un juego de predicciones para la espera entre series. El equipo lo gestiona todo desde un panel interno.",
-          "Les visiteurs naviguent librement, les riders voient leur série et leurs résultats, et les sponsors ont leur espace et des défis par QR code. Une galerie photo publique est modérée avant d'afficher quoi que ce soit, et un jeu de pronostics occupe l'attente entre les séries. L'équipe pilote tout depuis un back office.",
+          "Les visiteurs naviguent librement, les riders voient leur série et leurs résultats, et les sponsors ont leur espace et des défis par QR code. Une galerie photo publique est modérée avant d'afficher quoi que ce soit, et un jeu de pronostics occupe l'attente entre les séries. L'équipe gère tout depuis un back-office.",
         ),
       ),
     ],
@@ -170,11 +170,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         ),
       ),
       b(
-        t("Three kinds of login, on purpose", "Tres tipos de acceso, a propósito", "Trois types de connexion, volontairement"),
+        t("Three kinds of login, on purpose", "Tres tipos de acceso, a propósito", "Trois types de connexion, et c'est voulu"),
         t(
           "Staff and sponsors sign in with a magic link and a role on their profile. Riders have no email account: they search their name and enter a five-digit PIN, hashed with the rider id, and the device is remembered. Internal API routes answer 404 instead of 401 so they do not advertise themselves.",
           "El personal y los patrocinadores entran con un enlace mágico y un rol en su perfil. Los riders no tienen cuenta de correo: buscan su nombre e introducen un PIN de cinco dígitos, cifrado con el id del rider, y el dispositivo se recuerda. Las rutas internas de la API responden 404 en lugar de 401 para no anunciarse.",
-          "Le staff et les sponsors se connectent par lien magique et un rôle sur leur profil. Les riders n'ont pas de compte e-mail : ils cherchent leur nom et saisissent un code PIN à cinq chiffres, haché avec l'identifiant du rider, et l'appareil est mémorisé. Les routes internes de l'API répondent 404 plutôt que 401 pour ne pas s'annoncer.",
+          "L'équipe et les sponsors se connectent par lien magique, avec un rôle associé à leur profil. Les riders n'ont pas de compte e-mail : ils cherchent leur nom et saisissent un code PIN à cinq chiffres, haché avec l'identifiant du rider, et l'appareil est mémorisé. Les routes internes de l'API répondent 404 plutôt que 401 pour ne pas s'annoncer.",
         ),
       ),
       b(
@@ -189,8 +189,8 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         t("Demo data and hosting", "Datos de demo y alojamiento", "Données de démo et hébergement"),
         t(
           "Real event data and demo data live in two database schemas, switched by cookie and disabled in production. Supabase is self-hosted, and the app runs in Docker on a private VPS behind Apache, redeployed by a self-hosted GitHub Actions runner.",
-          "Los datos reales del evento y los de demostración viven en dos esquemas de base de datos, que se cambian con una cookie y están desactivados en producción. Supabase está autoalojado y la app corre en Docker en un VPS privado detrás de Apache, redesplegada por un runner de GitHub Actions propio.",
-          "Les données réelles de l'événement et les données de démo vivent dans deux schémas de base, basculés par cookie et désactivés en production. Supabase est auto-hébergé et l'application tourne dans Docker sur un VPS privé derrière Apache, redéployée par un runner GitHub Actions maison.",
+          "Los datos reales del evento y los de demostración están en dos esquemas de base de datos, que se cambian con una cookie y están desactivados en producción. Supabase está autoalojado y la app corre en Docker en un VPS privado detrás de Apache, redesplegada por un runner de GitHub Actions propio.",
+          "Les données réelles de l'événement et les données de démo sont dans deux schémas de base de données séparés. On passe de l'un à l'autre par un cookie, et cette bascule est désactivée en production. Supabase est auto-hébergé et l'application tourne dans Docker sur un VPS privé derrière Apache, redéployée par un runner GitHub Actions auto-hébergé.",
         ),
       ),
     ],
@@ -225,13 +225,13 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         t(
           "Changes reach the office as they happen, and the work is placed on a map of the islands.",
           "Los cambios llegan a la oficina a medida que ocurren, y el trabajo se sitúa en un mapa de las islas.",
-          "Les changements arrivent au bureau au fil de l'eau, et le travail est placé sur une carte des îles.",
+          "Les changements arrivent au bureau en temps réel, et le travail est placé sur une carte des îles.",
         ),
       ),
     ],
     how: [
       b(
-        t("A PWA that keeps working offline", "Una PWA que sigue funcionando sin conexión", "Une PWA qui continue sans connexion"),
+        t("A PWA that keeps working offline", "Una PWA que sigue funcionando sin conexión", "Une PWA qui fonctionne sans connexion"),
         t(
           "The app is installable and a Workbox service worker keeps it usable when coverage drops, which happens on installation sites.",
           "La app se instala y un service worker de Workbox la mantiene utilizable cuando se pierde la cobertura, algo habitual en los montajes.",
@@ -267,19 +267,19 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         ),
       ),
       b(
-        t("An admin panel for the team", "Un panel de administración para el equipo", "Un panneau d'administration pour l'équipe"),
+        t("An admin panel for the team", "Un panel de administración para el equipo", "Une interface d'administration pour l'équipe"),
         t(
           "The team writes in a rich editor and publishes portfolio pieces and posts on its own, then the public pages refresh by themselves.",
           "El equipo escribe en un editor de texto enriquecido y publica piezas y artículos por su cuenta, y las páginas públicas se actualizan solas.",
-          "L'équipe écrit dans un éditeur riche et publie réalisations et articles seule, puis les pages publiques se mettent à jour d'elles-mêmes.",
+          "L'équipe écrit dans un éditeur de texte enrichi et publie seule ses réalisations et ses articles ; les pages publiques se mettent ensuite à jour toutes seules.",
         ),
       ),
       b(
-        t("Leads, SEO and analytics", "Contactos, SEO y analítica", "Contacts, SEO et analytique"),
+        t("Leads, SEO and analytics", "Contactos, SEO y analítica", "Contacts, SEO et statistiques"),
         t(
           "The contact form and satisfaction surveys post to Zoho, pages carry JSON-LD structured data, and a custom analytics panel reads Google Analytics 4.",
           "El formulario de contacto y las encuestas de satisfacción envían a Zoho, las páginas llevan datos estructurados JSON-LD y un panel de analítica propio lee Google Analytics 4.",
-          "Le formulaire de contact et les enquêtes de satisfaction envoient vers Zoho, les pages portent des données structurées JSON-LD et un panneau d'analytique maison lit Google Analytics 4.",
+          "Le formulaire de contact et les enquêtes de satisfaction envoient vers Zoho, les pages portent des données structurées JSON-LD et un tableau de bord de statistiques sur mesure affiche les données de Google Analytics 4.",
         ),
       ),
     ],
@@ -289,15 +289,15 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         t(
           "The public site is statically generated. Publishing in the admin fires a hook that invalidates a cache tag, and only the affected pages regenerate on the next request, with no rebuild. A one-hour revalidation is the safety net.",
           "La web pública se genera de forma estática. Al publicar en el panel se dispara un hook que invalida una etiqueta de caché y solo se regeneran las páginas afectadas en la siguiente petición, sin reconstruir. Una revalidación cada hora actúa de red de seguridad.",
-          "Le site public est généré statiquement. Publier dans l'admin déclenche un hook qui invalide une étiquette de cache, et seules les pages concernées se régénèrent à la requête suivante, sans rebuild. Une revalidation toutes les heures sert de filet de sécurité.",
+          "Le site public est généré statiquement. Publier dans l'administration déclenche un hook qui invalide une étiquette de cache, et seules les pages concernées se régénèrent à la requête suivante, sans reconstruire le site. Une revalidation toutes les heures sert de filet de sécurité.",
         ),
       ),
       b(
         t("Payload CMS inside the Next.js app", "Payload CMS dentro de la app de Next.js", "Payload CMS dans l'application Next.js"),
         t(
           "Content lives in Payload 3 on SQLite, with a Lexical editor. Media goes to local storage in development and to S3 in production, chosen by environment variables with no code change. The app ships as a Docker container.",
-          "El contenido vive en Payload 3 sobre SQLite, con editor Lexical. Los archivos van a disco en desarrollo y a S3 en producción, según variables de entorno y sin cambiar código. La app se despliega como contenedor Docker.",
-          "Le contenu vit dans Payload 3 sur SQLite, avec un éditeur Lexical. Les médias vont sur disque en développement et sur S3 en production, selon des variables d'environnement, sans changer le code. L'application est livrée en conteneur Docker.",
+          "El contenido se guarda en Payload 3 sobre SQLite, con editor Lexical. Los archivos van a disco en desarrollo y a S3 en producción, según variables de entorno y sin cambiar código. La app se despliega como contenedor Docker.",
+          "Le contenu est stocké dans Payload 3, sur SQLite, avec un éditeur Lexical. Les médias vont sur disque en développement et sur S3 en production, selon des variables d'environnement, sans changer le code. L'application est livrée en conteneur Docker.",
         ),
       ),
     ],
@@ -381,11 +381,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ),
     built: [
       b(
-        t("One panel for the whole fleet", "Un solo panel para todo el parque", "Un seul panneau pour tout le parc"),
+        t("One panel for the whole fleet", "Un solo panel para todo el parque", "Un seul tableau de bord pour tout le parc"),
         t(
           "The company team sees every plant whatever the brand: list, map, alerts, charts and equipment, plus client management in an admin CRM. I built the front end, and the API behind it is a PHP backend written by a colleague at Galaga.",
-          "El equipo de la empresa ve todas las plantas sea cual sea la marca: listado, mapa, alertas, gráficas y equipos, además de la gestión de clientes en un CRM de administración. Yo construí el front, y la API que hay detrás es un backend en PHP escrito por un compañero de Galaga.",
-          "L'équipe de l'entreprise voit toutes les centrales quelle que soit la marque : liste, carte, alertes, graphiques et équipements, plus la gestion des clients dans un CRM d'administration. J'ai construit le front, et l'API derrière est un backend PHP écrit par un collègue de Galaga.",
+          "El equipo de la empresa ve todas las plantas sea cual sea la marca: listado, mapa, alertas, gráficas y equipos, además de la gestión de clientes en un CRM de administración. Yo hice el front, y la API que hay detrás es un backend en PHP escrito por un compañero de Galaga.",
+          "L'équipe de l'entreprise voit toutes les centrales quelle que soit la marque : liste, carte, alertes, graphiques et équipements, plus la gestion des clients dans un CRM d'administration. J'ai développé le front ; l'API derrière est un backend PHP écrit par un collègue de Galaga.",
         ),
       ),
       b(
@@ -490,16 +490,16 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   "reloj-laboral-galaga": {
     brief: t(
       "Spanish companies have had to keep a digital record of working hours since the 2025 labour rules. Galaga Agency built a time-tracking platform for that: employees clock in, administrators supervise, and an official inspector can verify compliance.",
-      "Las empresas españolas deben llevar un registro digital de la jornada según la normativa laboral de 2025. Galaga Agency construyó para ello una plataforma de control horario: los empleados fichan, los administradores supervisan y un inspector oficial puede comprobar el cumplimiento.",
-      "Les entreprises espagnoles doivent tenir un registre numérique du temps de travail selon la réglementation de 2025. Galaga Agency a construit pour cela une plateforme de pointage : les employés pointent, les administrateurs supervisent et un inspecteur officiel peut vérifier la conformité.",
+      "Las empresas españolas deben llevar un registro digital de la jornada según la normativa laboral de 2025. Galaga Agency desarrolló para ello una plataforma de control horario: los empleados fichan, los administradores supervisan y un inspector de trabajo puede comprobar el cumplimiento.",
+      "Les entreprises espagnoles doivent tenir un registre numérique du temps de travail selon la réglementation de 2025. Galaga Agency a développé pour cela une plateforme de pointage : les salariés pointent, les administrateurs supervisent et un inspecteur du travail peut vérifier la conformité.",
     ),
     built: [
       b(
         t("Three areas, three roles", "Tres áreas, tres roles", "Trois espaces, trois rôles"),
         t(
           "Separate dashboards for employees, admins and official inspectors. The inspector portal is read-oriented and keeps its own access log.",
-          "Paneles separados para empleados, administradores e inspectores oficiales. El portal del inspector está pensado para consultar y guarda su propio registro de accesos.",
-          "Des tableaux de bord séparés pour les employés, les administrateurs et les inspecteurs officiels. Le portail de l'inspecteur est orienté consultation et tient son propre journal d'accès.",
+          "Paneles separados para empleados, administradores e inspectores de trabajo. El portal del inspector está pensado para consultar y guarda su propio registro de accesos.",
+          "Des tableaux de bord séparés pour les salariés, les administrateurs et les inspecteurs du travail. Le portail de l'inspecteur est orienté consultation et tient son propre journal d'accès.",
         ),
       ),
       b(
@@ -525,7 +525,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         t(
           "At 23:00 people still clocked in get an email asking if they are still working, and at 23:30 anyone who did not confirm is clocked out automatically. A retention job removes records after four years, the legal retention period.",
           "A las 23:00 quien sigue fichado recibe un correo preguntando si sigue trabajando, y a las 23:30 se ficha la salida de quien no haya confirmado. Una tarea de retención elimina los registros pasados cuatro años, el plazo legal de conservación.",
-          "À 23 h, ceux qui sont encore pointés reçoivent un e-mail demandant s'ils travaillent toujours, et à 23 h 30 ceux qui n'ont pas confirmé sont dépointés automatiquement. Une tâche de rétention supprime les enregistrements après quatre ans, la durée légale de conservation.",
+          "À 23 h, ceux qui sont encore pointés reçoivent un e-mail demandant s'ils travaillent toujours, et à 23 h 30 la sortie de ceux qui n'ont pas confirmé est enregistrée automatiquement. Une tâche de rétention supprime les enregistrements après quatre ans, la durée légale de conservation.",
         ),
       ),
       b(
@@ -559,16 +559,16 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         t("Every section editable from a studio", "Cada sección editable desde un estudio", "Chaque section modifiable depuis un studio"),
         t(
           "Hero, sectors, stats, testimonials, support and calls to action are each backed by a Sanity schema, along with the layout, SEO fields and the legal pages.",
-          "Hero, sectores, cifras, testimonios, asistencia y llamadas a la acción tienen cada uno su esquema en Sanity, igual que el layout, los campos SEO y las páginas legales.",
-          "Hero, secteurs, chiffres, témoignages, assistance et appels à l'action ont chacun leur schéma Sanity, tout comme la mise en page, les champs SEO et les pages légales.",
+          "Cabecera, sectores, cifras, testimonios, asistencia y llamadas a la acción tienen cada uno su esquema en Sanity, igual que el layout, los campos SEO y las páginas legales.",
+          "En-tête, secteurs, chiffres, témoignages, assistance et appels à l'action ont chacun leur schéma Sanity, tout comme la mise en page, les champs SEO et les pages légales.",
         ),
       ),
       b(
         t("Motion that carries the story", "Movimiento que sostiene el relato", "Un mouvement qui porte le récit"),
         t(
           "GSAP ScrollTrigger for parallax, counters, marquees and video carousels, with smooth scrolling.",
-          "GSAP ScrollTrigger para el parallax, los contadores, los marquees y los carruseles de vídeo, con scroll suave.",
-          "GSAP ScrollTrigger pour le parallaxe, les compteurs, les marquees et les carrousels vidéo, avec défilement fluide.",
+          "GSAP ScrollTrigger para el parallax, los contadores, las marquesinas y los carruseles de vídeo, con scroll suave.",
+          "GSAP ScrollTrigger pour la parallaxe, les compteurs, les bandeaux défilants et les carrousels vidéo, avec défilement fluide.",
         ),
       ),
       b(
@@ -582,7 +582,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     how: [
       b(
-        t("The studio lives inside the site", "El estudio vive dentro de la web", "Le studio vit dans le site"),
+        t("The studio lives inside the site", "El estudio va dentro de la web", "Le studio est intégré au site"),
         t(
           "Sanity Studio is mounted at /studio in the same Next.js app, so there is one project to deploy. Pages read content with GROQ queries mapped to UI props, and published changes are served immediately while drafts are not.",
           "Sanity Studio está montado en /studio dentro de la misma app de Next.js, así que hay un solo proyecto que desplegar. Las páginas leen el contenido con consultas GROQ convertidas en props de interfaz, y los cambios publicados se sirven al instante mientras que los borradores no.",
@@ -613,11 +613,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     brief: t(
       "Charpente Menuiserie Durand is a French carpentry business that had no presence online at all. It needed a site that makes it findable by people nearby who are looking for a carpenter.",
       "Charpente Menuiserie Durand es una carpintería francesa que no tenía ninguna presencia en internet. Necesitaba una web que permitiera encontrarla a quien busca un carpintero cerca.",
-      "Charpente Menuiserie Durand est une entreprise de charpente et menuiserie française qui n'avait aucune présence en ligne. Il lui fallait un site qui la rende trouvable par les gens du coin qui cherchent un charpentier.",
+      "Charpente Menuiserie Durand est une entreprise de charpente et menuiserie française qui n'avait aucune présence en ligne. Il lui fallait un site qui la fasse apparaître auprès des gens des environs qui cherchent un charpentier.",
     ),
     built: [
       b(
-        t("A clean, responsive site", "Una web limpia y adaptable", "Un site propre et adaptatif"),
+        t("A clean, responsive site", "Una web limpia y adaptable", "Un site sobre et responsive"),
         t(
           "A clear site that presents the business and its work and reads well on a phone.",
           "Una web clara que presenta el negocio y su trabajo y se lee bien en el móvil.",
@@ -643,7 +643,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     how: [
       b(
-        t("Small on purpose", "Pequeña a propósito", "Petit volontairement"),
+        t("Small on purpose", "Pequeña a propósito", "Petit, et c'est voulu"),
         t(
           "A Next.js and Tailwind site deployed on Vercel. With no backend to run, there is nothing for the business to maintain, host or pay for beyond the domain.",
           "Una web con Next.js y Tailwind desplegada en Vercel. Sin backend que mantener, el negocio no tiene nada que administrar ni alojar aparte del dominio.",
@@ -670,7 +670,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         ),
       ),
       b(
-        t("An admin panel for the organisers", "Un panel para los organizadores", "Un panneau pour les organisateurs"),
+        t("An admin panel for the organisers", "Un panel para los organizadores", "Une administration pour les organisateurs"),
         t(
           "Behind a password, they manage teams, heats, leaderboards, schedules, sponsors, movement standards and the photo gallery.",
           "Tras una contraseña, gestionan equipos, series, clasificaciones, horarios, patrocinadores, estándares de movimientos y la galería de fotos.",
@@ -692,7 +692,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         t(
           "Supabase holds the data and powers the admin and the live leaderboard, so there is no custom server to run during the event.",
           "Supabase guarda los datos y sostiene el panel y la clasificación en vivo, de modo que no hay un servidor propio que atender durante el evento.",
-          "Supabase stocke les données et alimente l'admin et le classement en direct : pas de serveur maison à surveiller pendant l'événement.",
+          "Supabase stocke les données et alimente l'administration et le classement en direct : aucun serveur à surveiller pendant l'événement.",
         ),
       ),
       b(
@@ -710,8 +710,8 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   halden: {
     brief: t(
       "Halden is a concept: a fictional private aviation company at Paris Le Bourget, built to push scroll-driven storytelling. The aircraft, prices and services are invented. It is not a real company and not client work.",
-      "Halden es un concepto: una empresa ficticia de aviación privada en París Le Bourget, creada para llevar al límite el relato guiado por el scroll. Las aeronaves, los precios y los servicios son inventados. No es una empresa real ni un trabajo para un cliente.",
-      "Halden est un concept : une compagnie d'aviation privée fictive basée à Paris Le Bourget, conçue pour pousser le récit guidé par le défilement. Les appareils, les prix et les services sont inventés. Ce n'est ni une vraie entreprise ni un travail client.",
+      "Halden es un concepto: una empresa ficticia de aviación privada en París Le Bourget, creada para llevar al límite el relato guiado por el scroll. Las aeronaves, los precios y los servicios son inventados. No es una empresa real ni un encargo de un cliente.",
+      "Halden est un concept : une compagnie d'aviation privée fictive basée à Paris Le Bourget, conçue pour pousser le récit guidé par le défilement. Les appareils, les prix et les services sont inventés. Ce n'est ni une vraie entreprise ni une commande client.",
     ),
     built: [
       b(
@@ -757,7 +757,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         ),
       ),
       b(
-        t("Everything else is conventional on purpose", "Todo lo demás es convencional a propósito", "Tout le reste est classique volontairement"),
+        t("Everything else is conventional on purpose", "Todo lo demás es convencional a propósito", "Tout le reste est classique, et c'est voulu"),
         t(
           "Vite, React 19 and TypeScript, GSAP ScrollTrigger with Lenis, and Tailwind CSS 4. The aircraft model comes from a Blender script, and a single verify command runs the type check, the linter and a production build.",
           "Vite, React 19 y TypeScript, GSAP ScrollTrigger con Lenis y Tailwind CSS 4. El modelo de la aeronave sale de un script de Blender, y un único comando de verificación ejecuta la comprobación de tipos, el linter y una compilación de producción.",
@@ -772,8 +772,8 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   cinder: {
     brief: t(
       "Cinder is a concept: a fictional smash-burger counter in Corralejo old town, Fuerteventura, built as a restaurant site a real owner could use, running on one film. The restaurant, address, producers, prices and hours are invented. It is not a real restaurant and not client work.",
-      "Cinder es un concepto: un local ficticio de smash burgers en el casco antiguo de Corralejo, Fuerteventura, construido como la web que podría usar un dueño real, sobre una sola película. El restaurante, la dirección, los productores, los precios y los horarios son inventados. No es un restaurante real ni un trabajo para un cliente.",
-      "Cinder est un concept : un comptoir de smash burgers fictif dans la vieille ville de Corralejo, à Fuerteventura, conçu comme le site qu'un vrai restaurateur pourrait utiliser, porté par un seul film. Le restaurant, l'adresse, les producteurs, les prix et les horaires sont inventés. Ce n'est ni un vrai restaurant ni un travail client.",
+      "Cinder es un concepto: un local ficticio de smash burgers en el casco antiguo de Corralejo, Fuerteventura, construido como la web que podría usar un dueño real, sobre una sola película. El restaurante, la dirección, los productores, los precios y los horarios son inventados. No es un restaurante real ni un encargo de un cliente.",
+      "Cinder est un concept : un comptoir de smash burgers fictif dans la vieille ville de Corralejo, à Fuerteventura, conçu comme le site qu'un vrai restaurateur pourrait utiliser, porté par un seul film. Le restaurant, l'adresse, les producteurs, les prix et les horaires sont inventés. Ce n'est ni un vrai restaurant ni une commande client.",
     ),
     built: [
       b(
@@ -781,7 +781,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         t(
           "Five chained clips (the smash on the flat-top, the build, the layers lifting apart, the cut, the pass) play behind the content as you scroll. The CINDER letters open into the footage, and island producers are labelled on the burger.",
           "Cinco clips encadenados (el aplastado en la plancha, el montaje, las capas separándose, el corte, el pase) se reproducen tras el contenido al hacer scroll. Las letras CINDER se abren hacia la imagen y los productores de la isla se etiquetan sobre la hamburguesa.",
-          "Cinq clips enchaînés (le smash sur la plancha, le montage, les couches qui se séparent, la coupe, le passe) défilent derrière le contenu. Les lettres CINDER s'ouvrent sur les images et les producteurs de l'île sont étiquetés sur le burger.",
+          "Cinq clips enchaînés (le steak écrasé sur la plancha, le montage, les couches qui se séparent, la découpe, le passe) défilent derrière le contenu. Les lettres CINDER s'ouvrent sur les images et les producteurs de l'île sont étiquetés sur le burger.",
         ),
       ),
       b(
@@ -789,7 +789,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         t(
           "A kitchen ticket prints the order with rubber stamps, and the menu, delivery and click-and-collect links, opening hours and a map sit over the film. It is in English, Spanish and French.",
           "Un ticket de cocina imprime el pedido con sellos de goma, y la carta, los enlaces de reparto y recogida, los horarios y un mapa se colocan sobre la película. Está en inglés, español y francés.",
-          "Un ticket de cuisine imprime la commande avec des tampons, et la carte, les liens de livraison et de click and collect, les horaires et un plan se posent sur le film. Le site est en anglais, espagnol et français.",
+          "Un ticket de cuisine imprime la commande avec des tampons, et la carte, les liens de livraison et de vente à emporter, les horaires et un plan passent par-dessus le film. Le site est en anglais, espagnol et français.",
         ),
       ),
       b(
@@ -814,7 +814,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         t("Tall screens get their own timing", "Las pantallas altas tienen su propio ritmo", "Les écrans en hauteur ont leur propre rythme"),
         t(
           "Scroll spans live in one constants file, with a longer span for upright screens where the sheets run longer. Some clips fill the screen, while the burger clip is drawn at a set size over a blurred backdrop.",
-          "Los tramos de scroll viven en un único fichero de constantes, con un tramo más largo para pantallas verticales donde las hojas se alargan. Algunos clips llenan la pantalla, y el del burger se dibuja a tamaño fijo sobre un fondo desenfocado.",
+          "Los tramos de scroll están en un único fichero de constantes, con un tramo más largo para pantallas verticales donde las hojas se alargan. Algunos clips llenan la pantalla, y el de la hamburguesa se dibuja a tamaño fijo sobre un fondo desenfocado.",
           "Les durées de défilement sont dans un seul fichier de constantes, avec une durée plus longue pour les écrans en hauteur où les feuilles s'allongent. Certains clips remplissent l'écran, tandis que celui du burger est dessiné à taille fixe sur un fond flouté.",
         ),
       ),

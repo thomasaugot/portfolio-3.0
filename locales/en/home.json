@@ -10,7 +10,38 @@
     "sub": "Hi, I'm Thomas. I build websites, web apps and mobile apps for businesses, including sites with online bookings and dashboards your team edits itself. Four years of React, Next.js and Node, working by the ocean in Fuerteventura.",
     "sub_short": "Hi, I'm Thomas. Four years of React, Next.js and Node, working by the ocean in Fuerteventura.",
     "cta1": "Start a project",
-    "cta2": "View work"
+    "cta2": "View work",
+    "terminal": {
+      "aria": "Terminal listing what I build and how a project runs",
+      "ls": "ls what-i-build/",
+      "items": [
+        "websites      # your team edits texts and photos itself ✓",
+        "web-apps      # customers book, pay, log in ✓",
+        "mobile-apps   # iPhone + Android, one codebase ✓",
+        "the-rest      # servers, domains, email, SEO ✓"
+      ],
+      "cat": "cat how-it-works.json",
+      "pairs": [
+        {
+          "k": "first_call",
+          "v": "\"30 min, no pitch deck\","
+        },
+        {
+          "k": "price",
+          "v": "\"fixed, in writing, from €1,500\","
+        },
+        {
+          "k": "build",
+          "v": "\"you follow it on a private link\","
+        },
+        {
+          "k": "yours",
+          "v": "[\"code\", \"domain\", \"hosting\"]"
+        }
+      ],
+      "status_cmd": "status",
+      "status": "open for projects · reply < 24h"
+    }
   },
   "trusted_label": "Shipped for",
   "sections": {
