@@ -3,23 +3,7 @@ import { notFound } from "next/navigation"
 import { WorkCaseStudy } from "@/components/pages/work/WorkCaseStudy"
 import { buildMetadata, type Locale } from "@/lib/seo"
 import type { Metadata } from "next"
-
-const SLUGS = [
-  "materia-prima",
-  "fronton-king",
-  // "bea-miranda", // hidden — re-enable later this year
-  "binter-montajes-app",
-  "dosxdosgrupoimagen-web",
-  "dosxdos-montadores-app",
-  "energia-solar-canarias",
-  "galaga-agency-website",
-  "reloj-laboral-galaga",
-  "areco-web",
-  "charpente-menuiserie-durand",
-  "phoenix-on-the-beach",
-  "halden",
-  "cinder",
-] as const
+import { WORK_SLUGS, type WorkSlug } from "@/constants/work"
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>
@@ -28,7 +12,7 @@ interface Props {
 export function generateStaticParams() {
   const locales = ["en", "fr", "es"]
   return locales.flatMap((locale) =>
-    SLUGS.map((slug) => ({ locale, slug }))
+    WORK_SLUGS.map((slug) => ({ locale, slug }))
   )
 }
 
@@ -59,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function WorkPage({ params }: Props) {
   const { slug } = await params
-  if (!SLUGS.includes(slug as typeof SLUGS[number])) notFound()
+  if (!WORK_SLUGS.includes(slug as WorkSlug)) notFound()
 
   return <WorkCaseStudy slug={slug} />
 }

@@ -24,6 +24,7 @@ interface SocialItem {
 
 export function HomeSocials() {
   const t = useTranslations("home")
+  const tRoot = useTranslations()
   const items = t.raw("socials.items") as SocialItem[]
 
   return (
@@ -34,20 +35,20 @@ export function HomeSocials() {
           <ParticleHeading className="font-display font-semibold tracking-tight text-[clamp(2.5rem,5.4vw,5.5rem)] leading-[0.95]">{t("socials.section_title")}</ParticleHeading>
         </div>
 
-        <div className="grid gap-0.5 grid-cols-[2fr_1fr_1fr] max-[700px]:grid-cols-1">
+        <div className="grid gap-0.5 grid-cols-[2fr_1fr_1fr] max-[1023px]:grid-cols-1">
           {items.map((s) => (
             <a
               key={s.key}
               href={HREFS[s.key] ?? "#"}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${s.label} — ${s.cta} (opens in new tab)`}
-              className={`card-hover group flex flex-col gap-3 p-7 border border-border no-underline text-inherit keyboard-focus-ring${FEATURED[s.key] ? " bg-surface-2" : " bg-surface"}`}
+              aria-label={`${s.label}: ${s.cta} ${tRoot("a11y.opens_new_tab")}`}
+              className={`card-hover group min-w-0 flex flex-col gap-3 p-7 border border-border no-underline text-inherit keyboard-focus-ring${FEATURED[s.key] ? " bg-surface-2" : " bg-surface"}`}
               data-cta_click="true"
               data-cta_text={s.label}
               data-cta_url={HREFS[s.key] ?? "#"}
             >
-              <div className="flex items-baseline justify-between gap-3" aria-hidden="true">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1" aria-hidden="true">
                 <span className="font-display text-subheading font-semibold tracking-[-0.02em] text-text">{s.label}</span>
                 <span className="text-body font-mono text-primary tracking-[0.04em]">{s.handle}</span>
               </div>

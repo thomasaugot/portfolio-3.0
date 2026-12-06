@@ -1,23 +1,7 @@
 import type { MetadataRoute } from "next"
 import { SITE_URL, LOCALES } from "@/lib/seo"
 import { getAllSlugs as getAllBlogSlugs, getPost as getBlogPost } from "@/lib/blog"
-
-// Keep in sync with app/[locale]/work/[slug]/page.tsx SLUGS
-const WORK_SLUGS = [
-  "materia-prima",
-  "fronton-king",
-  "binter-montajes-app",
-  "dosxdosgrupoimagen-web",
-  "dosxdos-montadores-app",
-  "energia-solar-canarias",
-  "galaga-agency-website",
-  "reloj-laboral-galaga",
-  "areco-web",
-  "charpente-menuiserie-durand",
-  "phoenix-on-the-beach",
-  "halden",
-  "cinder",
-]
+import { WORK_SLUGS } from "@/constants/work"
 
 function alternates(path: string) {
   const norm = path === "" || path === "/" ? "" : path
@@ -74,20 +58,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   }
 
-  // Blog posts — only emit per-locale entries where a translation actually exists.
-  // Posts with `medium` canonical pointing off-site are skipped (don't want Google indexing them as duplicates).
+  // Blog posts: one entry per language the post is really written in.
   for (const slug of getAllBlogSlugs()) {
-    for (const locale of LOCALES) {
+    const written = LOCALES.filter((l) => getBlogPost(slug, l)?.locale === l)
+    const languages = Object.fromEntries(written.map((l) => [l, `${SITE_URL}/${l}/blog/${slug}`]))
+    for (const locale of written) {
       const post = getBlogPost(slug, locale)
       if (!post) continue
-      if (post.locale !== locale) continue              // skip locale fallbacks (don't duplicate)
-      if (post.medium) continue                          // canonical points to Medium — don't index our copy
       entries.push({
         url: `${SITE_URL}/${locale}/blog/${slug}`,
         lastModified: new Date(post.date),
         changeFrequency: "monthly",
         priority: 0.6,
-        alternates: { languages: alternates(`/blog/${slug}`) },
+        alternates: { languages },
       })
     }
   }

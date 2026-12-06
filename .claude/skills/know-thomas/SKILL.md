@@ -5,7 +5,7 @@ description: Who Thomas Augot is and how he works — background, stack, clients
 
 # Thomas Augot
 
-Full-stack developer. **Fuerteventura**, Canary Islands, Spain (UTC+0).
+Full-stack developer. **Fuerteventura** (Corralejo), Canary Islands, Spain (UTC+0). Never write Las Palmas or Gran Canaria as where he lives.
 Works at **Galaga Agency** (Las Palmas — digital transformation and immersive marketing).
 
 - Portfolio: https://www.helloimtom.dev · LinkedIn: https://www.linkedin.com/in/thomas-augot/
@@ -18,7 +18,7 @@ Works at **Galaga Agency** (Las Palmas — digital transformation and immersive 
 ## Background — the part worth telling
 
 Born in **Nantes, France**. **Self-taught, then a bootcamp** — no CS degree. Before software:
-**kitchens, aviation, customer service**. Has lived in **nine places** across France, Australia, Ireland,
+**kitchens, aviation, sales**. Has lived in **nine places** across France, Australia, Ireland,
 Spain, New Zealand and Germany.
 
 Don't flatten this into "experienced developer", and never write it as an apology for a

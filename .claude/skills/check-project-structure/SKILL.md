@@ -82,22 +82,21 @@ Rules:
 - Translate the copy. An error page in the wrong language is worse than none.
 - A route whose data source is flaky deserves its own `error.tsx`, not just the segment one.
 
-## `loading.tsx` — not used in this stack
+## `loading.tsx` — `PageLoading` on every route that awaits data
 
-Do not create one. Every project here mounts a `PageLoader`, and loading is already owned:
+Superseded the old "no loading.tsx" rule (Aug 2026). See 15-PERFORMANCE.md, "Page loading
+state": every route that awaits something gets
 
-| Mechanism | Fires | Covers |
-|---|---|---|
-| `PageLoader` | client, post-hydration, until `appReady` | fonts, first paint, app boot |
-| `exitPage` / `enterPage` | client, during `navigateTo` | the gap between routes (a content
-  crossfade — there is no overlay, see 06-TRANSITIONS) |
+```tsx
+// app/[locale]/<route>/loading.tsx
+import { PageLoading } from "@/components/layout/PageLoading"
+export default function Loading() { return <PageLoading /> }
+```
 
-On first load a `loading.tsx` streams before hydration and is then covered by `PageLoader`
-anyway — the user never sees it. On client navigation `navigateTo` awaits `exitPage` before
-`router.push`, so the ink curtain is already down while the server fetches. A third loading
-state has no moment in which to appear.
-
-Settled 2026-08-22 — do not re-propose it.
+`PageLoading` shows nothing for the first second, then the brand mark over three dots, and
+hands the entrance to `PageShell` (`PAGE_LOADED_EVENT`). Not a skeleton. Two routes have none:
+the `[...unmatched]` catch-all and a login page with no server data. `PageLoader` (initial boot)
+is a different component and still covers the first load.
 
 ## API routes vs server actions
 

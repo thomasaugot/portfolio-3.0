@@ -23,8 +23,6 @@ export function HomeProcess() {
         </div>
 
         <div data-anim="proc-list" className="relative border border-border">
-          {/* Lime rail that grows down the list as you scroll; step numbers light up as it passes */}
-          <span data-anim="proc-rail" aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-[1] h-full w-[3px] origin-top scale-y-0 bg-primary" />
           {steps.map((step, idx) => (
             <div key={step.n} data-anim="proc-row" className={`proc-row border-r border-b border-border${idx === steps.length - 1 ? " border-b-0" : ""}`}>
               <span data-anim="proc-num" className="proc-num text-caption text-text-subtle">{step.n}</span>

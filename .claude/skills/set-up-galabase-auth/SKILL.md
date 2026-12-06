@@ -12,7 +12,7 @@ This skill fires on login and magic-link-email requests, but it is **specific to
 custom backend.
 
 Before step 1, confirm the backend:
-- Check `package.json`, `.env.production.example`, `lib/supabase/`, `docs/GALABASE.md`.
+- Check `package.json`, `.env.example`, `lib/supabase/`, `docs/GALABASE.md`.
 - A `NEXT_PUBLIC_SUPABASE_URL` pointing at a `supabase.co` domain means **Supabase Cloud**,
   not Galabase — the GoTrue/SMTP steps below do not apply.
 - If it is not Galabase, say so and stop. Do not apply VPS-level GoTrue configuration to a

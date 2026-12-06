@@ -14,12 +14,6 @@ export function HomeHero() {
   const sectionRef = useRef<HTMLElement>(null)
   useHeroInteractions(sectionRef)
 
-  const meta = [
-    [t("meta1_k"), t("meta1_v")],
-    [t("meta2_k"), t("meta2_v")],
-    [t("meta3_k"), t("meta3_v")],
-  ] as [string, string][]
-
   return (
     <section ref={sectionRef} data-anim="hero" className="relative min-h-svh flex flex-col justify-center pt-[clamp(80px,10vh,130px)] pb-[clamp(24px,5vh,60px)] overflow-hidden">
       {/* Blueprint backdrop: cursor-lit grid + glow, and the boot scan line */}
@@ -31,7 +25,8 @@ export function HomeHero() {
 
           {/* Left column */}
           <div data-anim="hero-left" className="flex flex-col justify-around gap-8">
-            <span className="text-label font-mono" data-anim="hero-left-item">{t("eyebrow")}</span>
+            {/* phones and tablets only: on desktop the headline opens the page on its own */}
+            <span className="text-label font-mono min-[901px]:hidden" data-anim="hero-left-item">{t("eyebrow")}</span>
 
             <ParticleHeading
               as="h1"
@@ -48,8 +43,10 @@ export function HomeHero() {
               </span>
             </ParticleHeading>
 
+            {/* beside the terminal the paragraph only says who; without it (under 901px) it also says what */}
             <p className="text-body leading-[1.55]" data-anim="hero-left-item">
-              {t("sub")}
+              <span className="min-[901px]:hidden">{t("sub")}</span>
+              <span className="max-[900px]:hidden">{t("sub_short")}</span>
             </p>
 
             <div className="flex gap-5 items-center flex-wrap pb-3" data-anim="hero-left-item">
@@ -59,29 +56,20 @@ export function HomeHero() {
                 <span className="inline-block transition-transform duration-[0.35s] ease-snappy group-hover:translate-x-1"><IconArrow /></span>
               </TransitionLink>
               </span>
-              <TransitionLink href="#work" className="inline-flex items-center gap-2 font-mono text-[16px] tracking-[0.02em] py-3.5 text-text-muted no-underline whitespace-nowrap select-none transition-colors duration-normal ease-out hover:text-primary keyboard-focus-ring" data-cta_click="true" data-cta_text="View work" data-cta_url="#work">
+              <TransitionLink href="#showcase" className="inline-flex items-center gap-2 font-mono text-[16px] tracking-[0.02em] py-3.5 text-text-muted no-underline whitespace-nowrap select-none transition-colors duration-normal ease-out hover:text-primary keyboard-focus-ring" data-cta_click="true" data-cta_text="View work" data-cta_url="#showcase">
                 {t("cta2")} <span aria-hidden="true">→</span>
               </TransitionLink>
             </div>
           </div>
 
           {/* Right column — terminal */}
-          <div className="flex flex-col max-[900px]:hidden" data-anim="hero-right">
-            <div data-tilt className="flex flex-1 flex-col will-change-transform [transform-style:preserve-3d]">
+          <div className="flex flex-col justify-center max-[900px]:hidden" data-anim="hero-right">
+            {/* the terminal is as tall as what it prints, never stretched to the column */}
+            <div data-tilt className="flex flex-col will-change-transform [transform-style:preserve-3d]">
               <HomeTerminal />
             </div>
           </div>
 
-        </div>
-
-        {/* Meta stats — full width below */}
-        <div className="flex gap-10 border-t border-border pt-5 max-[900px]:flex-wrap" data-anim="hero-meta">
-          {meta.map(([k, v]) => (
-            <div key={k}>
-              <span className="text-label font-mono block mb-1">{k}</span>
-              <span className="text-body">{v}</span>
-            </div>
-          ))}
         </div>
       </Shell>
     </section>

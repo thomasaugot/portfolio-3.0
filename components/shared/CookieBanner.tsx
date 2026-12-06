@@ -36,6 +36,7 @@ const COPY: Record<string, {
   eyebrow: string
   title: string
   body: string
+  bar: string
   policy: string
   customize: string
   acceptAll: string
@@ -51,6 +52,7 @@ const COPY: Record<string, {
     eyebrow: "[ PRIVACY ]",
     title: "This site uses cookies.",
     body: "We use cookies for analytics and bot protection. No advertising or cross-site tracking — ever.",
+    bar: "Cookies for analytics and bot protection only. No ads.",
     policy: "Read the privacy policy →",
     customize: "Customize",
     acceptAll: "Accept all",
@@ -66,6 +68,7 @@ const COPY: Record<string, {
     eyebrow: "[ CONFIDENTIALITÉ ]",
     title: "Ce site utilise des cookies.",
     body: "Nous utilisons des cookies pour les analyses et la protection contre les bots. Aucun cookie publicitaire ni suivi tiers.",
+    bar: "Cookies d'analyse et anti-bots uniquement. Aucune publicité.",
     policy: "Lire la politique de confidentialité →",
     customize: "Personnaliser",
     acceptAll: "Tout accepter",
@@ -81,6 +84,7 @@ const COPY: Record<string, {
     eyebrow: "[ PRIVACIDAD ]",
     title: "Este sitio usa cookies.",
     body: "Usamos cookies para analíticas y protección contra bots. Sin cookies publicitarias ni rastreo entre sitios.",
+    bar: "Solo cookies de analítica y antibots. Sin publicidad.",
     policy: "Leer la política de privacidad →",
     customize: "Personalizar",
     acceptAll: "Aceptar todo",
@@ -179,39 +183,76 @@ export function CookieBanner() {
 
   if (!visible) return null
 
-  return (
-    <>
-      <div className="fixed inset-0 bg-black/40 backdrop-blur-[2px] animate-[chat-in_0.3s_var(--ease-out)_forwards]" style={{ zIndex: "var(--z-cookie)" }} aria-hidden="true" />
+  // First visit: a slim bar along the bottom, so the page and its buttons stay visible.
+  // The full card below only opens from "Customize" or the footer's cookie settings link.
+  if (step === "main") {
+    return (
       <div
         role="dialog"
-        aria-modal="true"
-        aria-label="Cookie preferences"
-        style={{ zIndex: "calc(var(--z-cookie) + 1)" }}
-        className="fixed bottom-6 right-6 max-[520px]:bottom-0 max-[520px]:right-0 max-[520px]:left-0 w-full max-w-sm bg-bg border border-border shadow-md flex flex-col animate-[chat-in_0.4s_var(--ease-out)_forwards]"
+        aria-modal="false"
+        aria-label={c.title}
+        style={{ zIndex: "var(--z-cookie)" }}
+        className="fixed inset-x-0 bottom-0 bg-bg border-t border-border animate-[chat-in_0.4s_var(--ease-out)_forwards]"
+      >
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-x-8 gap-y-2 px-6 py-3 max-[760px]:flex-col max-[760px]:items-stretch max-[520px]:px-3 max-[520px]:py-2.5">
+          <p className="text-body-sm font-mono text-text-muted">
+            {c.bar}{" "}
+            <TransitionLink
+              href={`/${language}/privacy`}
+              className="keyboard-focus-ring text-primary no-underline whitespace-nowrap transition-opacity duration-150 hover:opacity-70"
+              onClick={() => setVisible(false)}
+            >
+              {c.policy}
+            </TransitionLink>
+          </p>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              onClick={() => setStep("customize")}
+              aria-label={c.customize}
+              className="keyboard-focus-ring inline-flex items-center justify-center gap-2 text-body font-mono px-3 py-2 border border-dashed border-border-2 transition-colors duration-200 hover:border-text-subtle hover:text-text"
+            >
+              <FiSliders size={14} aria-hidden="true" />
+              <span className="max-[520px]:hidden">{c.customize}</span>
+            </button>
+            <button
+              onClick={declineAll}
+              className="keyboard-focus-ring whitespace-nowrap text-body font-mono px-4 max-[520px]:px-3 py-2 border border-border-2 text-text transition-colors duration-200 hover:border-text-subtle max-[760px]:flex-1"
+            >
+              {c.declineAll}
+            </button>
+            <button
+              onClick={acceptAll}
+              className="keyboard-focus-ring whitespace-nowrap text-body font-mono font-medium px-4 max-[520px]:px-3 py-2 bg-primary text-black border border-primary cursor-pointer transition-colors duration-200 hover:bg-primary-deep hover:border-primary-deep max-[760px]:flex-1"
+            >
+              {c.acceptAll}
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <>
+      {/* Non-modal card: no backdrop, the page stays sharp and usable behind it. */}
+      <div
+        role="dialog"
+        aria-modal="false"
+        aria-label={c.title}
+        style={{ zIndex: "var(--z-cookie)" }}
+        className="fixed bottom-6 right-6 max-[520px]:bottom-3 max-[520px]:right-3 max-[520px]:left-3 max-[520px]:w-auto w-full max-w-sm max-h-[calc(100dvh-1.5rem)] overflow-y-auto bg-bg border border-border shadow-md flex flex-col animate-[chat-in_0.4s_var(--ease-out)_forwards]"
       >
 
           {/* Header */}
-          <div className="px-6 pt-6 pb-4 border-b border-border">
-            <p className="text-caption font-mono text-text-subtle tracking-widest uppercase mb-3">{c.eyebrow}</p>
-            <h2 className="font-display font-semibold text-[clamp(1.4rem,3vw,2rem)] tracking-tight leading-[1.1] text-text">
+          <div className="px-6 max-[520px]:px-4 pt-6 max-[520px]:pt-4 pb-4 max-[520px]:pb-2.5 border-b border-border">
+            <p className="text-caption font-mono text-text-subtle tracking-widest uppercase mb-3 max-[520px]:mb-1.5">{c.eyebrow}</p>
+            <h2 className="font-display font-semibold text-[clamp(1.4rem,3vw,2rem)] max-[520px]:text-[1.15rem] tracking-tight leading-[1.1] text-text">
               {c.title}
             </h2>
           </div>
 
           {/* Body */}
-          <div className="px-6 py-5 flex-1">
-            {step === "main" ? (
-              <>
-                <p className="text-body text-text-muted leading-[1.7] mb-5">{c.body}</p>
-                <TransitionLink
-                  href={`/${language}/privacy`}
-                  className="text-caption font-mono text-primary no-underline hover:opacity-70 transition-opacity duration-150"
-                  onClick={() => setVisible(false)}
-                >
-                  {c.policy}
-                </TransitionLink>
-              </>
-            ) : (
+          <div className="px-6 max-[520px]:px-4 py-5 max-[520px]:py-3 flex-1">
               <div className="flex flex-col divide-y divide-border">
                 {/* Necessary — always on */}
                 <div className="flex items-start justify-between gap-6 py-4 first:pt-0">
@@ -246,37 +287,10 @@ export function CookieBanner() {
                   <Toggle checked disabled />{/* Turnstile is strictly necessary — always on */}
                 </div>
               </div>
-            )}
           </div>
 
           {/* Footer */}
-          <div className="px-6 pb-6 pt-4 border-t border-border flex flex-wrap gap-3 justify-between items-center">
-            {step === "main" ? (
-              <>
-                <button
-                  onClick={() => setStep("customize")}
-                  className="keyboard-focus-ring inline-flex items-center gap-2 text-body font-mono px-3 py-2.5 border border-dashed border-border-2 text-text-muted transition-colors duration-200 hover:border-text-subtle hover:text-text"
-                >
-                  <FiSliders size={14} aria-hidden="true" />
-                  {c.customize}
-                </button>
-                <div className="flex gap-3">
-                  <button
-                    onClick={declineAll}
-                    className="keyboard-focus-ring text-body font-mono px-5 py-2.5 border border-border text-text-muted transition-colors duration-200 hover:border-text-subtle hover:text-text"
-                  >
-                    {c.declineAll}
-                  </button>
-                  <button
-                    onClick={acceptAll}
-                    className="keyboard-focus-ring text-body font-mono font-medium px-5 py-2.5 bg-primary text-black border border-primary cursor-pointer transition-colors duration-200 hover:bg-primary-deep hover:border-primary-deep"
-                  >
-                    {c.acceptAll}
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
+          <div className="px-6 max-[520px]:px-4 pb-6 max-[520px]:pb-4 pt-4 max-[520px]:pt-3 border-t border-border flex flex-wrap gap-3 max-[520px]:gap-2 justify-between items-center">
                 <button
                   onClick={() => setStep("main")}
                   className="keyboard-focus-ring text-body font-mono text-text-subtle transition-colors duration-150 hover:text-text"
@@ -286,8 +300,6 @@ export function CookieBanner() {
                 <Button onClick={savePrefs} variant="filled">
                   {c.savePrefs}
                 </Button>
-              </>
-            )}
           </div>
       </div>
     </>

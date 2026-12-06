@@ -5,11 +5,15 @@ import { useChatConversation } from "@/hooks/useChatConversation"
 import { useTranslations, useLocale } from "next-intl"
 import { appConfig } from "@/config/app.config"
 import { Shell } from "@/components/layout/Shell"
+import { whatsappHref } from "@/constants/contact"
+import { IconWhatsapp } from "@/components/ui/Icons"
 import { Button } from "@/components/ui/Button"
 
 export function HomeContact() {
   const t = useTranslations("home")
+  const tRoot = useTranslations()
   const locale = useLocale()
+  const waHref = whatsappHref(t("contact.whatsapp_message"))
   const chat = useChatConversation(locale)
 
   return (
@@ -38,7 +42,7 @@ export function HomeContact() {
                 <p className="text-caption font-mono text-text-subtle uppercase tracking-wider mb-1.5">{t("contact.direct")}</p>
                 <a
                   href={`mailto:${appConfig.email}`}
-                  className="text-primary text-[clamp(18px,2vw,28px)] font-mono no-underline transition-opacity duration-150 hover:opacity-75 keyboard-focus-ring"
+                  className="inline-block py-2 break-all text-primary text-[clamp(18px,2vw,28px)] font-mono no-underline transition-opacity duration-150 hover:opacity-75 keyboard-focus-ring"
                 >
                   {appConfig.email}
                 </a>
@@ -54,9 +58,26 @@ export function HomeContact() {
                   data-cta_url={appConfig.calLink}
                 >
                   {t("contact.call_cta")}
-                  <span className="sr-only"> (opens in new tab)</span>
+                  <span className="sr-only"> {tRoot("a11y.opens_new_tab")}</span>
                 </Button>
               </div>
+              {waHref && (
+                <div>
+                  <p className="text-caption font-mono text-text-subtle uppercase tracking-wider mb-2">{t("contact.whatsapp_label")}</p>
+                  <Button
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta_click="true"
+                    data-cta_text="WhatsApp"
+                    data-cta_url={waHref}
+                  >
+                    <IconWhatsapp size={18} />
+                    {t("contact.whatsapp_cta")}
+                    <span className="sr-only"> {tRoot("a11y.opens_new_tab")}</span>
+                  </Button>
+                </div>
+              )}
             </div>
           </div>
 
@@ -64,7 +85,7 @@ export function HomeContact() {
           <ChatConversationPanel
             {...chat}
             locale={locale}
-            className=" h-150"
+            className="h-150 max-[900px]:h-auto max-[900px]:max-h-150"
           />
         </div>
       </Shell>

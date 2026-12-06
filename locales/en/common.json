@@ -2,7 +2,7 @@
   "nav": {
     "home": "Home",
     "services": "Services",
-    "work": "Portfolio",
+    "work": "Work",
     "process": "Process",
     "stack": "Stack",
     "about": "About",
@@ -32,7 +32,7 @@
     "title_b": "doesn't exist",
     "title_c":  "at least not here.",
     "sub": "The URL is wrong, the page moved, or it never shipped. Either way, nothing to render. Try one of the routes below, or head back home.",
-    "terminal_user": "thomas@las-palmas",
+    "terminal_user": "thomas@fuerteventura",
     "terminal_path": "~/site",
     "log_1_cmd": "curl -I $REQUEST_URL",
     "log_1_out": "HTTP/2 404 Not Found",
@@ -65,5 +65,16 @@
     "body": "Once a month: what I'm building, what I'm learning. No spam.",
     "placeholder": "your@email.com",
     "btn": "Subscribe"
+  },
+  "a11y": {
+    "skip_to_main": "Skip to main content",
+    "opens_new_tab": "(opens in new tab)",
+    "page_ready": "Page ready",
+    "your_answer": "Your answer",
+    "send": "Send"
+  },
+  "loader": {
+    "decrypting": "decrypting",
+    "ready": "ready"
   }
 }

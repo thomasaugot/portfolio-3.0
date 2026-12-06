@@ -1,8 +1,10 @@
 "use client"
+import { useTranslations } from "next-intl"
 
 interface SkipLinkProps { targetId: string }
 
 export function SkipLink({ targetId }: SkipLinkProps) {
+  const t = useTranslations("a11y")
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
     const target = document.getElementById(targetId)
@@ -22,7 +24,7 @@ export function SkipLink({ targetId }: SkipLinkProps) {
         "z-[calc(var(--z-loader)+10)] keyboard-focus-ring",
       ].join(" ")}
     >
-      Skip to main content
+      {t("skip_to_main")}
     </a>
   )
 }

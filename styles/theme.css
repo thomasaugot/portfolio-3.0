@@ -48,7 +48,7 @@
   --color-border-2:     #3a3a34;
   --color-text:         #f4f1e8;
   --color-text-muted:   #a3a097;
-  --color-text-subtle:  #6b685f;
+  --color-text-subtle:  #8f8c82;
   --color-primary:      #d4ff3a;
   --color-primary-deep: #b8e02a;
   --color-primary-warm: #ff5b1f;
@@ -310,7 +310,7 @@ html[data-theme="light"] ::selection { background: var(--color-primary-glow); co
 
 /* Solid offset shadow on lime text — matches button style */
 html[data-theme="light"] .text-primary {
-  text-shadow: 4px 4px 0 rgba(26,26,23,1);
+  text-shadow: none;
 }
 
 
@@ -318,7 +318,7 @@ html[data-theme="light"] .text-primary {
 html[data-theme="light"] h1 .text-primary,
 html[data-theme="light"] .text-display .text-primary,
 html[data-theme="light"] .text-title .text-primary {
-  text-shadow: 4px 4px 0 rgba(26,26,23,1);
+  text-shadow: none;
 }
 
 /* Same offset shadow on any lime decoration: eyebrow dots, tag-chip hover, borders */
@@ -343,9 +343,16 @@ html[data-theme="light"] [class*="border-primary"]:not([class*="hover\\:border-p
 
 /* Lime text: black outline via stroke (paint-order works on text) + offset shadow */
 html[data-theme="light"] .text-primary {
-  -webkit-text-stroke: 1.5px #1a1a17;
-  paint-order: stroke fill;
-  text-shadow: 4px 4px 0 #1a1a17;
+  /* accent words: solid ink with a lime highlight band behind the lower part */
+  color: var(--color-text) !important;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  background-image: linear-gradient(var(--color-primary-glow), var(--color-primary-glow));
+  background-size: 100% 0.4em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* Small lime text (14-16px): very thin stroke + 1px offset shadow (don't bold the glyphs) */
@@ -353,9 +360,8 @@ html[data-theme="light"] .text-\[14px\].text-primary,
 html[data-theme="light"] .text-\[15px\].text-primary,
 html[data-theme="light"] .text-\[16px\].text-primary,
 html[data-theme="light"] .text-sm.text-primary {
-  -webkit-text-stroke: 0.4px #1a1a17 !important;
-  paint-order: stroke fill !important;
-  text-shadow: 1px 1px 0 #1a1a17 !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
 }
 
 /* Tiny lime text (≤13px): no stroke (illegible), use deep olive instead */
@@ -365,7 +371,7 @@ html[data-theme="light"] .text-\[13px\].text-primary,
 html[data-theme="light"] .text-xs.text-primary {
   -webkit-text-stroke: 0 !important;
   text-shadow: none !important;
-  color: var(--color-primary-glow) !important;
+  color: var(--color-text) !important;
   font-weight: 700 !important;
 }
 
@@ -384,6 +390,7 @@ html[data-theme="light"] .text-primary.inline-flex {
   -webkit-text-stroke: 0 !important;
   text-shadow: none !important;
   color: var(--color-text) !important;
+  background-image: none !important;
   text-decoration: none !important;
   width: fit-content;
   font-weight: 400 !important;
@@ -494,17 +501,11 @@ html[data-theme="light"] span.font-mono.border:hover {
   color: var(--color-text) !important;
 }
 
-/* Process row lime accent bar on hover: thicker + outlined + offset shadow */
-html[data-theme="light"] .proc-row::before {
-  width: 6px;
-  background: var(--color-primary-glow);
-  box-shadow: 0 0 0 1.5px #1a1a17, 3px 0 0 #1a1a17;
-}
 html[data-theme="light"] .proc-row {
   overflow: visible !important;
 }
 
-/* Service cards: hard black borders, lime hover top-stripe stays */
+/* Service cards: hard black borders, offset shadow on hover */
 html[data-theme="light"] .service-card {
   border-color: #1a1a17 !important;
 }

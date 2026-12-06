@@ -1,10 +1,16 @@
 import type { Metadata } from "next"
+import { headers } from "next/headers"
+import { routing } from "@/i18n/routing"
 import { JetBrains_Mono, Space_Grotesk, Instrument_Serif } from "next/font/google"
 import "@/globals.css"
 
 // Runs before first paint to apply the saved theme — prevents the light-mode
 // flash on hard reload. Default is dark when no preference is stored.
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("theme")==="light"?"light":"dark";var d=document.documentElement;d.setAttribute("data-theme",t);d.style.colorScheme=t;d.style.backgroundColor=t==="light"?"#f2f1ea":"#0b0b0a";}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();`
+// Light mode switched off (Dec 2026): always dark, whatever was saved before.
+// To bring it back, restore the line below and the ThemeToggle in Navbar and MobileMenu;
+// the light styles (html[data-theme="light"] in styles/theme.css) are still there.
+// const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("theme")==="light"?"light":"dark";var d=document.documentElement;d.setAttribute("data-theme",t);d.style.colorScheme=t;d.style.backgroundColor=t==="light"?"#f2f1ea":"#0b0b0a";}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();`
+const THEME_INIT_SCRIPT = `(function(){var d=document.documentElement;d.setAttribute("data-theme","dark");d.style.colorScheme="dark";d.style.backgroundColor="#0b0b0a";})();`
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -51,10 +57,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://helloimtom.dev" },
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Set by proxy.ts from the URL; pages outside the proxy (admin) fall back to the default.
+  const requested = (await headers()).get("x-next-intl-locale") ?? ""
+  const lang = (routing.locales as readonly string[]).includes(requested) ? requested : routing.defaultLocale
+
   return (
     <html
-      lang="en"
+      lang={lang}
       data-theme="dark"
       suppressHydrationWarning
       style={{ colorScheme: "dark", backgroundColor: "#0b0b0a" }}

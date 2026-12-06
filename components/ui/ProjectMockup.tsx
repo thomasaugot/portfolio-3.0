@@ -1,44 +1,36 @@
 "use client"
 
-import { BrowserFrame, PhoneFrame } from "@/components/ui/DeviceMockup"
+import { BrowserFrame, PhoneFrame, PHONE_OVER_LAPTOP } from "@/components/ui/DeviceMockup"
 
-const SCENE = "relative w-full h-full flex justify-center pt-10 px-8 pb-8"
+const SCENE = "relative w-full h-full flex items-center justify-center"
+
+/** The laptop fills its panel, held back only on short windows so it never leaves it. */
+export const LAPTOP_SIZE = "relative shrink-0 z-[1] w-[min(94%,calc((100svh-250px)*1.45))] max-[900px]:w-[92%]"
+/** A phone alone: as tall as the panel allows. */
+const PHONE_SIZE = "w-[min(44%,calc((100svh-290px)*0.47))] max-[900px]:w-[min(46%,220px)]"
 
 // ─── WebMockup ────────────────────────────────────────────────────────────────
 
 export type WebMockupProps = {
   desktop: string
   mobile?: string
-  domain?: string
   sizes?: string
   mobileSizes?: string
-  mobileOverlayClassName?: string
   priority?: boolean
-  containerClassName?: string
-  innerClassName?: string
+  /** width of the laptop in its scene, when the default (a full-height panel) does not fit */
+  size?: string
 }
 
-export function WebMockup({
-  desktop,
-  mobile,
-  domain,
-  sizes = "(max-width: 900px) 80vw, 40vw",
-  mobileSizes = "100px",
-  mobileOverlayClassName = "absolute right-2 -bottom-2 w-[24%] sm:right-4 sm:bottom-6 sm:w-[20%] z-[2]",
-  priority = false,
-  containerClassName,
-  innerClassName = "relative w-[78%] shrink-0 z-[1]",
-}: WebMockupProps) {
+export function WebMockup({ desktop, mobile, sizes = "(max-width: 900px) 92vw, 46vw", mobileSizes = "160px", priority = false, size = LAPTOP_SIZE }: WebMockupProps) {
   return (
-    <div className={containerClassName ?? `${SCENE} items-end`}>
-      <div className={innerClassName}>
+    <div className={SCENE}>
+      <div className={size}>
         <BrowserFrame
           src={desktop}
           alt=""
           sizes={sizes}
-          domain={domain}
           priority={priority}
-          phoneOverlay={mobile ? { src: mobile, sizes: mobileSizes, className: mobileOverlayClassName } : undefined}
+          phoneOverlay={mobile ? { src: mobile, sizes: mobileSizes, className: PHONE_OVER_LAPTOP } : undefined}
         />
       </div>
     </div>
@@ -51,35 +43,18 @@ export type MobileMockupProps = {
   mobile: string
   mobile2?: string
   sizes?: string
-  mobile2Sizes?: string
-  primaryClassName?: string
-  secondaryClassName?: string
   priority?: boolean
-  containerClassName?: string
+  /** width of the phone in its scene, when the default (a full-height panel) does not fit */
+  size?: string
 }
 
-export function MobileMockup({
-  mobile,
-  mobile2,
-  sizes = "(max-width: 900px) 35vw, 140px",
-  mobile2Sizes = "130px",
-  primaryClassName = "relative w-[30%] -translate-x-2 max-[900px]:w-[35%] max-[900px]:translate-x-0 z-[2]",
-  secondaryClassName = "relative w-[30%] translate-x-4 scale-90 opacity-60 z-[1] max-[900px]:hidden",
-  priority = false,
-  containerClassName,
-}: MobileMockupProps) {
+export function MobileMockup({ mobile, mobile2, sizes = "(max-width: 900px) 46vw, 320px", priority = false, size = PHONE_SIZE }: MobileMockupProps) {
   return (
-    <div className={containerClassName ?? `${SCENE} items-center`}>
+    <div className={SCENE}>
       {mobile2 && (
-        <PhoneFrame src={mobile2} alt="" sizes={mobile2Sizes} className={secondaryClassName} />
+        <PhoneFrame src={mobile2} alt="" sizes={sizes} className={`relative translate-x-[18%] scale-90 opacity-60 z-[1] max-[900px]:hidden ${size}`} />
       )}
-      <PhoneFrame
-        src={mobile}
-        alt=""
-        sizes={sizes}
-        priority={priority}
-        className={primaryClassName}
-      />
+      <PhoneFrame src={mobile} alt="" sizes={sizes} priority={priority} className={`relative z-[2] ${mobile2 ? "-translate-x-[18%] max-[900px]:translate-x-0" : ""} ${size}`} />
     </div>
   )
 }

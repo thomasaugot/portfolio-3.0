@@ -5,7 +5,7 @@ import { ParticleHeading } from "@/components/ui/ParticleHeading"
 import { PageReadyMarker } from "@/components/blog/PageReadyMarker"
 import { TechTag } from "@/components/ui/TechTag"
 import { getAllSlugs, getPost } from "@/lib/blog"
-import { buildMetadata, SITE_URL, SITE_NAME, type Locale } from "@/lib/seo"
+import { buildMetadata, SITE_URL, SITE_NAME, LOCALES, type Locale } from "@/lib/seo"
 import { appConfig } from "@/config/app.config"
 import type { Metadata } from "next"
 
@@ -30,9 +30,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/blog/${slug}`,
   })
 
-  // If the article was originally published on Medium, point canonical there.
-  if (post.medium) {
-    md.alternates = { ...md.alternates, canonical: post.medium }
+  // This site is the original, also for posts that are on Medium:
+  // the Medium story points back here (set per story in Medium's settings).
+
+  // A post is only announced in the languages it is really written in. When this URL
+  // shows a fallback (an English post under /fr or /es), the original is the canonical.
+  const written = LOCALES.filter((l) => getPost(slug, l)?.locale === l)
+  const original = written.includes("en") ? "en" : (written[0] ?? post.locale)
+  const urlFor = (l: string) => `${SITE_URL}/${l}/blog/${slug}`
+  md.alternates = {
+    canonical: urlFor(written.includes(safe) ? safe : original),
+    languages: {
+      ...Object.fromEntries(written.map((l) => [l, urlFor(l)])),
+      "x-default": urlFor(original),
+    },
   }
 
   return md

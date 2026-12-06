@@ -4,7 +4,13 @@ import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { IconSun, IconMoon } from "@/components/ui/Icons"
 
-export function ThemeToggle() {
+interface ThemeToggleProps {
+  /** "icon" = compact square for the header; "row" = icon plus visible label (mobile menu). */
+  variant?: "icon" | "row"
+  className?: string
+}
+
+export function ThemeToggle({ variant = "icon", className = "" }: ThemeToggleProps) {
   const t = useTranslations("theme")
   const [theme, setTheme] = useState<"light" | "dark" | null>(null)
 
@@ -37,18 +43,20 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={onClick}
-      aria-label={`Switch to ${next} mode`}
+      aria-label={label}
       className={[
-        "fixed right-0 top-1/2 -translate-y-1/2 hover:-translate-x-0.5 z-toast in-data-menu-open:hidden",
-        "inline-flex items-center gap-2 py-3.5 px-2 bg-surface text-text",
-        "border border-border-2 border-r-0 font-mono text-[11px] tracking-[0.12em] uppercase cursor-pointer [writing-mode:vertical-rl]",
-        "transition-[color,border-color,background,transform] duration-(--duration-normal) ease-out",
-        "hover:border-primary hover:bg-[color-mix(in_oklch,var(--color-primary)_8%,transparent)]",
-        theme === "light" ? "border-[#1a1a17] hover:bg-(--color-primary-glow) hover:border-[#1a1a17]" : "",
+        "inline-flex items-center justify-center cursor-pointer shrink-0 keyboard-focus-ring",
+        "border border-border-2 text-text-muted bg-transparent",
+        "transition-[color,border-color,background] duration-(--duration-normal) ease-out",
+        "hover:border-primary hover:text-primary",
+        variant === "icon"
+          ? "w-8 h-8"
+          : "gap-2.5 min-h-11 px-3.5 font-mono text-[13px] tracking-[0.04em] text-text",
+        className,
       ].join(" ")}
     >
-      <span className="inline-flex rotate-90"><Icon /></span>
-      <span>{label}</span>
+      <Icon size={16} />
+      {variant === "row" && <span>{label}</span>}
     </button>
   )
 }

@@ -1,6 +1,7 @@
 "use client"
 import React, { useRef, useEffect, useCallback } from "react"
-import { FiUser } from "react-icons/fi"
+import { FiUser, FiX } from "react-icons/fi"
+import { useTranslations } from "next-intl"
 import { LuBot } from "react-icons/lu"
 import { Turnstile } from "@marsidev/react-turnstile"
 import type { Msg, Phase } from "@/hooks/useChatConversation"
@@ -28,12 +29,19 @@ interface Props {
   startConv:      () => void
   className?:     string
   locale?:        string
+  /** Which chat this is: they get distinct accessible names and field ids. */
+  instance?:      "inline" | "floating"
+  /** When set, a close button is drawn inside the panel bar. */
+  onClose?:       () => void
 }
 
-const UI: Record<string, { placeholder: string; skip: string; ready: string; yourName: string; contact: string; send: string; sending: string; sent: string }> = {
-  en: { placeholder: "Or type your answer…", skip: "Skip", ready: "Ready — let's connect →", yourName: "Your name", contact: "Email or phone", send: "Send →", sending: "Sending…", sent: "Message sent ✓" },
-  fr: { placeholder: "Ou tapez votre réponse…", skip: "Passer", ready: "Prêt — connectons-nous →", yourName: "Votre nom", contact: "Email ou téléphone", send: "Envoyer →", sending: "Envoi…", sent: "Message envoyé ✓" },
-  es: { placeholder: "O escribe tu respuesta…", skip: "Saltar", ready: "Listo — conectemos →", yourName: "Tu nombre", contact: "Email o teléfono", send: "Enviar →", sending: "Enviando…", sent: "Mensaje enviado ✓" },
+const UI: Record<string, {
+  placeholder: string; skip: string; ready: string; yourName: string; contact: string; send: string; sending: string; sent: string
+  sendBtn: string; close: string; nameLabel: string; contactLabel: string; answerInline: string; answerFloating: string
+}> = {
+  en: { placeholder: "Or type your answer…", skip: "Skip", ready: "I'm ready to connect", yourName: "Your name", contact: "Email or phone", send: "Send", sending: "Sending…", sent: "Message sent", sendBtn: "Send answer", close: "Close chat", nameLabel: "Your name", contactLabel: "Email or phone", answerInline: "contact chat", answerFloating: "floating assistant" },
+  fr: { placeholder: "Ou tapez votre réponse…", skip: "Passer", ready: "Je suis prêt à vous contacter", yourName: "Votre nom", contact: "Email ou téléphone", send: "Envoyer", sending: "Envoi…", sent: "Message envoyé", sendBtn: "Envoyer la réponse", close: "Fermer le chat", nameLabel: "Votre nom", contactLabel: "Email ou téléphone", answerInline: "chat de contact", answerFloating: "assistant flottant" },
+  es: { placeholder: "O escribe tu respuesta…", skip: "Saltar", ready: "Listo para conectar", yourName: "Tu nombre", contact: "Email o teléfono", send: "Enviar", sending: "Enviando…", sent: "Mensaje enviado", sendBtn: "Enviar respuesta", close: "Cerrar el chat", nameLabel: "Tu nombre", contactLabel: "Email o teléfono", answerInline: "chat de contacto", answerFloating: "asistente flotante" },
 }
 
 const avatarBot = "w-7 h-7 grid place-items-center shrink-0 rounded-full bg-primary text-black"
@@ -51,8 +59,11 @@ export function ChatConversationPanel({
   send, enterContact, submitContact, startConv,
   className = "",
   locale = "en",
+  instance = "inline",
+  onClose,
 }: Props) {
   const ui = UI[locale] ?? UI.en
+  const tr = useTranslations()
   const threadRef = useRef<HTMLDivElement>(null)
 
   const scroll = useCallback(() => {
@@ -78,7 +89,7 @@ export function ChatConversationPanel({
     <div className={`theme-bg shadow-(--shadow-terminal) border border-border flex flex-col overflow-hidden${className ? ` ${className}` : ""}`}>
 
       {/* Bar */}
-      <div className="flex items-center justify-between px-5 py-3 border-b border-border">
+      <div className="flex items-center justify-between gap-3 px-5 py-1.5 min-h-12 border-b border-border">
         <span className="flex items-center gap-2.5 text-caption font-mono tracking-[0.08em] uppercase text-text!">
           <span
             aria-hidden="true"
@@ -86,18 +97,30 @@ export function ChatConversationPanel({
           />
           {assistantLabel}
         </span>
-        <span className="text-caption font-mono text-text-muted! tracking-[0.08em] uppercase">{prog}</span>
+        <span className="flex items-center gap-2">
+          <span className="text-caption font-mono text-text-muted! tracking-[0.08em] uppercase">{prog}</span>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={ui.close}
+              className="keyboard-focus-ring -mr-3 w-10 h-10 grid place-items-center text-text-muted hover:text-text transition-colors"
+            >
+              <FiX size={18} aria-hidden="true" />
+            </button>
+          )}
+        </span>
       </div>
 
       {/* Thread */}
       <div
         ref={threadRef}
-        className="flex-1 min-h-0 px-5 py-5 flex flex-col gap-4 overflow-y-auto"
+        className="flex-1 min-h-0 px-4 sm:px-5 py-5 flex flex-col gap-4 overflow-y-auto"
         data-lenis-prevent
       >
         {msgs.map((msg, i) => {
           if (msg.type === "typing") return (
-            <div key={`t${i}`} className="flex gap-3 max-w-[88%] animate-[chat-in_0.4s_var(--ease-out)_forwards]" aria-hidden="true">
+            <div key={`t${i}`} className="flex gap-3 max-w-[90%] animate-[chat-in_0.4s_var(--ease-out)_forwards]" aria-hidden="true">
               <div className={`${avatarBot} text-caption font-mono font-bold text-black!`}>TA</div>
               <div className="flex gap-1.5 px-4 py-3.5 bg-surface border border-border text-text">
                 <span className="w-1.5 h-1.5 rounded-full bg-text-subtle animate-[chat-dot_1.1s_infinite]" />
@@ -108,7 +131,7 @@ export function ChatConversationPanel({
           )
 
           if (msg.type === "summary") return (
-            <div key={`s${i}`} className="flex gap-3 max-w-[88%] animate-[chat-in_0.4s_var(--ease-out)_forwards]">
+            <div key={`s${i}`} className="flex gap-3 max-w-[92%] animate-[chat-in_0.4s_var(--ease-out)_forwards]">
               <div className={`${avatarBot} text-caption font-mono font-bold text-black!`} aria-hidden="true">TA</div>
               <div className="border border-border bg-surface p-5 mt-1 flex-1">
                 <h4 className="text-caption font-mono tracking-[0.12em] uppercase text-text-muted! mb-4">{msg.text}</h4>
@@ -128,12 +151,12 @@ export function ChatConversationPanel({
           return (
             <div
               key={`m${i}`}
-              className={`flex gap-3 max-w-[88%] animate-[chat-in_0.4s_var(--ease-out)_forwards]${isBot ? "" : " self-end flex-row-reverse"}`}
+              className={`flex gap-2.5 sm:gap-3 max-w-[92%] sm:max-w-[88%] animate-[chat-in_0.4s_var(--ease-out)_forwards]${isBot ? "" : " self-end flex-row-reverse"}`}
             >
-              <div className={isBot ? avatarBot : avatarUser} aria-hidden="true">
+              <div className={`${isBot ? avatarBot : avatarUser} max-sm:hidden`} aria-hidden="true">
                 {isBot ? <LuBot size={14} /> : <FiUser size={13} />}
               </div>
-              <div className={isBot ? bubbleBot : bubbleUser}>
+              <div className={`${isBot ? bubbleBot : bubbleUser} min-w-0 wrap-break-word`}>
                 {msg.text}
               </div>
             </div>
@@ -183,14 +206,14 @@ export function ChatConversationPanel({
               onChange={e => { setInput(e.target.value); e.target.style.height = "auto"; e.target.style.height = `${Math.min(e.target.scrollHeight, 132)}px` }}
               onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && input.trim()) { e.preventDefault(); send(input); e.currentTarget.style.height = "auto" } }}
               disabled={loading}
-              aria-label="Your answer"
+              aria-label={`${tr("a11y.your_answer")}, ${instance === "floating" ? ui.answerFloating : ui.answerInline}`}
               className="flex-1 min-w-0 resize-none bg-transparent border-0 outline-none! ring-0 shadow-none focus:outline-none! text-body font-mono leading-[1.5] py-1.5 px-1 text-text placeholder:text-text-subtle disabled:opacity-50"
             />
             <button
               type="button"
               onClick={() => send(input)}
               disabled={loading || !input.trim()}
-              aria-label="Send"
+              aria-label={ui.sendBtn}
               className="keyboard-focus-ring shrink-0 w-9 h-9 grid place-items-center font-mono font-bold bg-primary text-black cursor-pointer disabled:opacity-25 disabled:cursor-default hover:bg-text transition-[background,opacity] duration-normal ease-out"
             >
               →
@@ -233,18 +256,18 @@ export function ChatConversationPanel({
       {phase === "contact" && (
         <div className="px-5 pb-5 pt-4 flex flex-col gap-3 border-t border-border">
           <input
-            id="chat-name"
+            id={`chat-name-${instance}`}
             name="name"
             type="text"
             placeholder={ui.yourName}
             value={cName}
             onChange={e => setCName(e.target.value)}
             autoComplete="name"
-            aria-label="Name"
+            aria-label={ui.nameLabel}
             className={inputBase}
           />
           <input
-            id="chat-contact"
+            id={`chat-contact-${instance}`}
             name="contact"
             type="text"
             placeholder={ui.contact}
@@ -252,7 +275,7 @@ export function ChatConversationPanel({
             onChange={e => setCContact(e.target.value)}
             autoComplete="email"
             inputMode="email"
-            aria-label="Email or phone"
+            aria-label={ui.contactLabel}
             className={inputBase}
           />
           <button

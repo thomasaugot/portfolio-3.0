@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { BrowserFrame, PhoneFrame } from "@/components/ui/DeviceMockup"
+import { BrowserFrame, PhoneFrame, PHONE_OVER_LAPTOP } from "@/components/ui/DeviceMockup"
+import { LAPTOP_SIZE } from "@/components/ui/ProjectMockup"
 import { useMotionPreference } from "@/hooks/useMotionPreference"
 import type { Project } from "@/types/project"
 
@@ -46,9 +47,9 @@ export function VideoMockup({ project, priority = false }: Props) {
   }, [reduced, rate])
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center px-6">
-      <div className="relative w-[78%] shrink-0 max-[900px]:w-full">
-        <BrowserFrame domain={project.domain}>
+    <div className="relative w-full h-full flex items-center justify-center">
+      <div className={LAPTOP_SIZE}>
+        <BrowserFrame>
           <video
             ref={desktop}
             src={project.video.src}
@@ -62,7 +63,7 @@ export function VideoMockup({ project, priority = false }: Props) {
           />
         </BrowserFrame>
         {mobile && (
-          <PhoneFrame className="absolute right-2 -bottom-2 w-[24%] sm:right-4 sm:bottom-6 sm:w-[20%] z-[2]">
+          <PhoneFrame className={PHONE_OVER_LAPTOP}>
             <video
               ref={phone}
               src={mobile.src}

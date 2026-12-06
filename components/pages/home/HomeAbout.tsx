@@ -31,13 +31,15 @@ export function HomeAbout() {
         <div className="grid grid-cols-2 gap-12 max-[900px]:grid-cols-1">
           {/* Left — portrait + lede + body + trip pins */}
           <div>
-            <div className="relative w-40 h-40 shrink-0 border border-border-2 overflow-hidden mb-6">
+            <div className="relative w-40 h-40 shrink-0 border border-border-2 overflow-hidden mb-6 bg-surface-2">
               <Image
                 src="/assets/images/portrait.webp"
                 alt="Thomas Augot"
                 fill
+                priority
                 className="img-fade object-cover object-top"
                 sizes="160px"
+                ref={(el) => { if (el?.complete) el.classList.add("is-loaded") }}
                 onLoad={(e) => e.currentTarget.classList.add("is-loaded")}
               />
             </div>
@@ -52,7 +54,7 @@ export function HomeAbout() {
 
             <p className="text-text-muted text-[16px] leading-[1.7] max-w-[540px] mb-8">{about.body}</p>
 
-            <p className="text-[11px] text-text-subtle tracking-[0.12em] uppercase mb-4">Places I&apos;ve lived</p>
+            <p className="text-[11px] text-text-subtle tracking-[0.12em] uppercase mb-4">{t("about.globe.places_title")}</p>
             <div className="grid grid-cols-4 gap-3 max-[600px]:grid-cols-2">
               {about.trip.map((pin, idx) => (
                 <div
@@ -69,16 +71,16 @@ export function HomeAbout() {
 
           {/* Right — globe + facts */}
           <div>
-            <div className="globe-wrap" aria-label="Interactive globe showing places I have lived and travelled" role="region">
+            <div className="globe-wrap" aria-label={t("about.globe.aria")} role="region">
               <div className="relative z-2 flex justify-between items-baseline font-mono text-[10px] tracking-[0.14em] uppercase text-text-subtle border-b border-border pb-2 mb-1" aria-hidden="true">
-                <span>geo · pins / arcs</span>
+                <span>{t("about.globe.geo")}</span>
                 <span className="text-text">
-                  {hoveredPin ? `${hoveredPin.city} · ${hoveredPin.country}` : "drag to rotate"}
+                  {hoveredPin ? `${hoveredPin.city} · ${hoveredPin.country}` : t("about.globe.drag_hint")}
                 </span>
               </div>
               <TravelGlobe onHover={setHoveredPin} />
               <div className="relative z-2 flex gap-[18px] font-mono text-[10px] tracking-[0.1em] uppercase text-text-subtle border-t border-border pt-2.5 mt-1" aria-hidden="true">
-                <span className="inline-flex items-center gap-2"><span className="legend-pin w-2.5 h-2.5 bg-primary" /> places i&apos;ve lived</span>
+                <span className="inline-flex items-center gap-2"><span className="legend-pin w-2.5 h-2.5 bg-primary" /> {t("about.globe.legend")}</span>
               </div>
             </div>
 

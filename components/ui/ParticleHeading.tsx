@@ -94,7 +94,7 @@ async function captureViaSVG(
       const i = new Image(PW, PH); i.onload = () => res(i); i.onerror = rej; i.src = url
     })
     const bmp  = Object.assign(document.createElement("canvas"), { width: PW, height: PH })
-    const bCtx = bmp.getContext("2d")!
+    const bCtx = bmp.getContext("2d", { willReadFrequently: true })!
     bCtx.drawImage(img, 0, 0, PW, PH)
     const { data } = bCtx.getImageData(0, 0, PW, PH)
     const pts: Pt[] = []
@@ -117,7 +117,7 @@ function captureViaCanvas(el: HTMLElement, dpr: number): Capture | null {
   const PW   = Math.ceil(W * dpr), PH = Math.ceil(H * dpr)
 
   const bmp = Object.assign(document.createElement("canvas"), { width: PW, height: PH })
-  const ctx = bmp.getContext("2d")!
+  const ctx = bmp.getContext("2d", { willReadFrequently: true })!
   ctx.scale(dpr, dpr)
 
   function drawNode(node: HTMLElement) {
@@ -217,8 +217,8 @@ function useParticleAnimation(
         {
           const sbmp = document.createElement("canvas")
           sbmp.width = bmp.width; sbmp.height = bmp.height
-          const sctx = sbmp.getContext("2d")!
-          const src = bmp.getContext("2d")!.getImageData(0, 0, bmp.width, bmp.height)
+          const sctx = sbmp.getContext("2d", { willReadFrequently: true })!
+          const src = bmp.getContext("2d", { willReadFrequently: true })!.getImageData(0, 0, bmp.width, bmp.height)
           const out = sctx.createImageData(bmp.width, bmp.height)
           // lime is roughly r≥180, g≥220, b≤120
           for (let i = 0; i < src.data.length; i += 4) {

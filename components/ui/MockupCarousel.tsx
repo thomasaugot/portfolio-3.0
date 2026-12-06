@@ -21,16 +21,13 @@ function Screen({ project, idx, priority }: { project: Project; idx: number; pri
   const mobile = gallery.mobile[idx] ?? project.mobileCover ?? project.cover
   const mobile2 = gallery.mobile[(idx + 1) % Math.max(gallery.mobile.length, 1)] ?? project.cover2
   if (project.kind === "mobile") {
-    return <MobileMockup mobile={mobile} mobile2={project.cover2 ? mobile2 : undefined} priority={priority} containerClassName="relative w-full h-full flex items-center justify-center px-8" />
+    return <MobileMockup mobile={mobile} mobile2={project.cover2 ? mobile2 : undefined} priority={priority} />
   }
   return (
     <WebMockup
       desktop={desktop}
       mobile={project.mobileCover ? mobile : undefined}
-      domain={project.domain}
       priority={priority}
-      containerClassName="relative w-full h-full flex items-center justify-center px-6"
-      mobileOverlayClassName="absolute right-2 -bottom-2 w-[24%] sm:right-4 sm:bottom-6 sm:w-[20%] z-[2]"
     />
   )
 }

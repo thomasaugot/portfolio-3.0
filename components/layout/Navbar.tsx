@@ -7,9 +7,27 @@ import { usePathname } from "next/navigation"
 import { useTranslationContext } from "@/contexts/TranslationContext"
 import { LanguageToggle } from "@/components/ui/LanguageToggle"
 import { ContrastToggle } from "@/components/ui/ContrastToggle"
+// Light mode switched off (Dec 2026): dark only. Uncomment to bring the toggle back.
+// import { ThemeToggle } from "@/components/ui/ThemeToggle"
 
 const NAV_ITEMS = ["services", "work", "process", "stack", "about", "blog", "contact"] as const
 const NAV_HREF: Record<string, string> = { work: "/work", blog: "/blog", home: "" }
+
+// Home sections in page order, mapped to the nav item they belong to.
+// null = a section with no nav item (the dot is hidden while it is in view).
+const SECTION_NAV: Array<[string, string | null]> = [
+  ["services", "services"],
+  ["showcase", "work"],
+  ["activation", "work"],
+  ["montadores", "work"],
+  ["cms", "work"],
+  ["work", "work"],
+  ["difference", null],
+  ["process", "process"],
+  ["stack", "stack"],
+  ["about", "about"],
+  ["contact", "contact"],
+]
 
 export const Navbar = memo(function Navbar() {
   const t = useTranslations()
@@ -19,18 +37,32 @@ export const Navbar = memo(function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState<string | null>(null)
 
-  // Track which home section is in view so its nav link gets the dot.
+  // Track which home section sits under the reading line (40% down the viewport)
+  // so its nav link gets the dot. Sections without a nav item clear the dot.
   useEffect(() => {
     if (!isHome) { setActive(null); return }
-    const ids = NAV_ITEMS.filter((k) => !(k in NAV_HREF))
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
-    if (!els.length) return
-    const io = new IntersectionObserver((entries) => {
-      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-      if (visible) setActive(visible.target.id)
-    }, { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.1, 0.3] })
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const line = window.innerHeight * 0.4
+      let found: string | null = null
+      for (const [id, key] of SECTION_NAV) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        const r = el.getBoundingClientRect()
+        if (r.top <= line && r.bottom > line) { found = key; break }
+      }
+      setActive(found)
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
+    update()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
   }, [isHome, pathname])
 
   useEffect(() => {
@@ -92,6 +124,7 @@ export const Navbar = memo(function Navbar() {
 
         <div className="hidden lg:flex flex-nowrap gap-3 items-center whitespace-nowrap shrink-0">
           <LanguageToggle />
+          {/* <ThemeToggle /> */}
           <ContrastToggle />
         </div>
       </div>

@@ -128,6 +128,19 @@
   -webkit-mask-image: radial-gradient(420px circle at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.35) 45%, transparent 75%);
   mask-image: radial-gradient(420px circle at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.35) 45%, transparent 75%);
 }
+/* The blueprint grid at rest: the ground of a plate a device stands on (DeviceScenes). */
+.plate-grid {
+  background-image:
+    linear-gradient(to right,  color-mix(in srgb, var(--color-text) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-text) 5%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+/* data travelling along a track between two systems, and a sync sign that turns, rests, turns */
+@keyframes sync-travel { from { left: -6px; } to { left: 100%; } }
+.sync-dot { animation: sync-travel 2.1s linear infinite; }
+.sync-dot-back { animation-direction: reverse; }
+@keyframes sync-turn { 0% { rotate: 0deg; } 40%, 100% { rotate: 180deg; } }
+.sync-turn { animation: sync-turn 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 .hero-glow {
   width: 640px; height: 640px;
   margin: -320px 0 0 -320px;

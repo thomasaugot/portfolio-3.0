@@ -4,7 +4,9 @@ import { routeTranslations } from "./config/i18n.config"
 import type { Language } from "./config/i18n.config"
 
 export const config = {
-  matcher: ["/((?!_next|api|admin|favicon.ico|assets|.*\\..*).*)"],
+  // "icon" is the generated favicon (app/icon.tsx): it has no dot in its path, so it must be
+  // named here or it gets rewritten to /en/icon and answers 404.
+  matcher: ["/((?!_next|api|admin|favicon.ico|assets|icon$|.*\\..*).*)"],
 }
 
 function withLocaleHeader(response: NextResponse, locale: string): NextResponse {
@@ -34,6 +36,10 @@ export default function proxy(request: NextRequest) {
   const internalUrl = request.nextUrl.clone()
   internalUrl.pathname = `/${locale}${canonicalPath === "/" ? "" : canonicalPath}`
 
-  const response = NextResponse.rewrite(internalUrl)
+  // The root layout reads this request header to set <html lang>.
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set("x-next-intl-locale", locale)
+
+  const response = NextResponse.rewrite(internalUrl, { request: { headers: requestHeaders } })
   return withLocaleHeader(response, locale)
 }

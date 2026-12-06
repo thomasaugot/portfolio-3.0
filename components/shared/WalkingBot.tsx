@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react"
 import { LuBot } from "react-icons/lu"
-import { FiX } from "react-icons/fi"
+import { usePathname } from "next/navigation"
 import { useLocale } from "next-intl"
 import { ChatConversationPanel } from "@/components/shared/ChatConversationPanel"
 import { useChatConversation } from "@/hooks/useChatConversation"
@@ -13,11 +13,6 @@ const BUBBLE: Record<string, string> = {
   en: "Let's talk",
   fr: "On discute ?",
   es: "¿Hablamos?",
-}
-const CLOSE_LABEL: Record<string, string> = {
-  en: "Close chat",
-  fr: "Fermer le chat",
-  es: "Cerrar el chat",
 }
 
 // Idle bob — gentle vertical "breathing" so the bot feels alive without ever
@@ -31,7 +26,8 @@ export function WalkingBot() {
   const { preference } = useMotionPreferenceContext()
 
   const [open, setOpen] = useState(false)
-  const [dismissed, setDismissed] = useState(false)
+  const pathname = usePathname()
+  const [sectionInView, setSectionInView] = useState(false)
   // Don't appear until the cookie banner has been answered (it shares the corner
   // and must be dealt with first). Starts true on the server so SSR matches; the
   // mount effect corrects it.
@@ -90,7 +86,7 @@ export function WalkingBot() {
       document.removeEventListener("visibilitychange", onVisibility)
       if (el) el.style.transform = ""
     }
-  }, [animate, open])
+  }, [animate, open, sectionInView, bannerAnswered])
 
   // ── Close popover on Escape / outside click ──
   useEffect(() => {
@@ -109,85 +105,60 @@ export function WalkingBot() {
 
   const toggle = useCallback(() => setOpen(o => !o), [])
 
-  if (dismissed || !bannerAnswered) return null
+  // The launcher hides while #contact (which embeds the same chat) or the footer is in view,
+  // and the floating chat closes when #contact scrolls in so two chats are never open at once.
+  useEffect(() => {
+    const targets = [document.getElementById("contact"), document.querySelector("footer")].filter(Boolean) as Element[]
+    if (!targets.length) { setSectionInView(false); return }
+    const inView = new Set<Element>()
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target) })
+      setSectionInView(inView.size > 0)
+      if (targets[0] && inView.has(targets[0])) setOpen(false)
+    }, { threshold: 0 })
+    targets.forEach(t => io.observe(t))
+    return () => io.disconnect()
+  }, [pathname])
+
+  if (!bannerAnswered) return null
 
   return (
-    <>
-      {/* Dimmed backdrop while the chat is open — matches the cookie banner. Click to close. */}
+    <div
+      ref={rootRef}
+      // Hide entirely while the mobile menu is open (it owns the screen then).
+      className="fixed bottom-4 right-4 flex flex-col items-end gap-2.5 pointer-events-none in-data-menu-open:hidden"
+      style={{ zIndex: open ? "calc(var(--z-toast) + 1)" : "var(--z-bot)" }}
+    >
+      {/* Expanding chat popover */}
       {open && (
-        <div
-          onClick={() => setOpen(false)}
-          aria-hidden="true"
-          className="fixed inset-0 bg-black/40 backdrop-blur-[2px] animate-[fade-in-up_0.3s_var(--ease-out)_both] in-data-menu-open:hidden"
-          style={{ zIndex: "var(--z-toast)" }}
-        />
-      )}
-
-      <div
-        ref={rootRef}
-        // Hide entirely while the mobile menu is open (it owns the screen then).
-        className="fixed bottom-4 right-4 max-[520px]:right-3 max-[520px]:bottom-3 flex flex-col items-end gap-2.5 pointer-events-none in-data-menu-open:hidden"
-        // When the chat is open it must sit above the theme toggle / back-to-top + backdrop.
-        style={{ zIndex: open ? "calc(var(--z-toast) + 1)" : "var(--z-bot)" }}
-      >
-        {/* Expanding chat popover */}
-        {open && (
-        <div className="pointer-events-auto w-[min(440px,calc(100vw-1.5rem))] animate-[fade-in-up_0.3s_var(--ease-out)_both] origin-bottom-right">
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label={CLOSE_LABEL[lang]}
-              className="keyboard-focus-ring absolute -top-3 -right-3 z-10 w-9 h-9 grid place-items-center rounded-full bg-surface-2 border border-border-2 text-text-muted hover:text-text hover:border-primary transition-colors"
-            >
-              <FiX size={16} />
-            </button>
-            <ChatConversationPanel
-              {...chat}
-              locale={lang}
-              className=" h-[min(680px,82vh)]"
-            />
-          </div>
+        <div className="pointer-events-auto w-[min(440px,calc(100vw-2rem))] animate-[fade-in-up_0.3s_var(--ease-out)_both] origin-bottom-right">
+          <ChatConversationPanel
+            {...chat}
+            locale={lang}
+            instance="floating"
+            onClose={() => setOpen(false)}
+            className="h-[min(680px,calc(100dvh-2rem))]"
+          />
         </div>
       )}
 
-      {/* "Let's talk" bubble — the click target */}
-      {!open && (
-        <div className="pointer-events-auto inline-flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggle}
-            className="keyboard-focus-ring inline-flex items-center gap-2 py-2.5 px-4 bg-primary text-black font-mono text-[15px] font-medium tracking-[0.02em] border border-primary cursor-pointer shadow-md transition-[background,border-color] duration-200 hover:bg-text hover:border-text hover:text-bg"
-          >
-            {BUBBLE[lang]}
-          </button>
-          <button
-            type="button"
-            onClick={() => setDismissed(true)}
-            aria-label={CLOSE_LABEL[lang]}
-            className="keyboard-focus-ring w-6 h-6 grid place-items-center rounded-full bg-surface-2 border border-border-2 text-text-subtle hover:text-text hover:border-text-subtle transition-colors"
-          >
-            <FiX size={12} />
-          </button>
-        </div>
-      )}
-
-      {/* The bot avatar — gentle idle bob (inner span); friendly bounce on hover (no repel). */}
-      <button
-        type="button"
-        onClick={toggle}
-        aria-label={open ? CLOSE_LABEL[lang] : BUBBLE[lang]}
-        className="keyboard-focus-ring group pointer-events-auto w-16 h-16 grid place-items-center shrink-0 rounded-full bg-primary text-black border border-primary cursor-pointer shadow-md hover:bg-text hover:text-bg hover:border-text transition-[background,border-color,color] duration-200"
-      >
-        {/* Bob target (JS sets translateY) wraps the scale target (hover bounce) —
-            separate elements so the inline transform and the hover scale compose. */}
-        <span ref={avatarRef} className="grid place-items-center will-change-transform">
-          <span className="grid place-items-center transition-transform duration-200 group-hover:scale-110">
-            <LuBot size={30} />
+      {/* One launcher: bot icon plus label (icon only on small phones). */}
+      {!open && !sectionInView && (
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={BUBBLE[lang]}
+          className="keyboard-focus-ring group pointer-events-auto h-12 min-w-12 inline-flex items-center justify-center gap-2.5 px-3.5 max-[420px]:px-0 max-[420px]:w-12 bg-primary text-black border border-primary font-mono text-[15px] font-medium tracking-[0.02em] cursor-pointer shadow-md hover:bg-text hover:text-bg hover:border-text transition-[background,border-color,color] duration-200"
+        >
+          {/* Bob target (JS sets translateY) wraps the scale target (hover bounce). */}
+          <span ref={avatarRef} className="grid place-items-center will-change-transform">
+            <span className="grid place-items-center transition-transform duration-200 group-hover:scale-110">
+              <LuBot size={22} aria-hidden="true" />
+            </span>
           </span>
-        </span>
-      </button>
-      </div>
-    </>
+          <span className="max-[420px]:hidden">{BUBBLE[lang]}</span>
+        </button>
+      )}
+    </div>
   )
 }

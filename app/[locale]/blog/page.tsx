@@ -73,16 +73,14 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
           {posts.map((p) => {
             const inner = (
               <>
-                <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-primary origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500" />
                 <div className="relative w-[160px] h-[100px] max-[640px]:w-full max-[640px]:h-[200px] shrink-0 border border-border bg-surface-2 overflow-hidden">
                   {p.cover ? (
                     <Image
                       src={p.cover}
-                      alt=""
+                      alt={p.title}
                       fill
-                      sizes="160px"
+                      sizes="(max-width: 640px) 100vw, 160px"
                       className="object-cover"
-                      unoptimized
                     />
                   ) : (
                     <div className="absolute inset-0 grid place-items-center font-mono text-[10px] text-text-subtle tracking-widest uppercase">
@@ -106,14 +104,14 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
                       </>
                     )}
                   </div>
-                  <p className="font-display text-[clamp(20px,2.4vw,30px)] font-semibold tracking-[-0.02em] leading-[1.15] text-text mb-2 max-w-[60ch]">
+                  <p className="font-display text-[clamp(20px,2.4vw,30px)] font-semibold tracking-[-0.02em] leading-[1.15] text-text transition-colors duration-300 group-hover:text-primary mb-2 max-w-[60ch]">
                     {p.title}
                   </p>
                   <p className="text-[15px] text-text-muted leading-[1.55] max-w-[68ch]">{p.description}</p>
                 </div>
               </>
             )
-            const className = "grid grid-cols-[160px_1fr] max-[640px]:grid-cols-1 gap-6 items-start py-7 pl-6 pr-2 transition-[padding-left,background] duration-300 hover:bg-surface relative overflow-hidden no-underline"
+            const className = "grid grid-cols-[160px_1fr] max-[640px]:grid-cols-1 gap-6 items-start py-7 pl-6 pr-2 transition-[background] duration-300 hover:bg-surface relative no-underline"
             return (
               <li key={p.key} className="group border-b border-border">
                 {p.external ? (

@@ -7,6 +7,8 @@ import { WireOutline } from "@/components/ui/WireOutline"
 
 export function HomeTestimonials() {
   const t = useTranslations("home")
+  const tr = t.raw("testimonials") as { translated_note?: string; items?: { q: string }[] }
+  const note = tr.translated_note ?? ""
   const cols = 2
   const total = testimonials.length
   const lastRowStart = total - (total % cols || cols)
@@ -36,8 +38,9 @@ export function HomeTestimonials() {
                 <WireOutline />
                 <p className="text-body leading-normal flex-1 text-text">
                   <span data-anim="quote-mark" className="inline-block font-serif text-[56px] text-primary leading-0 align-[-16px] mr-1.5 italic" aria-hidden="true">&ldquo;</span>
-                  {item.q}
+                  {tr.items?.[idx]?.q ?? item.q}
                 </p>
+                {note && <p className="text-[11px] text-text-subtle -mt-2">{note}</p>}
                 <div className="pt-4 border-t border-border">
                   <p className="text-[16px] text-text">{item.name}</p>
                   <p className="text-[11px] text-text-subtle mt-0.5">{item.role} · {item.company}</p>

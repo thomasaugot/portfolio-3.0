@@ -102,7 +102,7 @@ export function FooterWordmark({ pointerX, animated }: Props) {
   }, [])
 
   return (
-    <div ref={outerRef} className="w-full overflow-hidden mb-12 select-none">
+    <div ref={outerRef} className="w-full overflow-hidden mb-10 select-none">
       <span
         ref={wordRef}
         aria-hidden="true"

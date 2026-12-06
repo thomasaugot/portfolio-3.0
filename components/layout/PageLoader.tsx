@@ -1,19 +1,23 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useTranslations } from "next-intl"
 import { useAppReadyContext } from "@/contexts/AppReadyContext"
 import { announce } from "@/components/ui/LiveRegion"
 
 const TARGET = "helloimtom.dev"
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%"
 const SCRAMBLE_DURATION = 1400
+// The loader never waits for images, videos or 3D: it ends on fonts, with this hard cap.
+const HARD_CAP_MS = 2500
 
 function randomChar() {
   return CHARS[Math.floor(Math.random() * CHARS.length)]
 }
 
 export function PageLoader() {
-  const { appReady, markLoaderGone } = useAppReadyContext()
+  const { appReady, markReady, markLoaderGone } = useAppReadyContext()
+  const t = useTranslations()
   const [chars, setChars] = useState<string[]>(() => TARGET.split(""))
   const [resolvedCount, setResolvedCount] = useState(0)
   const [exiting, setExiting] = useState(false)
@@ -32,7 +36,7 @@ export function PageLoader() {
       markLoaderGone()
       setTimeout(() => {
         setGone(true)
-        announce("Page ready", "polite")
+        announce(t("a11y.page_ready"), "polite")
       }, 800)
     }, 100)
   }
@@ -60,6 +64,15 @@ export function PageLoader() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Safety net: pages that never call usePageReady, or a slow font, must not hold the screen.
+  // Ready = DOM parsed (we are mounted) + fonts, or HARD_CAP_MS after first paint, whichever is first.
+  useEffect(() => {
+    const cap = setTimeout(markReady, HARD_CAP_MS)
+    document.fonts?.ready.then(() => setTimeout(markReady, 700)).catch(markReady)
+    return () => clearTimeout(cap)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   useEffect(() => {
     if (!appReady) return
     appReadyRef.current = true
@@ -74,7 +87,7 @@ export function PageLoader() {
   return (
     <div
       role="status"
-      aria-label="Loading"
+      aria-label={t("loader.decrypting")}
       className={[
         "loader-screen fixed inset-0 z-loader flex flex-col items-center justify-center gap-7",
         "transition-transform duration-[0.8s] [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]",
@@ -122,8 +135,8 @@ export function PageLoader() {
         />
       </div>
 
-      <span className="font-mono text-[10px] tracking-[0.18em] text-text-subtle uppercase">
-        {resolvedCount < TARGET.length ? "decrypting" : "ready"}
+      <span aria-hidden="true" className="font-mono text-[10px] tracking-[0.18em] text-text-subtle uppercase">
+        {resolvedCount < TARGET.length ? t("loader.decrypting") : t("loader.ready")}
       </span>
     </div>
   )

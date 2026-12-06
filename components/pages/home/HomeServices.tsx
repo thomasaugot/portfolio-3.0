@@ -2,7 +2,6 @@
 import { ParticleHeading } from "@/components/ui/ParticleHeading"
 import { TechTag } from "@/components/ui/TechTag"
 import { useTranslations } from "next-intl"
-import { IconArrowOut } from "@/components/ui/Icons"
 import { Shell } from "@/components/layout/Shell"
 import { WireOutline } from "@/components/ui/WireOutline"
 
@@ -34,7 +33,7 @@ export function HomeServices() {
             const isLastRow = idx >= services.length - cols
             return (
               <div
-                key={svc.n}
+                key={svc.t}
                 data-anim="service-card"
                 className={[
                   "service-card",
@@ -43,10 +42,7 @@ export function HomeServices() {
                 ].join(" ")}
               >
                 <WireOutline />
-                <div className="flex justify-between text-[11px] text-text-subtle mb-6">
-                  <span>{svc.n}</span>
-                  <span className="arrow-icon"><IconArrowOut size={14} /></span>
-                </div>
+                <div aria-hidden="true" className="h-3.5 mb-6" />
                 <h3 className="font-display text-[28px] font-semibold tracking-[-0.02em] mb-3.5 text-text">
                   {svc.href ? (
                     <a href={svc.href} className="keyboard-focus-ring after:absolute after:inset-0 after:content-['']">

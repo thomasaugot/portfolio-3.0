@@ -2,7 +2,7 @@
   "nav": {
     "home": "Inicio",
     "services": "Servicios",
-    "work": "Portfolio",
+    "work": "Proyectos",
     "process": "Método",
     "stack": "Stack",
     "about": "Sobre mí",
@@ -32,7 +32,7 @@
     "title_b": "no existe",
     "title_c":  "al menos no aquí.",
     "sub": "La URL es incorrecta, la página se movió, o nunca llegó a producción. Nada que renderizar. Prueba una de las rutas de abajo, o vuelve al inicio.",
-    "terminal_user": "thomas@las-palmas",
+    "terminal_user": "thomas@fuerteventura",
     "terminal_path": "~/site",
     "log_1_cmd": "curl -I $REQUEST_URL",
     "log_1_out": "HTTP/2 404 Not Found",
@@ -65,5 +65,16 @@
     "body": "Una vez al mes: lo que construyo, lo que aprendo. Sin spam.",
     "placeholder": "tu@email.com",
     "btn": "Suscribirse"
+  },
+  "a11y": {
+    "skip_to_main": "Saltar al contenido principal",
+    "opens_new_tab": "(se abre en una pestaña nueva)",
+    "page_ready": "Página lista",
+    "your_answer": "Tu respuesta",
+    "send": "Enviar"
+  },
+  "loader": {
+    "decrypting": "cargando",
+    "ready": "listo"
   }
 }

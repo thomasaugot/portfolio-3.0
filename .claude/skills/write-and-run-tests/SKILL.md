@@ -67,28 +67,48 @@ worth testing here needs a DOM.
 
 Already installed. It needs a config, not an install.
 
-```ts
-// playwright.config.ts
-import { defineConfig } from "@playwright/test"
+**Never point E2E at Thomas's dev server** (`reuseExistingServer` against `npm run dev`): it
+can read production data, and starting a second `next dev` in the same folder collides with
+his. Playwright starts its **own** server — own port, own build folder, mock/fallback data —
+and a global setup refuses to run if that server serves real data.
 
+```ts
+// next.config.ts — separate build folder so the test server never touches .next
+distDir: process.env.NEXT_DIST_DIR ?? ".next",
+
+// playwright.config.ts
+const PORT = 3100
 export default defineConfig({
   testDir: "./e2e",
-  use: { baseURL: "http://localhost:3000" },
+  globalSetup: "./e2e/global-setup.ts",
+  use: { baseURL: `http://localhost:${PORT}` },
   webServer: {
-    command: "npm run dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
+    command: `next dev --port ${PORT}`,
+    url: `http://localhost:${PORT}`,
+    env: { NEXT_DIST_DIR: ".next-e2e", USE_REAL_DATA: "false" /* the project's mock/fallback switch */ },
+    reuseExistingServer: false,
+    timeout: 180_000,
   },
+  projects: [/* see 13-TESTING_CI.md: Chrome sizes + Safari engine on Apple sizes */],
 })
 ```
 
-Keep E2E to the few flows where breakage is expensive and silent:
-- every locale route renders and returns 200
-- the language switcher actually changes language (not just the URL — see 09-I18N)
-- a page whose data source is flaky degrades instead of white-screening
-- the mobile nav opens, traps focus, and closes on Escape
+```ts
+// e2e/global-setup.ts — the page marks its data source, e.g. <html data-content-source="fallback">
+export default async function globalSetup(config: FullConfig) {
+  const html = await (await fetch(config.projects[0].use.baseURL!)).text()
+  if (!html.includes('data-content-source="fallback"')) throw new Error("Refusing to run against real data")
+}
+```
 
-Do not E2E every section. That is a maintenance tax with no payoff.
+Add `.next-e2e/`, `test-results/` and `playwright-report/` to `.gitignore` and the ESLint ignores.
+
+What to cover — the full contract is in `.claude/rules/13-TESTING_CI.md`:
+- every route: 200, loader finishes, no console errors or failed requests, one `<h1>`
+- every route: no serious/critical axe violations
+- forms: submit with the API intercepted (`page.route`) — never a real send
+- the language switcher actually changes language (not just the URL — see 09-I18N)
+- the mobile nav opens, traps focus, and closes on Escape
 
 ## Looking at the app (no test file)
 

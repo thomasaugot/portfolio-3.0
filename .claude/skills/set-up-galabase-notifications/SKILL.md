@@ -255,7 +255,7 @@ if (!appConfig.push.publicKey) {
 }
 ```
 
-And put both halves in `.env.production.example` when you generate them: keys that live
+And put both halves in `.env.example` when you generate them: keys that live
 only in one developer's `.env.local` are keys production will not have.
 
 ---
@@ -365,4 +365,4 @@ Two traps:
 - [ ] `NEXT_PUBLIC_VAPID_PUBLIC_KEY` declared as an ARG in the Dockerfile AND
       passed as a build arg in compose — not only in `env_file`?
 - [ ] Deployed with `--build`, not a restart?
-- [ ] Both keys written into `.env.production.example`?
+- [ ] Both keys written into `.env.example`?

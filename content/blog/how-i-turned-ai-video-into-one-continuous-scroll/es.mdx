@@ -3,18 +3,18 @@ title: "Cómo convertí vídeo de IA en un scroll continuo"
 description: "Vi un reel de una web con scroll 3D para una empresa de aviación y pensé: eso lo puedo hacer yo. Mi primera versión parecía barata. Esto es lo que tuve que tirar a la basura para hacerlo bien."
 date: "2026-11-22"
 tags: ["gsap","threejs","ai-video","scroll-animation"]
-cover: "/assets/images/portfolio/halden/desktop/desktop-1.webp"
+cover: "/assets/images/portfolio/halden/desktop/desktop-1-v2.webp"
 ---
 
 _Lo que aprendí construyendo una web con scroll que te lleva de la cabina de un jet a las nubes y de vuelta, sin que parezca barata_
 
-![Hero de Halden: el interior de la cabina de un jet privado con el titular sobre la ventanilla](/assets/images/portfolio/halden/desktop/desktop-1.webp)
+![Hero de Halden: el interior de la cabina de un jet privado con el titular sobre la ventanilla](/assets/images/portfolio/halden/desktop/desktop-1-v2.webp)
 
 Esta es la situación: una noche estaba mirando reels y me salió uno de esos vídeos de "cliente: no quiero una web básica, yo: ¿qué tal esto?". Una web de aviación privada. Haces scroll y entras en la cabina, sales por la ventanilla, das la vuelta al jet, un globo con rutas, todo el pack.
 
 Mi primera reacción fue "esto lo puedo hacer yo". Mi segunda reacción, unas dos horas después, fue "vale, igual no así".
 
-Así que construí Halden, una empresa ficticia de jets privados con base en Ginebra, solo para demostrarlo. Puedes hacer scroll en vivo aquí: [halden-opal.vercel.app](https://halden-opal.vercel.app). Este artículo va de las tres cosas que hice mal por el camino, porque la verdad es que ahí está lo útil.
+Así que construí Halden, una empresa ficticia de jets privados con base en París-Le Bourget, solo para demostrarlo. Puedes hacer scroll en vivo aquí: [halden-opal.vercel.app](https://halden-opal.vercel.app). Este artículo va de las tres cosas que hice mal por el camino, porque la verdad es que ahí está lo útil.
 
 ### Intento 1: construir el jet en código
 
@@ -68,7 +68,7 @@ Dos cosas que me hicieron perder tiempo:
 -   **Pide 1080p.** Publiqué la primera versión con los 720p por defecto y se veía borrosa en una pantalla grande. La documentación lo menciona, pero es muy fácil pasarlo por alto.
 -   **Te van a limitar por rate limit.** Un HTTP 429 aparece en mitad de una cadena, así que el script reintenta con una pausa en vez de morirse en el clip cuatro.
 
-![Sección flyby de Halden: el jet volando junto a la cámara por encima de las nubes](/assets/images/portfolio/halden/desktop/desktop-4.webp)
+![Sección flyby de Halden: el jet volando junto a la cámara por encima de las nubes](/assets/images/portfolio/halden/desktop/desktop-2-v2.webp)
 
 ### Intento 2: controlar el vídeo con el scroll
 
@@ -124,7 +124,7 @@ La solución de verdad es un corte vertical de la película, que el mismo pipeli
 
 No todo tiene que ser vídeo. La sección de rutas es una escena real de three.js: puntos de tierra muestreados desde una textura, arcos de ruta como tubos con un pequeño shader que los dibuja, y un panel de salidas split-flap al lado. Los gráficos así se mantienen perfectamente nítidos en tiempo real, y reaccionan al scroll de una forma que un vídeo nunca podría.
 
-![Sección de rutas de Halden: un globo de puntos con arcos de ruta desde Ginebra y un panel de salidas split-flap](/assets/images/portfolio/halden/desktop/desktop-5.webp)
+![Sección de rutas de Halden: un globo de puntos con arcos de ruta desde París y un panel de salidas split-flap](/assets/images/portfolio/halden/desktop/desktop-4-v2.webp)
 
 Así que la regla con la que me quedé es simple: **metraje para el realismo, WebGL para los gráficos.**
 

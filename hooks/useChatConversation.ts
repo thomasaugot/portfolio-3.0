@@ -22,22 +22,17 @@ interface QualifyData {
   context:  string
 }
 
-const QUALIFY_LABELS: Record<keyof QualifyData, string> = {
-  stage:    "Stage",
-  goal:     "Goal",
-  scope:    "Scope",
-  selling:  "Sells",
-  design:   "Design",
-  timeline: "Timeline",
-  budget:   "Budget",
-  context:  "Context",
+const QUALIFY_LABELS: Record<string, Record<keyof QualifyData, string>> = {
+  en: { stage: "Stage", goal: "Goal", scope: "Scope", selling: "Sells", design: "Design", timeline: "Timeline", budget: "Budget", context: "Context" },
+  fr: { stage: "Étape", goal: "Objectif", scope: "Ampleur", selling: "Vend", design: "Design", timeline: "Délai", budget: "Budget", context: "Contexte" },
+  es: { stage: "Etapa", goal: "Objetivo", scope: "Alcance", selling: "Vende", design: "Diseño", timeline: "Plazo", budget: "Presupuesto", context: "Contexto" },
 }
 
 // Free-question chips shown once qualification is done.
 export const QA_CHIPS: Record<string, string[]> = {
-  en: ["How do you work?", "What's your availability?", "Do you do design?", "Can you work with AI?", "Ready to connect"],
-  fr: ["Comment travaillez-vous ?", "Quelles sont vos disponibilités ?", "Faites-vous du design ?", "Travaillez-vous avec l'IA ?", "Prêt à me contacter"],
-  es: ["¿Cómo trabajas?", "¿Cuál es tu disponibilidad?", "¿Haces diseño?", "¿Trabajas con IA?", "Listo para conectar"],
+  en: ["How do you work?", "How much does a website cost?", "Do you do design?", "Can you work with AI?", "Ready to connect"],
+  fr: ["Comment travaillez-vous ?", "Combien coûte un site web ?", "Faites-vous du design ?", "Travaillez-vous avec l'IA ?", "Prêt à me contacter"],
+  es: ["¿Cómo trabajas?", "¿Cuánto cuesta una web?", "¿Haces diseño?", "¿Trabajas con IA?", "Listo para conectar"],
 }
 
 const SKIP_WORDS = ["Skip", "Passer", "Saltar"]
@@ -49,7 +44,7 @@ const CORE_TOPIC: Record<keyof QualifyData, string> = {
   selling: "what I sell", design: "design status", timeline: "my timeline and deadline",
   budget: "my rough budget", context: "who I am (startup, agency, solo founder, company)",
 }
-const MAX_NUDGES = 2
+const MAX_NUDGES = 0
 
 // The AI appends quick-reply options as `[[chips: A | B | C]]` on the last line.
 // Pull them out and return both the parsed chips and the cleaned text.
@@ -72,7 +67,11 @@ function findEvent(text: string): { jsonBlock: string; ev: { event: string; data
 }
 
 // Core topics the AI must have covered before we accept a "qualify_done".
-const CORE_MIN_USER_TURNS = 4 // intent chip + at least three real answers
+const CORE_MIN_USER_TURNS = 2 // intent chip + at least one real answer
+// At most this many qualification answers (after the intent chip), then straight to the contact step.
+const MAX_QUALIFY_ANSWERS = 3
+// An explicit "send it" from the visitor goes straight to the contact step.
+const SEND_INTENT = /^\s*(?:(?:oui|s[ií]|yes|ok|vale|d'accord|claro)[\s,.!-]*)?(?:send(?:\s+it)?(?:\s+(?:now|over|please))?|go\s+ahead|envoie(?:-le|z-le)?|envoyer|envoyez|env[ií]a(?:lo|r)?|m[aá]ndalo|mand[aá]|adelante)\b/i
 
 function extractJson(text: string, start: number): string | null {
   let depth = 0
@@ -87,9 +86,9 @@ function extractJson(text: string, start: number): string | null {
 // never errors on open and Turnstile has time to get a token). It does NOT assume
 // the visitor has a project — they might just have a question.
 const GREETINGS: Record<string, string> = {
-  en: "Hi — I'm Tom's assistant. How can I help?",
-  fr: "Bonjour — je suis l'assistant de Tom. Comment puis-je aider ?",
-  es: "Hola — soy el asistente de Tom. ¿En qué puedo ayudarte?",
+  en: "Hi, I'm Tom's assistant. How can I help?",
+  fr: "Bonjour, je suis l'assistant de Tom. Comment puis-je aider ?",
+  es: "Hola, soy el asistente de Tom. ¿En qué puedo ayudarte?",
 }
 
 const FIRST_CHIPS: Record<string, string[]> = {
@@ -117,21 +116,27 @@ const SEND_ERROR_MSGS: Record<string, string> = {
 }
 
 const SENT_MSGS: Record<string, string> = {
-  en: "Sent. I'll get back to you soon, ",
-  fr: "Envoyé. Je vous recontacte bientôt, ",
-  es: "Enviado. Me pondré en contacto contigo pronto, ",
+  en: "Sent. Tom will get back to you soon, ",
+  fr: "Envoyé. Tom vous recontacte bientôt, ",
+  es: "Enviado. Tom se pondrá en contacto contigo pronto, ",
 }
 
 const CONTACT_PROMPTS: Record<string, string> = {
-  en: "Perfect. Drop your name and best way to reach you — email or phone — and I'll get back to you within a day.",
-  fr: "Parfait. Laissez-moi votre nom et votre contact — email ou téléphone — et je vous réponds dans la journée.",
-  es: "Perfecto. Déjame tu nombre y cómo contactarte — email o teléfono — y te respondo en un día.",
+  en: "Perfect. Leave your name and the best way to reach you (email or phone) and Tom will get back to you within a day.",
+  fr: "Parfait. Laissez votre nom et votre contact (email ou téléphone) et Tom vous répond dans la journée.",
+  es: "Perfecto. Déjame tu nombre y cómo contactarte (email o teléfono) y Tom te responde en un día.",
 }
 
 const FOLLOWUP_MSGS: Record<string, string> = {
-  en: "Got it. Any questions about how I work, my stack, or availability? When you're ready, hit the button and I'll reach out.",
-  fr: "Très bien. Des questions sur ma façon de travailler, ma stack ou mes disponibilités ? Quand vous êtes prêt, cliquez sur le bouton.",
-  es: "Entendido. ¿Tienes preguntas sobre cómo trabajo, mi stack o disponibilidad? Cuando estés listo, pulsa el botón.",
+  en: "Got it. Any questions about how Tom works or his stack? When you're ready, hit the button and he'll reach out.",
+  fr: "Très bien. Des questions sur la façon de travailler de Tom ou sa stack ? Quand vous êtes prêt, cliquez sur le bouton.",
+  es: "Entendido. ¿Tienes preguntas sobre cómo trabaja Tom o su stack? Cuando estés listo, pulsa el botón.",
+}
+
+const PROG_LABELS: Record<string, [string, string, string, string, string, string]> = {
+  en: ["Free questions", "Contact info", "Done", "Tom's assistant", "Project brief", "Chat"],
+  fr: ["Questions libres", "Coordonnées", "Terminé", "Assistant de Tom", "Brief projet", "Discussion"],
+  es: ["Preguntas libres", "Datos de contacto", "Listo", "Asistente de Tom", "Brief del proyecto", "Chat"],
 }
 
 export function useChatConversation(locale = "en") {
@@ -223,6 +228,15 @@ export function useChatConversation(locale = "en") {
 
     if (["Ready to connect", "Prêt à me contacter", "Listo para conectar"].includes(trimmed) && phase === "qa") { enterContact(); return }
 
+    // An explicit "send it" goes straight to the contact step, no further question.
+    if ((phase === "qualify" || phase === "qa") && SEND_INTENT.test(trimmed) && trimmed.length <= 40) {
+      setInput("")
+      historyRef.current = [...historyRef.current, { role: "user", content: trimmed }]
+      setMsgs(m => [...m, { role: "user", text: trimmed }])
+      enterContact()
+      return
+    }
+
     // "Skip" is sent to the AI as a real signal so it moves to the next question or wraps up.
     const isSkip = SKIP_WORDS.includes(trimmed)
     const payload = isSkip ? SKIP_PAYLOAD : trimmed
@@ -234,6 +248,17 @@ export function useChatConversation(locale = "en") {
     setMsgs(m => [...m, { role: "user", text: trimmed }])
     setLoading(true)
     setMsgs(m => [...m, { role: "bot", type: "typing", text: "" }])
+
+    // Cap on qualification: after the third answer, skip to the contact step instead of asking more.
+    if (phase === "qualify" && qualifying) {
+      const answers = historyRef.current.filter(m => m.role === "user").length - 1 // minus the intent chip
+      if (answers >= MAX_QUALIFY_ANSWERS) {
+        setMsgs(m => m.filter(x => x.type !== "typing"))
+        setLoading(false)
+        enterContact()
+        return
+      }
+    }
 
     // Honeypot: bots fill hidden fields, humans don't. Drop the turn quietly.
     if (honeypotRef.current) {
@@ -295,10 +320,10 @@ export function useChatConversation(locale = "en") {
         const q = ev.data as unknown as QualifyData
         setQualify(q)
         setPhase("qa")
-        const rows = (Object.keys(QUALIFY_LABELS) as Array<keyof QualifyData>)
+        const rows = (Object.keys(QUALIFY_LABELS.en) as Array<keyof QualifyData>)
           .filter(k => q[k] && q[k] !== "—")
-          .map(k => ({ label: QUALIFY_LABELS[k], value: q[k] }))
-        const summaryMsg: Msg = { role: "bot", type: "summary", text: "Project brief", rows }
+          .map(k => ({ label: (QUALIFY_LABELS[lang] ?? QUALIFY_LABELS.en)[k], value: q[k] }))
+        const summaryMsg: Msg = { role: "bot", type: "summary", text: PROG_LABELS[lang][4], rows }
         const followupText = visible || FOLLOWUP_MSGS[lang]
         const followupMsg: Msg = { role: "bot", text: followupText }
         historyRef.current = [...historyRef.current, { role: "assistant", content: followupText }]
@@ -350,14 +375,14 @@ export function useChatConversation(locale = "en") {
     } finally {
       setLoading(false)
     }
-  }, [loading, phase, enterContact, lang])
+  }, [loading, phase, qualifying, enterContact, lang])
 
   const submitContact = useCallback(async (qualify: QualifyData | null) => {
     const name    = cName.trim()
     const contact = cContact.trim()
     if (!name || !contact || sending) return
     setSending(true)
-    setMsgs(m => [...m, { role: "user", text: `${name} — ${contact}` }])
+    setMsgs(m => [...m, { role: "user", text: `${name}, ${contact}` }])
     try {
       const greetingValues = Object.values(GREETINGS)
       const conversation = historyRef.current
@@ -404,11 +429,6 @@ export function useChatConversation(locale = "en") {
     setAiChips(FIRST_CHIPS[lang] ?? FIRST_CHIPS.en)
   }, [started, lang])
 
-  const PROG_LABELS: Record<string, [string, string, string, string, string, string]> = {
-    en: ["Free questions", "Contact info", "Done ✓", "Tom's assistant", "Project brief", "Chat"],
-    fr: ["Questions libres", "Coordonnées", "Terminé ✓", "Assistant de Tom", "Brief projet", "Discussion"],
-    es: ["Preguntas libres", "Datos de contacto", "Listo ✓", "Asistente de Tom", "Brief del proyecto", "Chat"],
-  }
   const [qaLabel, contactLabel, doneLabel, assistantLabel, qualifyLabel, chatLabel] = PROG_LABELS[lang]
 
   // "Project brief" only once the AI is actually qualifying (it sends chips with its questions);

@@ -106,12 +106,13 @@ if app.is_dir():
         if "<html" not in t or "<body" not in t:
             err("app/global-error.tsx — must render its own <html> and <body>")
 
-    # loading.tsx is never used in this stack — PageLoader + TransitionOverlay own loading
+    # loading.tsx renders PageLoading, never a skeleton or spinner (15-PERFORMANCE.md)
     prov = ROOT / "components" / "layout" / "Providers.tsx"
     prov_txt = prov.read_text(encoding="utf-8", errors="ignore") if prov.exists() else ""
     for p_ in app.rglob("loading.tsx"):
-        err(f"{p_.relative_to(ROOT)} — loading.tsx is not used in this stack; "
-            "PageLoader and TransitionOverlay already own loading. Delete it.")
+        if "<PageLoading" not in p_.read_text(encoding="utf-8", errors="ignore"):
+            err(f"{p_.relative_to(ROOT)} — loading.tsx must render <PageLoading /> "
+                "(15-PERFORMANCE.md, Page loading state).")
 
     # a PageLoader that exists but is not mounted kills every loaderGone-gated animation
     pl = ROOT / "components" / "layout" / "PageLoader.tsx"

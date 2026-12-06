@@ -290,16 +290,8 @@ input, textarea, select { font-size: 1rem; }
   flex-direction: column;
 }
 .service-card:hover { background: var(--color-surface); }
-.service-card::before {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: 0;
-  height: 2px;
-  background: var(--color-primary);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.6s var(--ease-snappy);
-}
-.service-card:hover::before { transform: scaleX(1); }
+.service-card h3 { transition: color 200ms var(--ease-out); }
+.service-card:hover h3 { color: var(--color-primary); }
 .service-card .arrow-icon { opacity: 0; transform: translate(-4px, 4px); transition: all var(--duration-slow) var(--ease-out); }
 .service-card:hover .arrow-icon { opacity: 1; transform: translate(0, 0); color: var(--color-primary); }
 .service-card:hover .tag-chip { border-color: var(--color-text-subtle); }
@@ -322,15 +314,8 @@ input, textarea, select { font-size: 1rem; }
   transition: background-color 200ms var(--ease-out);
 }
 .proc-row:hover { background-color: var(--color-surface); }
-.proc-row::before {
-  content: "";
-  position: absolute; left: 0; top: 0; bottom: 0;
-  width: 3px;
-  background: var(--color-primary);
-  transform: scaleY(0);
-  transition: transform 200ms var(--ease-out);
-}
-.proc-row:hover::before { transform: scaleY(1); }
+.proc-title { transition: color 200ms var(--ease-out); }
+.proc-row:hover .proc-title { color: var(--color-primary); }
 .proc-num   { grid-area: num; }
 .proc-title { grid-area: title; }
 .proc-desc  { grid-area: desc; padding-left: 64px; }

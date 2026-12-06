@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useTranslations, useLocale } from "next-intl"
 import { usePageReady } from "@/hooks/usePageReady"
 import { PROJECTS } from "@/data/projects"
@@ -76,6 +76,23 @@ export function WorkCaseStudy({ slug }: { slug: string }) {
     return () => window.clearTimeout(id)
   }, [imgIdx, paused, total, cycle, setImgIdx])
 
+  // the stage stays in the window while the text scrolls, then leaves with it
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const [parked, setParked] = useState(false)
+  useEffect(() => {
+    const onScroll = () => {
+      const wrap = wrapRef.current
+      if (wrap) setParked(wrap.getBoundingClientRect().bottom <= window.innerHeight)
+    }
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [])
+
   if (!item || !project) return null
 
   const projectIdx = PROJECTS.findIndex((p) => p.slug === slug)
@@ -88,13 +105,12 @@ export function WorkCaseStudy({ slug }: { slug: string }) {
 
   return (
     <>
-    <div className="flex pt-[60px]">
+    <div ref={wrapRef} className="relative flex min-h-svh pt-[60px]">
 
       {/* ── Left — sticky mockup panel (desktop only) ── */}
-      <div
-        className="sticky top-[60px] self-start h-[calc(100svh-60px)] w-[50%] shrink-0 border-r border-border max-[900px]:hidden"
-      >
-        <div className="relative w-full h-full bg-surface-2 px-10 pt-8 pb-24">
+      <div aria-hidden="true" className="w-[56%] shrink-0 max-[900px]:hidden" />
+      <div className={`left-0 h-[calc(100svh-60px)] w-[56%] max-[900px]:hidden ${parked ? "absolute bottom-0" : "fixed top-[60px]"}`}>
+        <div className="relative w-full h-full bg-surface-2 px-10 pt-6 pb-20">
           <div className="absolute inset-0 pointer-events-none z-10 bg-[repeating-linear-gradient(45deg,rgba(212,255,58,0.007)_0_12px,transparent_12px_24px)]" />
 
           {project.video ? (
@@ -113,15 +129,14 @@ export function WorkCaseStudy({ slug }: { slug: string }) {
 
       {/* ── Right — info panel ── */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <div className="flex flex-col flex-1 min-h-0 px-gutter py-10 gap-8 max-w-[760px]">
+        <div className="flex flex-col flex-1 min-h-0 px-gutter pt-10 pb-[clamp(60px,10vh,120px)] gap-10 max-w-[760px]">
 
           {/* Nav + title */}
           <div>
             <TransitionLink href={`/${locale}/work`} className="text-body inline-flex items-center gap-2 font-mono text-text tracking-[0.08em] uppercase no-underline mb-8 py-2 px-3 -ml-3 border border-border bg-surface transition-colors hover:border-primary hover:text-primary keyboard-focus-ring">
               {t("work_ui.back_work")}
             </TransitionLink>
-            <span className="text-caption font-mono text-text-subtle tracking-[0.14em] uppercase block mb-4">{item.n}</span>
-            <ParticleHeading as="h1" className="font-display text-[clamp(28px,3vw,48px)] font-semibold tracking-[-0.04em] leading-[0.95] text-text mb-4 [overflow-wrap:anywhere]">
+            <ParticleHeading as="h1" className="font-display text-[clamp(30px,3.4vw,54px)] font-semibold tracking-[-0.04em] leading-[0.95] text-text mb-4 [overflow-wrap:anywhere]">
               {item.tag}
             </ParticleHeading>
             <div className="flex flex-col gap-3">
@@ -144,7 +159,7 @@ export function WorkCaseStudy({ slug }: { slug: string }) {
           </div>
 
           {/* Meta — type / year / role */}
-          <div className="grid grid-cols-3 gap-x-6 gap-y-5 border-t border-border pt-6">
+          <div className="grid grid-cols-3 gap-x-6 gap-y-5">
             {([
               [t("work_ui.meta_type"), item.type],
               [t("work_ui.meta_year"), item.year],
@@ -158,7 +173,7 @@ export function WorkCaseStudy({ slug }: { slug: string }) {
           </div>
 
           {/* Stack — chip grid */}
-          <div className="border-t border-border pt-6">
+          <div>
             <span className="text-caption font-mono text-text-subtle tracking-[0.12em] uppercase block mb-3">{t("work_ui.meta_stack")}</span>
             <div className="flex flex-wrap gap-2 pb-1 pr-1">
               {item.stack.split(/\s*·\s*|\s*,\s*/).filter(Boolean).map((tech) => (
@@ -168,7 +183,7 @@ export function WorkCaseStudy({ slug }: { slug: string }) {
           </div>
 
           {/* Description */}
-          <p className="text-body text-text-muted leading-[1.75] border-t border-border pt-6">
+          <p className="text-body text-text-muted leading-[1.75]">
             {item.body}
           </p>
 

@@ -2,7 +2,7 @@
   "nav": {
     "home": "Accueil",
     "services": "Services",
-    "work": "Portfolio",
+    "work": "Projets",
     "process": "Méthode",
     "stack": "Stack",
     "about": "À propos",
@@ -32,7 +32,7 @@
     "title_b": "n'existe pas",
     "title_c":  "en tout cas, pas ici.",
     "sub": "L'URL est fausse, la page a bougé, ou elle n'a jamais été livrée. Rien à afficher. Essayez une des routes ci-dessous, ou retournez à l'accueil.",
-    "terminal_user": "thomas@las-palmas",
+    "terminal_user": "thomas@fuerteventura",
     "terminal_path": "~/site",
     "log_1_cmd": "curl -I $REQUEST_URL",
     "log_1_out": "HTTP/2 404 Not Found",
@@ -65,5 +65,16 @@
     "body": "Une fois par mois : ce que je construis, ce que j'apprends. Pas de spam.",
     "placeholder": "votre@email.com",
     "btn": "S'abonner"
+  },
+  "a11y": {
+    "skip_to_main": "Aller au contenu principal",
+    "opens_new_tab": "(s'ouvre dans un nouvel onglet)",
+    "page_ready": "Page prête",
+    "your_answer": "Votre réponse",
+    "send": "Envoyer"
+  },
+  "loader": {
+    "decrypting": "chargement",
+    "ready": "prêt"
   }
 }

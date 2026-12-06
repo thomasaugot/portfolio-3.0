@@ -21,6 +21,12 @@ export class FrameSequence {
   private resizeObserver: ResizeObserver
   private started = false
   onFrame?: (index: number) => void
+  /**
+   * Horizontal focal point (0..1 of the frame width) kept in view when the canvas is narrower than
+   * the frame (phones). Receives the playhead position 0..1. Ignored when the whole width fits.
+   */
+  focusX: (p: number) => number = () => 0.5
+  private lastFx = -1
 
   private maxWidth: number
 
@@ -84,6 +90,8 @@ export class FrameSequence {
   }
 
   seek(p: number): void {
+    // scrubbing implies the reader is here: make sure the frames are on their way (idempotent)
+    this.load()
     this.target = Math.min(1, Math.max(0, p))
     this.loop()
   }
@@ -111,12 +119,21 @@ export class FrameSequence {
     const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight)
     const w = img.naturalWidth * s
     const h = img.naturalHeight * s
-    this.ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h)
+    const p = this.current
+    const fx = w > cw ? this.focusX(p) : 0.5
+    // keep the focal point centred, never showing past the frame's edges
+    const dx = w > cw ? Math.min(0, Math.max(cw - w, cw / 2 - fx * w)) : (cw - w) / 2
+    this.lastFx = fx
+    this.ctx.drawImage(img, dx, (ch - h) / 2, w, h)
+  }
+
+  private focusNow(): number {
+    return this.focusX(this.current)
   }
 
   private draw() {
     const i = Math.round(this.current * (this.urls.length - 1))
-    if (i === this.lastDrawn) return
+    if (i === this.lastDrawn && (this.canvas.width <= 0 || Math.abs(this.focusNow() - this.lastFx) < 0.002)) return
     const img = this.ready[i] ? this.images[i] : this.nearest(i)
     if (!img) return
     // only remember the frame once its own image is on screen, so it repaints when it arrives

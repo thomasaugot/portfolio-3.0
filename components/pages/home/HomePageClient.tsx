@@ -21,11 +21,26 @@ import { HomeHero } from "@/components/pages/home/HomeHero"
 import { HomeClientMarquee } from "@/components/pages/home/HomeClientMarquee"
 import { HomeServices } from "@/components/pages/home/HomeServices"
 import { HomeShowcase } from "@/components/pages/home/HomeShowcase"
+import { HomeDeviceChapter } from "@/components/pages/home/HomeDeviceChapter"
+import {
+  ACTIVATION_POSTER,
+  ACTIVATION_TAGS,
+  ACTIVATION_VIDEO,
+  MONTADORES_POSTER,
+  MONTADORES_LINKS,   CMS_LINKS,
+  MONTADORES_TAGS,
+  CMS_PHONE_SCREENS,
+  CMS_POSTER,
+  CMS_VIDEO,
+  CMS_SYNC_AT,
+  CMS_TAGS,
+  MONTADORES_VIDEO,
+} from "@/constants/showcase"
 import { initShowcaseScrub } from "@/utils/animations/showcase-scrub"
 import { HomeDifference } from "@/components/pages/home/HomeDifference"
 import { HomeProcess } from "@/components/pages/home/HomeProcess"
 import { HomeStack } from "@/components/pages/home/HomeStack"
-import { HomeWork } from "@/components/pages/home/HomeWork"
+import { HomeAllWork } from "@/components/pages/home/HomeAllWork"
 import { HomeTestimonials } from "@/components/pages/home/HomeTestimonials"
 import { HomeAbout } from "@/components/pages/home/HomeAbout"
 import { HomeContact } from "@/components/pages/home/HomeContact"
@@ -62,10 +77,13 @@ export function HomePageClient({ latestPosts }: { latestPosts: Post[] }) {
       <HomeClientMarquee />
       <HomeServices />
       <HomeShowcase />
+      <HomeDeviceChapter id="activation" video={ACTIVATION_VIDEO} poster={ACTIVATION_POSTER} tags={ACTIVATION_TAGS} scene="qr" device="phone" side="left" />
+      <HomeDeviceChapter id="montadores" video={MONTADORES_VIDEO} poster={MONTADORES_POSTER} zoho tags={MONTADORES_TAGS} links={MONTADORES_LINKS} device="phone" side="right" />
+      <HomeDeviceChapter id="cms" video={CMS_VIDEO} poster={CMS_POSTER} phoneScreens={CMS_PHONE_SCREENS} syncAt={CMS_SYNC_AT} tags={CMS_TAGS} links={CMS_LINKS} device="laptop" side="left" />
+      <HomeAllWork />
       <HomeDifference />
       <HomeProcess />
       <HomeStack />
-      <HomeWork />
       <HomeTestimonials />
       <HomeAbout />
       <HomeContact />

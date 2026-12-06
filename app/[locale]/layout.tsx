@@ -15,7 +15,7 @@ import { ConsentGTM } from "@/components/shared/ConsentGTM"
 import AnalyticsTracker from "@/components/AnalyticsTracker"
 import { verifySession } from "@/lib/admin-auth"
 import { JsonLd } from "@/components/seo/JsonLd"
-import { buildMetadata, HOME_SEO, type Locale } from "@/lib/seo"
+import { buildMetadata, HOME_SEO, SITE_NAME, type Locale } from "@/lib/seo"
 import type { Language } from "@/config/i18n.config"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
@@ -33,7 +33,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const safe: Locale = (["en", "fr", "es"] as const).includes(locale as Locale) ? (locale as Locale) : "en"
   const { title, description, ogTitle } = HOME_SEO[safe]
-  return buildMetadata({ locale: safe, title, description, ogTitle })
+  // The home title already starts with the name, so it is used as is ("absolute").
+  // Every page below gets the name added at the end.
+  return {
+    ...buildMetadata({ locale: safe, title, description, ogTitle }),
+    title: { absolute: title, template: `%s | ${SITE_NAME}` },
+  }
 }
 
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {

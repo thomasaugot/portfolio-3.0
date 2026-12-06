@@ -4,32 +4,22 @@ import { useEffect, useRef, useState } from "react"
 import { useAppReadyContext } from "@/contexts/AppReadyContext"
 
 const LINES = [
-  { type: "prompt", text: "whoami" },
-  { type: "out", text: "thomas_augot  # fullstack dev · fuerteventura, ES" },
+  { type: "prompt", text: "ls what-i-build/" },
+  { type: "ok", text: "websites      # your team edits texts and photos itself ✓" },
+  { type: "ok", text: "web-apps      # customers book, pay, log in ✓" },
+  { type: "ok", text: "mobile-apps   # iPhone + Android, one codebase ✓" },
+  { type: "ok", text: "the-rest      # servers, domains, email, SEO ✓" },
   { type: "blank", text: "" },
-  { type: "prompt", text: "cat stack.json" },
+  { type: "prompt", text: "cat how-it-works.json" },
   { type: "key", text: "{" },
-  { type: "pair", key: "  \"frontend\"", value: " [\"Next.js\", \"React\", \"TypeScript\"]," },
-  { type: "pair", key: "  \"backend\"", value: " [\"Node.js\", \"PostgreSQL\", \"Docker\"]," },
-  { type: "pair", key: "  \"mobile\"", value: " [\"React Native\", \"Expo\"]," },
-  { type: "pair", key: "  \"animation\"", value: " [\"GSAP\", \"Three.js\"]" },
+  { type: "pair", key: "  \"first_call\"", value: " \"30 min, no pitch deck\"," },
+  { type: "pair", key: "  \"price\"", value: " \"fixed, in writing, from €1,500\"," },
+  { type: "pair", key: "  \"build\"", value: " \"you follow it on a private link\"," },
+  { type: "pair", key: "  \"yours\"", value: " [\"code\", \"domain\", \"hosting\"]" },
   { type: "key", text: "}" },
   { type: "blank", text: "" },
-  { type: "prompt", text: "ls -1 services/" },
-  { type: "ok", text: "web-apps          # SaaS, dashboards, portals, PWAs ✓" },
-  { type: "ok", text: "websites          # editorial, SEO, headless CMS ✓" },
-  { type: "ok", text: "mobile-apps       # React Native · iOS + Android ✓" },
-  { type: "ok", text: "backend-and-ai    # REST/GraphQL, LLM integrations ✓" },
-  { type: "ok", text: "infra             # Docker, VPS, self-hosted Supabase, CI ✓" },
-  { type: "blank", text: "" },
-  { type: "prompt", text: "curl -s api/status | jq" },
-  { type: "key", text: "{" },
-  { type: "pair", key: "  \"role\"", value: " \"full-stack developer\"," },
-  { type: "pair", key: "  \"reply_in\"", value: " \"< 24h\"," },
-  { type: "pair", key: "  \"tz\"", value: " \"Atlantic/Canary\"," },
-  { type: "pair", key: "  \"open\"", value: " true," },
-  { type: "pair", key: "  \"status\"", value: " \"freelance + Galaga Agency\"" },
-  { type: "key", text: "}" },
+  { type: "prompt", text: "status" },
+  { type: "out", text: "open for projects · reply < 24h" },
   { type: "blank", text: "" },
 ]
 
@@ -91,7 +81,7 @@ export function HomeTerminal() {
         <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
         <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
         <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-        <span className="flex-1 text-center text-caption text-text-subtle tracking-wider">thomas@las-palmas — ~/work</span>
+        <span className="flex-1 text-center text-caption text-text-subtle tracking-wider">thomas@fuerteventura — ~/work</span>
         <div className="flex">
           <span className="text-caption text-text-subtle px-2 py-1 border border-transparent">bash</span>
           <span className="text-caption text-text px-2 py-1 border border-border-2 bg-bg">node</span>
@@ -99,7 +89,7 @@ export function HomeTerminal() {
       </div>
 
       {/* Body */}
-      <div ref={bodyRef} className="flex-1 px-4.5 pt-4.5 overflow-hidden relative">
+      <div ref={bodyRef} className="flex-1 px-4.5 py-4.5 overflow-hidden relative">
         {LINES.map((line, idx) => {
           const shown = idx < visibleCount
           const isAnimating = visibleCount < LINES.length

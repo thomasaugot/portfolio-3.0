@@ -15,6 +15,7 @@ Before step 1, confirm the target:
 - Check `README.md`, `.github/workflows/`, `vercel.json`, `Dockerfile`, `docker-compose.yml`.
 - If nothing names the Galaga VPS, **ask the user which host this project deploys to** and
   wait for the answer.
+- A `*.dospordosgrupoimagen.com` project goes to the Dos x Dos server: use `deploy-to-dosxdos-server`.
 - If it is not the Galaga VPS, say so and stop. Do not adapt this procedure to another host —
   the Apache proxy, shared compose file and self-hosted runner are all specific to this box.
 
@@ -194,6 +195,19 @@ CMD ["node", "server.js"]
 ```
 
 `--legacy-peer-deps` over `npm ci` — lockfile mismatches break `npm ci` in Docker on this server.
+
+**Running as a non-root user?** Then that user must own `.next`, or the image optimizer fails
+at runtime with `EACCES: permission denied, mkdir '/app/.next/cache'` (every `next/image`
+request errors). Copy with ownership:
+
+```dockerfile
+RUN addgroup -S nodejs -g 1001 && adduser -S nextjs -u 1001 -G nodejs
+COPY --from=builder /app/public ./public
+RUN mkdir .next && chown nextjs:nodejs .next
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+USER nextjs
+```
 
 Server-only secrets are the opposite: they belong ONLY in runtime `environment:`/`env_file:`.
 Never `ARG` a secret — build args are readable in the image history.

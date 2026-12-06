@@ -11,19 +11,19 @@ interface Post { slug: string; title: string; cover: string | null; readingMin: 
 
 const COPY: Record<string, { label: string; heading: string; cta: string; readMin: (n: number) => string }> = {
   en: {
-    label:   "[ 08 / WRITING ]",
+    label:   "[ WRITING ]",
     heading: "I write about what I build.",
     cta:     "All articles →",
     readMin: (n) => `${n} min`,
   },
   fr: {
-    label:   "[ 08 / ÉCRITS ]",
+    label:   "[ ÉCRITS ]",
     heading: "J'écris sur ce que je construis.",
     cta:     "Tous les articles →",
     readMin: (n) => `${n} min`,
   },
   es: {
-    label:   "[ 08 / ARTÍCULOS ]",
+    label:   "[ ARTÍCULOS ]",
     heading: "Escribo sobre lo que construyo.",
     cta:     "Todos los artículos →",
     readMin: (n) => `${n} min`,
@@ -95,7 +95,7 @@ export function HomeBlogBanner({ posts }: { posts: Post[] }) {
               >
                 <div className="relative w-full aspect-4/3 bg-surface-2 overflow-hidden shrink-0">
                   {p.cover ? (
-                    <Image src={p.cover} alt="" fill sizes="(max-width: 640px) 72vw, 224px" className="img-fade object-cover transition-[transform,opacity] duration-500 group-hover:scale-105" unoptimized onLoad={(e) => e.currentTarget.classList.add("is-loaded")} />
+                    <Image src={p.cover} alt={p.title} fill sizes="(max-width: 640px) 72vw, 224px" className="img-fade object-cover transition-[transform,opacity] duration-500 group-hover:scale-105" onLoad={(e) => e.currentTarget.classList.add("is-loaded")} />
                   ) : (
                     <div className="absolute inset-0 grid place-items-center text-caption font-mono text-text-subtle tracking-widest uppercase">no cover</div>
                   )}

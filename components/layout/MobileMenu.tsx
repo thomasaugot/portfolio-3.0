@@ -7,6 +7,9 @@ import { useTranslations } from "next-intl"
 import { usePathname } from "next/navigation"
 import { useTranslationContext } from "@/contexts/TranslationContext"
 import { LanguageToggle } from "@/components/ui/LanguageToggle"
+// Light mode switched off (Dec 2026): dark only. Uncomment to bring the toggle back.
+// import { ThemeToggle } from "@/components/ui/ThemeToggle"
+import { whatsappHref } from "@/constants/contact"
 
 const MOBILE_GRID_ITEMS = ["services", "work", "process", "stack", "about", "blog"] as const
 const NAV_HREF: Record<string, string> = { work: "/work", blog: "/blog", home: "" }
@@ -20,6 +23,7 @@ export function MobileMenu() {
   const [mounted, setMounted] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const hamburgerRef = useRef<HTMLButtonElement>(null)
+  const waHref = whatsappHref()
 
   useEffect(() => { setMounted(true) }, [])
 
@@ -157,6 +161,17 @@ export function MobileMenu() {
             </div>
             <LanguageToggle onSelect={close} />
           </div>
+          {/* <ThemeToggle variant="row" className="self-start" /> */}
+          {waHref && (
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center min-h-11 font-mono text-[13px] tracking-[0.04em] text-text no-underline hover:text-primary keyboard-focus-ring"
+            >
+              WhatsApp
+            </a>
+          )}
           <TransitionLink
             href={`/${language}#contact`}
             className="inline-flex items-center gap-2.5 font-mono text-[16px] tracking-[0.02em] px-5.5 py-3.5 border border-primary bg-primary text-black font-medium cursor-pointer relative overflow-hidden no-underline whitespace-nowrap select-none transition-[border-color,color,background,transform] duration-normal ease-out hover:bg-text hover:border-text active:translate-y-px after:content-[''] after:absolute after:inset-0 after:bg-[linear-gradient(120deg,transparent_30%,rgba(255,255,255,0.6)_50%,transparent_70%)] after:-translate-x-full hover:after:translate-x-full after:transition-transform after:duration-[0.8s] after:ease-snappy after:pointer-events-none keyboard-focus-ring"

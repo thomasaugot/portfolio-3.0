@@ -3,12 +3,16 @@
 import {
   FiMenu, FiX, FiArrowRight, FiArrowUpRight, FiCheck,
   FiAlertCircle, FiChevronDown, FiMail, FiGithub, FiLinkedin,
-  FiTwitter, FiInstagram, FiExternalLink, FiSend
+  FiTwitter, FiInstagram, FiExternalLink, FiSend, FiRefreshCw
 } from "react-icons/fi"
+import { FaWhatsapp } from "react-icons/fa"
+import { SiZoho } from "react-icons/si"
 import type { IconBaseProps } from "react-icons"
 
 type IconProps = IconBaseProps
 
+export const IconZoho        = (p: IconProps) => <SiZoho        aria-hidden="true" {...p} />
+export const IconSync        = (p: IconProps) => <FiRefreshCw   aria-hidden="true" {...p} />
 export const IconMenu        = (p: IconProps) => <FiMenu        aria-hidden="true" {...p} />
 export const IconClose       = (p: IconProps) => <FiX           aria-hidden="true" {...p} />
 export const IconArrow       = (p: IconProps) => <FiArrowRight  aria-hidden="true" {...p} />
@@ -22,6 +26,7 @@ export const IconLinkedin    = (p: IconProps) => <FiLinkedin    aria-hidden="tru
 export const IconTwitter     = (p: IconProps) => <FiTwitter     aria-hidden="true" {...p} />
 export const IconInstagram   = (p: IconProps) => <FiInstagram   aria-hidden="true" {...p} />
 export const IconExternal    = (p: IconProps) => <FiExternalLink aria-hidden="true" {...p} />
+export const IconWhatsapp    = (p: IconProps) => <FaWhatsapp    aria-hidden="true" {...p} />
 export const IconSend        = (p: IconProps) => <FiSend        aria-hidden="true" {...p} />
 
 // Custom inline SVGs (no react-icons equivalent that matches the design)

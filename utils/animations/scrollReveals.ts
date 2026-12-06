@@ -185,7 +185,9 @@ export function initHeroReveal() {
   const st = { trigger: section, start: "top top", end: "bottom top", scrub: true }
   if (left)  gsap.to(left,  { y: -70, ease: "none", scrollTrigger: st })
   if (right) gsap.to(right, { y: -30, scale: 0.96, opacity: 0.35, ease: "none", scrollTrigger: st })
-  if (grid)  gsap.to(grid,  { opacity: 0.25, ease: "none", scrollTrigger: st })
+  // from 1 on purpose: a plain to() would take the grid's opacity at boot (0, it has not faded
+  // in yet) as its start, and scrolling back up would then put it back to 0 for good
+  if (grid)  gsap.fromTo(grid, { opacity: 1 }, { opacity: 0.25, ease: "none", immediateRender: false, scrollTrigger: st })
 }
 
 export function initAboutReveal() {
@@ -259,15 +261,10 @@ export function initWireOutlines() {
   })
 }
 
-/** Process: lime rail grows down the list on scroll; step numbers light up as it passes. */
+/** Process: each step number lights up as its row reaches the reading line. */
 export function initProcessRail() {
   const list = document.querySelector<HTMLElement>("[data-anim='proc-list']")
-  const rail = list?.querySelector<HTMLElement>("[data-anim='proc-rail']")
-  if (!list || !rail || prefersReducedMotion()) return
-  gsap.fromTo(rail, { scaleY: 0 }, {
-    scaleY: 1, ease: "none",
-    scrollTrigger: { trigger: list, start: "top 65%", end: "bottom 65%", scrub: 0.4 },
-  })
+  if (!list || prefersReducedMotion()) return
   list.querySelectorAll<HTMLElement>("[data-anim='proc-row']").forEach((row) => {
     const num = row.querySelector<HTMLElement>("[data-anim='proc-num']")
     if (!num) return
