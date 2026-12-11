@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>helloimtom.dev review</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #f3f1ea; color: #1b1b18; font: 18px/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; padding: 56px 24px 120px; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; }
+  .sub { color: #66645c; margin-top: 12px; }
+  h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; margin-top: 72px; }
+  .lead { color: #66645c; margin-top: 8px; }
+  .big { background: #1b1b18; color: #f3f1ea; padding: 28px 32px; margin-top: 32px; }
+  .big ol { padding-left: 24px; }
+  .big li { margin-top: 12px; }
+  .big li:first-child { margin-top: 0; }
+  .item { background: #fff; padding: 20px 24px; margin-top: 12px; }
+  .item b { display: block; font-size: 19px; }
+  .item p { color: #4a4943; margin-top: 4px; }
+  .fix { color: #1b1b18 !important; margin-top: 8px !important; }
+  .fix::before { content: "Do: "; font-weight: 700; }
+  .n { display: inline-block; min-width: 28px; color: #8a887f; font-weight: 700; }
+  .keep { background: #dff09a; padding: 20px 24px; margin-top: 12px; }
+  .ask { background: #1b1b18; color: #f3f1ea; padding: 20px 24px; margin-top: 12px; font-weight: 600; }
+  code { font: 15px ui-monospace, Menlo, monospace; background: #e7e4da; padding: 1px 6px; }
+  .big code, .ask code { background: #33332e; }
+  @media (max-width: 480px) { body { font-size: 17px; padding: 32px 16px 80px; } h1 { font-size: 32px; } h2 { font-size: 24px; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>helloimtom.dev review</h1>
+<p class="sub">6 Dec 2026. Local site, English, desktop and phone. Nothing was changed.</p>
+
+<div class="big">
+  <ol>
+    <li>The site has a real look of its own. It needs a polish, not a redesign.</li>
+    <li>The home page is too long: 21 screens on desktop, 35 on a phone.</li>
+    <li>Five sections in a row look the same.</li>
+    <li>Your best work (the Cinder film, the phones) only starts on screen 4. The hero shows a terminal.</li>
+    <li>The blog gives its Google value to Medium.</li>
+    <li>A few real bugs. Small fixes.</li>
+  </ol>
+</div>
+
+<h2>1. Bugs</h2>
+<p class="lead">No taste involved. Just wrong.</p>
+
+<div class="item"><b><span class="n">1</span>French and Spanish pages say they are English</b>
+<p>Every page has <code>lang="en"</code>, even <code>/fr</code> and <code>/es</code>.</p>
+<p class="fix">Set the language per locale.</p></div>
+
+<div class="item"><b><span class="n">2</span>The cookie box hides the hero buttons</b>
+<p>It covers half the phone screen and a fifth of desktop. A first visit on a phone sees a headline and a cookie box.</p>
+<p class="fix">Make it a slim bar at the bottom.</p></div>
+
+<div class="item"><b><span class="n">3</span>11 of 12 blog posts tell Google that Medium is the original</b>
+<p>Only one post is in your sitemap. Medium gets the credit for the rest.</p>
+<p class="fix">Decide: original here, or on Medium.</p></div>
+
+<div class="item"><b><span class="n">4</span>English posts are served as French and Spanish</b>
+<p>A post with no translation shows in English under <code>/fr/blog</code> and <code>/es/blog</code>, tagged as translated.</p>
+<p class="fix">Only list the languages that exist.</p></div>
+
+<div class="item"><b><span class="n">5</span>Your name is twice in the home title</b>
+<p>"Thomas Augot — Full-stack developer… | Thomas Augot"</p>
+<p class="fix">Drop one.</p></div>
+
+<div class="item"><b><span class="n">6</span>The sitemap says every page changed today</b>
+<p>48 of 51 pages get today's date on every request. Google stops trusting it.</p>
+<p class="fix">Use real dates.</p></div>
+
+<div class="item"><b><span class="n">7</span>The project list is written by hand in two files</b>
+<p>Forget one and a project is missing from the sitemap.</p>
+<p class="fix">One list, used by both.</p></div>
+
+<div class="item"><b><span class="n">8</span>The numbers disagree</b>
+<p>"20+ projects delivered", "13 selected projects", 14 in the list, and two projects are both number W/05.</p>
+<p class="fix">One true number everywhere.</p></div>
+
+<div class="item"><b><span class="n">9</span>Two project links look like test addresses</b>
+<p>Durand says cmdurand.com but opens a vercel.app address. ARECO opens areco-nextjs.galagaagency.com.</p>
+<p class="fix">Link the real domains, or show no link.</p></div>
+
+<div class="item"><b><span class="n">10</span>Two versions of your story</b>
+<p>The FAQ says you bring in collaborators and cover the Americas and Asia. llms.txt says you write all the code and work in Europe.</p>
+<p class="fix">Pick one and align both.</p></div>
+
+<div class="item"><b><span class="n">11</span>Small grey text is too faint</b>
+<p>Labels and captions are 10 to 12px, dark grey on black. Below the accessibility minimum.</p>
+<p class="fix">Lighter grey, 12px minimum.</p></div>
+
+<div class="item"><b><span class="n">12</span>Eight unused files</b>
+<p>HeroBackdrop, HomeFAQ, HomeNewsletter, HomeWork, HomeWriting, Input, JargonTag, Modal.</p>
+<p class="fix">Delete, or bring the FAQ back on purpose.</p></div>
+
+<div class="item"><b><span class="n">13</span>One file fails to load on the home and work pages</b>
+<p>A 404 in the console. Not identified yet.</p></div>
+
+<h2>2. The sitemap</h2>
+<div class="item"><b>It works. The structure is fine.</b>
+<p>51 pages: home, work, 13 projects and blog, each in three languages, plus one blog post. Robots blocks everything outside production and only <code>/admin</code> and <code>/api</code> in production.</p>
+<p>What is wrong with it is bugs 1, 3, 4, 6 and 7 above.</p></div>
+
+<h2>3. Design (unslop)</h2>
+<p class="lead">Light slop. Here is what the audit found.</p>
+
+<div class="keep"><b>Keep as it is:</b> the colours, the fonts, the square corners, the Cinder film, the phone and laptop sections, the globe, the case study writing.</div>
+
+<div class="item"><b>The hero is a terminal</b>
+<p>Every developer portfolio has one. It talks to developers while your text talks to business owners. On a phone it is hidden, so the hero has no image at all.</p>
+<p class="fix">Put the film or a phone there.</p></div>
+
+<div class="item"><b>The headline fits any developer</b>
+<p>"I build production-ready web apps fast and well."</p>
+<p class="fix">Use what only you offer: one person, fixed price, you own everything.</p></div>
+
+<div class="item"><b>Five sections with the same shape</b>
+<p>Services, Why me, Process, Stack, Testimonials: small label, big title, grid of boxes. Each time.</p>
+<p class="fix">Give each its own layout.</p></div>
+
+<div class="item"><b>Small capital labels everywhere</b>
+<p>63 of them. The bracket label is your signature, but it is on every stat, row and caption.</p>
+<p class="fix">Once per section, nowhere else.</p></div>
+
+<div class="item"><b>Tech tags three times</b>
+<p>Under each service, under each showcase, then 40 more in Stack.</p>
+<p class="fix">Once.</p></div>
+
+<div class="item"><b>Smaller things</b>
+<p>Glow and grid behind the hero. Four stat boxes. Two equal testimonial boxes. Italic words for emphasis in three places. Your photo on a white square. The giant grey word in the footer.</p></div>
+
+<h2>4. Order of the home page</h2>
+
+<div class="item"><b>Contact is section 14 of 16</b>
+<p>Blog and socials come after it.</p>
+<p class="fix">Contact last. Socials in the footer.</p></div>
+
+<div class="item"><b>Eight boxes of services before any proof</b>
+<p class="fix">Film and phones first, services after.</p></div>
+
+<div class="item"><b>Services and showcases say the same thing twice</b>
+<p>Mobile apps, CMS and scroll sites each appear in both.</p>
+<p class="fix">The showcase is the service. List only the other five.</p></div>
+
+<div class="item"><b>The price is buried</b>
+<p>"From €1,500" is inside process step 2.</p>
+<p class="fix">Show it near the first button.</p></div>
+
+<div class="item"><b>The FAQ is written and hidden</b>
+<p class="fix">Bring it back before contact.</p></div>
+
+<div class="item"><b>On a phone, services take 7 screens</b>
+<p>And process text wraps every 20 characters.</p>
+<p class="fix">Titles that open on tap. Step number above the title.</p></div>
+
+<div class="item"><b>Work page: the two fictional projects come first</b>
+<p>And each row shows the project type as title, with the client in tiny text.</p>
+<p class="fix">Real clients first. Client name as title.</p></div>
+
+<div class="item"><b>Case studies end with nothing to do</b>
+<p class="fix">A result line and a "Have something like this?" button.</p></div>
+
+<h2>5. Content</h2>
+
+<div class="item"><b>No testimonial from a client</b>
+<p>Both are from colleagues at past jobs. Nothing from Binter, Dos×Dos, Materia Prima or Frontón King. Biggest trust gap on the site.</p>
+<p class="fix">Ask two clients for two lines each.</p></div>
+
+<div class="item"><b>The blog is for developers, in English</b>
+<p>Your clients search in Spanish and French for other things.</p>
+<p class="fix">Two or three client articles: what a website costs in the Canaries, IGIC, who owns your site.</p></div>
+
+<div class="item"><b>Service texts have two voices</b>
+<p>One plain sentence, then a list of jargon.</p>
+<p class="fix">Keep the plain sentence.</p></div>
+
+<h2>6. My order</h2>
+<div class="big">
+  <ol>
+    <li>Fix the bugs. Half a day.</li>
+    <li>Decide the blog question.</li>
+    <li>Reorder and shorten the home.</li>
+    <li>New hero.</li>
+    <li>Break the five same sections.</li>
+    <li>Client testimonials and client articles (needs you).</li>
+  </ol>
+</div>
+
+<h2>You decide</h2>
+<div class="ask">Terminal in the hero: keep or go?</div>
+<div class="ask">"20+ projects delivered": true, or remove?</div>
+<div class="ask">Blog original: here or Medium?</div>
+<div class="ask">Footer giant word and italic accents: on purpose, or fair game?</div>
+<div class="ask">Run the testers before or after the changes?</div>
+
+</main>
+</body>
+</html>

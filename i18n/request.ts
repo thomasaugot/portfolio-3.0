@@ -8,9 +8,10 @@ export default getRequestConfig(async ({ requestLocale }) => {
     locale = routing.defaultLocale as Language
   }
 
-  const [common, home] = await Promise.all([
+  const [common, home, services] = await Promise.all([
     import(`../locales/${locale}/common.json`),
     import(`../locales/${locale}/home.json`),
+    import(`../locales/${locale}/services.json`),
   ])
 
   return {
@@ -18,6 +19,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     messages: {
       ...common.default,
       home: home.default,
+      services: services.default,
     },
   }
 })

@@ -74,6 +74,10 @@
     "cms_meta": "[ GESTIÓN DE CONTENIDOS ]",
     "cms_title": "Tu web, en manos de tu equipo."
   },
+  "work_intro": {
+    "meta": "[ EN MARCHA ]",
+    "title": "Una muestra de lo que he construido."
+  },
   "showcase": {
     "sub": "Webs que avanzan al ritmo del scroll: una sola película continua, con el contenido por encima. Esto es Cinder, un restaurante ficticio de smash burgers en Corralejo que hice para enseñar el resultado: la hamburguesa se monta sola, capa a capa, a medida que bajas por la página.",
     "caption": "Grabado en la web real. La película avanza con tu scroll.",
@@ -496,9 +500,9 @@
     "lede1": "Thomas, treinta y tantos, ",
     "lede_accent": "desarrollador full-stack",
     "lede2": " afincado en Canarias, ",
-    "lede_italic": "donde el verano nunca termina.",
+    "lede_italic": "las islas de la eterna primavera.",
     "lede3": "",
-    "body": "Soy de Nantes, Francia, y vivo en España desde hace seis años. Tuve varias vidas antes de programar (cocina, aviación, atención al cliente, por medio mundo) hasta que me metí de lleno. Empecé aprendiendo por mi cuenta, después hice un bootcamp, y desde entonces entrego trabajo real cada semana. Trabajo en remoto, estés en la zona horaria que estés.",
+    "body": "Soy de Nantes, Francia, y vivo en España desde hace seis años. Tuve varias vidas antes de programar (cocina, aviación, atención al cliente, por medio mundo), luego aprendí por mi cuenta e hice un bootcamp. El frontend siempre ha sido mi especialidad: lo que me mueve es crear lo que la gente ve y recuerda. Pero nunca quise quedarme ahí. Aprendí también el backend, las bases de datos y los servidores, para poder llevar un producto desde la primera idea hasta el día en que sale a la luz. Trabajo en remoto, estés en la zona horaria que estés.",
     "facts": [
       {
         "k": "Origen",
@@ -522,7 +526,7 @@
       },
       {
         "k": "Fuera del trabajo",
-        "v": "No sé estarme quieto."
+        "v": "En la playa."
       }
     ],
     "trip": [
@@ -602,9 +606,9 @@
     }
   ],
   "contact": {
-    "heading1": "Cuéntamelo",
-    "heading_accent": "todo.",
-    "heading_italic": "Te escucho.",
+    "heading1": "¿Tienes una idea?",
+    "heading_accent": "La construimos",
+    "heading_italic": "juntos.",
     "body": "Cuéntame qué tienes en mente. Leo todos los mensajes yo mismo y respondo en menos de 24 horas.",
     "direct": "O escríbeme directamente:",
     "call_label": "¿Prefieres una llamada?",

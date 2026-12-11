@@ -56,6 +56,13 @@
   --color-error:        #ff4d4d;
   --color-str:          #a8d4ff;
   --color-num:          #ffb86b;
+  /* the three buttons of a macOS window (the terminal on /services), same in both themes */
+  --color-mac-close:    #ff5f57;
+  --color-mac-min:      #febc2e;
+  --color-mac-max:      #28c840;
+  --color-term:         #1e1e1e;
+  --color-term-text:    #f2f2f2;
+  --color-term-cursor:  #a6a6a6;
 
   /* ── Spacing ──────────────────────────────────── */
   --space-1:  0.25rem;   --space-2:  0.5rem;
@@ -688,6 +695,12 @@ html[data-theme="light"][data-contrast="high"] {
   --color-primary-deep: var(--color-primary-deep);
   --color-ok:           var(--color-ok);
   --color-error:        var(--color-error);
+  --color-mac-close:    var(--color-mac-close);
+  --color-mac-min:      var(--color-mac-min);
+  --color-mac-max:      var(--color-mac-max);
+  --color-term:         var(--color-term);
+  --color-term-text:    var(--color-term-text);
+  --color-term-cursor:  var(--color-term-cursor);
 
   --radius-sm:   var(--radius-sm);
   --radius-md:   var(--radius-md);

@@ -74,6 +74,10 @@
     "cms_meta": "[ GESTION DE CONTENU ]",
     "cms_title": "Votre site, entre les mains de votre équipe."
   },
+  "work_intro": {
+    "meta": "[ EN VRAI ]",
+    "title": "Un aperçu de ce que j'ai construit."
+  },
   "showcase": {
     "sub": "Des sites qui avancent au rythme du défilement : un seul film continu, avec le contenu par-dessus. Voici Cinder, un restaurant fictif de smash burgers à Corralejo, que j'ai réalisé pour montrer le résultat : le burger se monte tout seul, couche après couche, à mesure que l'on fait défiler la page.",
     "caption": "Enregistré sur le site en ligne. C'est vous qui faites avancer le film en faisant défiler la page.",
@@ -496,9 +500,9 @@
     "lede1": "Thomas, la trentaine, ",
     "lede_accent": "développeur fullstack",
     "lede2": " installé aux Canaries, ",
-    "lede_italic": "là où l'été ne finit jamais.",
+    "lede_italic": "les îles de l'éternel printemps.",
     "lede3": "",
-    "body": "Originaire de Nantes, je vis en Espagne depuis six ans. J'ai eu plusieurs vies avant le code (la cuisine, l'aviation, la relation client, un peu partout dans le monde) avant de m'y mettre pour de bon. J'ai d'abord appris seul, puis suivi un bootcamp, et depuis je livre du concret chaque semaine. Je travaille à distance, quel que soit votre fuseau horaire.",
+    "body": "Originaire de Nantes, je vis en Espagne depuis six ans. J'ai eu plusieurs vies avant le code (la cuisine, l'aviation, la relation client, un peu partout dans le monde), puis j'ai appris seul et suivi un bootcamp. Le front-end a toujours été ma spécialité : ce qui me motive, c'est de créer ce que les gens voient et retiennent. Mais je n'ai jamais voulu m'arrêter là. J'ai aussi appris le back-end, les bases de données et les serveurs, pour pouvoir mener un produit de la première idée jusqu'à sa mise en ligne. Je travaille à distance, quel que soit votre fuseau horaire.",
     "facts": [
       {
         "k": "Origine",
@@ -522,7 +526,7 @@
       },
       {
         "k": "En dehors du travail",
-        "v": "Je ne tiens pas en place."
+        "v": "À la plage."
       }
     ],
     "trip": [
@@ -602,9 +606,9 @@
     }
   ],
   "contact": {
-    "heading1": "Dites-moi",
-    "heading_accent": "tout.",
-    "heading_italic": "Je vous écoute.",
+    "heading1": "Une idée ?",
+    "heading_accent": "Construisons-la",
+    "heading_italic": "ensemble.",
     "body": "Expliquez-moi ce que vous avez en tête. Je lis tous les messages moi-même et je réponds sous 24 heures.",
     "direct": "Ou écrivez-moi directement :",
     "call_label": "Vous préférez un appel ?",

@@ -20,6 +20,7 @@ import {
 import { HomeHero } from "@/components/pages/home/HomeHero"
 import { HomeClientMarquee } from "@/components/pages/home/HomeClientMarquee"
 import { HomeServices } from "@/components/pages/home/HomeServices"
+import { HomeWorkIntro } from "@/components/pages/home/HomeWorkIntro"
 import { HomeShowcase } from "@/components/pages/home/HomeShowcase"
 import { HomeDeviceChapter } from "@/components/pages/home/HomeDeviceChapter"
 import {
@@ -76,6 +77,7 @@ export function HomePageClient({ latestPosts }: { latestPosts: Post[] }) {
       <HomeHero />
       <HomeClientMarquee />
       <HomeServices />
+      <HomeWorkIntro />
       <HomeShowcase />
       <HomeDeviceChapter id="activation" video={ACTIVATION_VIDEO} poster={ACTIVATION_POSTER} tags={ACTIVATION_TAGS} scene="qr" device="phone" side="left" />
       <HomeDeviceChapter id="montadores" video={MONTADORES_VIDEO} poster={MONTADORES_POSTER} zoho tags={MONTADORES_TAGS} links={MONTADORES_LINKS} device="phone" side="right" />

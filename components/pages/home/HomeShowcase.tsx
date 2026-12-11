@@ -37,8 +37,9 @@ export function HomeShowcase() {
   const locale = useLocale()
   const { scrollToHash } = useScrollContext()
 
+  // no rule on top: the work sequence header (HomeWorkIntro) sits right above
   return (
-    <section id="showcase" data-chapter="cinder" className="section-rule py-[clamp(80px,12vh,160px)]">
+    <section id="showcase" data-chapter="cinder" className="pt-[clamp(48px,8vh,96px)] pb-[clamp(80px,12vh,160px)]">
       <Shell>
         <div data-showcase="row" className="grid grid-cols-[minmax(0,5fr)_minmax(0,9fr)] items-center gap-(--gutter) max-[900px]:grid-cols-1">
           <div>

@@ -34,6 +34,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   }
 
+  // Services
+  for (const locale of LOCALES) {
+    entries.push({
+      url: `${SITE_URL}/${locale}/services`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      alternates: { languages: alternates("/services") },
+    })
+  }
+
   // Case studies
   for (const locale of LOCALES) {
     for (const slug of WORK_SLUGS) {

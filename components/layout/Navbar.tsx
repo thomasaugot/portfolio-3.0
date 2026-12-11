@@ -11,7 +11,7 @@ import { ContrastToggle } from "@/components/ui/ContrastToggle"
 // import { ThemeToggle } from "@/components/ui/ThemeToggle"
 
 const NAV_ITEMS = ["services", "work", "process", "stack", "about", "blog", "contact"] as const
-const NAV_HREF: Record<string, string> = { work: "/work", blog: "/blog", home: "" }
+const NAV_HREF: Record<string, string> = { services: "/services", work: "/work", blog: "/blog", home: "" }
 
 // Home sections in page order, mapped to the nav item they belong to.
 // null = a section with no nav item (the dot is hidden while it is in view).

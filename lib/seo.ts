@@ -63,6 +63,21 @@ export const WORK_SEO: Record<Locale, { title: string; description: string }> = 
   },
 }
 
+export const SERVICES_SEO: Record<Locale, { title: string; description: string }> = {
+  en: {
+    title: "Websites, web apps and mobile apps: services",
+    description: "Websites your team edits itself, web apps, iPhone and Android apps, brand activations and scroll-driven sites. Fixed price, websites from €1,500.",
+  },
+  fr: {
+    title: "Création de sites web et d'applications : services",
+    description: "Sites que votre équipe modifie elle-même, applications web, applis iPhone et Android, activations de marque. Prix ferme, sites dès 1 500 €.",
+  },
+  es: {
+    title: "Diseño web y desarrollo de apps: servicios",
+    description: "Webs que tu equipo edita por su cuenta, aplicaciones web, apps para iPhone y Android y activaciones de marca. Precio cerrado, webs desde 1.500 €.",
+  },
+}
+
 // ─── Builders ────────────────────────────────────────────────────────────
 
 const OG_LOCALE: Record<Locale, string> = { en: "en_US", fr: "fr_FR", es: "es_ES" }

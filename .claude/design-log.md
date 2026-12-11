@@ -249,3 +249,47 @@ Do not reach for these again without a specific reason:
 - Thomas: hero "a tiny bit too cramped, too much in there"; eyebrow removed on desktop (kept under 901px).
 - Thomas: "the terminal is too tall for the content it holds". It now hugs its lines and sits centred beside the headline, no longer stretched to the column height.
 - Thomas: "we dont need the same info twice on this hero". Removed the where/local time/response strip under the hero, the terminal whoami block, and on desktop the part of the paragraph that repeated what the terminal lists (phones keep the full paragraph, they have no terminal). Each fact now appears once.
+
+## 2026-12-11 - Services page (/services), first version
+- Opens on one sentence that is the index: each service in it is a link, they light up in lime one after the other. No device or project in the hero (rule of 2026-12-06).
+- One chapter per service with real recordings. The names under the laptop switch the project shown. Plates run off the right edge (websites), then the left edge (web apps); the two phone services share a row on unequal plates; film sites get the widest screen. The first project on each screen is a dark one, the white interfaces wait for a click.
+- Ends on a brief the visitor picks together; the terminal writes the message and it leaves by WhatsApp or email.
+- Nav, phone menu and footer "Services" now lead to this page instead of the home section.
+- REJECTED: "not creative, not nice, doesnt show all my services nor all types of products i can build", "the hero brings nothing. its borring and annoying to read". Never open this page on a sentence to read.
+
+## 2026-12-11 - Services page, second version
+- Particles (WebGL) building 3D objects in the hero, then the outline of each device. Hero "much more impressive, but meh".
+- REJECTED: "the webgl particle stuff feels more gadget than actually bringing much value", the objects "are very badly drawn". No particle shapes, no drawn objects or icons standing in for a product.
+
+## 2026-12-11 - Services page, third version
+- Rule of this page: nothing is drawn, everything is real. The hero is a ring of real recordings seen from inside, the front one plays and the headline names it ("I build time clocks"). Drag, swipe, arrows; a click opens that product further down.
+- One pinned stage, one service per window of scroll. Lines with a recording are buttons (hover is enough), the rest of the products follow in one "Also" line.
+- Services without a recording show something that works: a booking form for a call with Thomas (WhatsApp), his own assistant, this site measured on the visitor's device.
+- Only the recordings the site already had: he does not want new video made for this page ("i never asked for a video"). Ends on a sentence the visitor completes (custom dropdowns).
+- REJECTED: "erase it all and restart", "you are literally showing off my portfolio, when this page is for services". No projects, recordings or screenshots on /services.
+
+## 2026-12-11 - Services page, fourth version (first screen)
+- Services only, no projects: the whole offer in one window, a board of nine. One service is open, lime, with what can be built and what you get; moving over another opens it. REJECTED: "degueulasse, wtf is this design", "it looks nothing like my design system". No new colour blocks on this site.
+
+## 2026-12-11 - Services page, fifth version
+- Built only from the home page's parts: same hero, terminal, `[ SERVICES ]` head, 12-column bordered board, tech tags. No projects.
+- The terminal types what a client would say ("we still write hours on paper") and prints the service that answers it; the visitor can type their own need. Below, all nine services with every product type. REJECTED: "redo it entirely".
+
+## 2026-12-11 - Services page, sixth version
+- No projects. One wall of nine small products that really work, one per service (edit a site, book a table, clock in, vote, turn a 3D word, ask an assistant, try a domain, fix a slow page). It opens tilted behind "If it runs on a screen, I build it." and lies flat as you scroll. Home page colours, borders and type. REJECTED: "is it an april fool???", "what website does it even belong to".
+
+## 2026-12-11 - Services page, versions seven to nine
+- 7, "I build ..." with a wheel of product types turning on scroll. REJECTED: "whats this crazy shit", "thats not my web".
+- Reusing the home hero or home sections: REJECTED, "dont reuse my hero", "we dont repeat things".
+- 8, each service name as wide as the page. REJECTED: "horrible and shouting".
+- 9, quiet index: nine small names on the left, the one being read in lime, its details on the right. REJECTED: "very plain and boring". He never asked for a quiet version: "shouting" is not a request for empty.
+- 10, the same nine names, each opening a full photograph of the trade it serves (bakery, restaurant, welder, warehouse, festival...), with its name, what you get and the product types on the picture. Photos: Unsplash, free licence, in public/assets/images/services. REJECTED: "fake images of random shit", "destroy it". No stock photos on this site.
+- 11, a transit map: nine lines, one per service, every product type is a stop; the chosen line fills with lime, what you get and the button sit under it. On phones the lines run down. REJECTED: "we dont even understand what it is". A services page must be understood at once: no concept to decode.
+- 12, plain and clear: "Everything I can build for you", the price rule and the button stay on the left; on the right each service with an icon, what it is in plain words, and what can be asked for. "A bit better", but "i hate those icons" and "a bit too meh". No icons next to service names.
+- 13, the same with an italic lime ending on every name and the others dimmed. REJECTED: "i dont like it".
+- 14, version 12 without icons: the left stays, each service is a sheet as tall as the window that slides over the one before. "It lacks visuals". He likes this layout and the sliding sheets: keep them.
+- 15, a real screen of his in his laptop/iPhone frames on each sheet. REJECTED: "most illustrations dont even reflect the service", "a bit poor visually", "again, a mockup". No device mockups on /services.
+- 16, same layout and sheets; each sheet holds a scene that shows the service at work for one burger restaurant, with his own Cinder photos (no stock): its site switching language, a table booked with the receipt printing, the delivery round on a map with a signal switch, the staff rota, a live vote where each dish takes its share of the width, the burger coming apart as you scroll, questions asked to a supplier invoice, the visitor's own business name as domain and email, the old site under the new one with a handle. Everything can be touched. REJECTED: "what a mess". Nine different mini apps, photos and buttons everywhere.
+- 17, the same sheets, each with one isometric object built in code (pages, card terminal, phone with route, towers, QR cubes, film frames, invoice, servers, plank tower), off-white with one lime part. REJECTED: "wtf is this again". Drawn objects standing for a service were already refused in version 2: never again on this page.
+
+- 18, the same sheets, each with a short cut of his own recordings, only the moment that is that service (CMS editing, the menu, the installers' app, the time clock admin, the live scoreboard, the scroll film, his assistant, a traffic panel, a rebuilt company site), edge to edge, no device frame, no names. Only his own work, never anyone else's. Generated product photos were refused before being made: "this shit has nothing to do on my web". Verdict pending.

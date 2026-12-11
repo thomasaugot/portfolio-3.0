@@ -6,6 +6,8 @@ Originally from Nantes, France, living in Spain for six years. Four years of pro
 
 ## Services
 
+Full page: https://helloimtom.dev/en/services
+
 - Web apps, end to end: custom Next.js and React applications with auth, dashboards, payments and real-time data.
 - Backend and infrastructure: Node and PostgreSQL APIs, Supabase (including self-hosted), Firebase, Docker, CI/CD.
 - Mobile apps for iOS and Android: React Native and Expo, offline mode, native modules, store releases.

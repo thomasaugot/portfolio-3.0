@@ -12,7 +12,7 @@ import { LanguageToggle } from "@/components/ui/LanguageToggle"
 import { whatsappHref } from "@/constants/contact"
 
 const MOBILE_GRID_ITEMS = ["services", "work", "process", "stack", "about", "blog"] as const
-const NAV_HREF: Record<string, string> = { work: "/work", blog: "/blog", home: "" }
+const NAV_HREF: Record<string, string> = { services: "/services", work: "/work", blog: "/blog", home: "" }
 
 export function MobileMenu() {
   const t = useTranslations()

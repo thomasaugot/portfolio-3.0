@@ -1,0 +1,290 @@
+{
+  "label": "Services",
+  "h1": "Tout ce que je crée, maintiens et répare",
+  "cta": "Parlez-m'en",
+  "services": [
+    {
+      "id": "websites",
+      "title": "Sites web",
+      "price": "À partir de 1 500 €",
+      "products": [
+        {
+          "name": "Sites vitrines",
+          "how": "Votre activité présentée clairement, avec un moyen de vous contacter sur chaque page."
+        },
+        {
+          "name": "Landing pages",
+          "how": "Une page dédiée à une offre ou à une campagne, pensée pour générer des demandes."
+        },
+        {
+          "name": "Sites multilingues",
+          "how": "Chaque langue a sa propre adresse, pour que Google affiche la bonne version."
+        },
+        {
+          "name": "SEO technique",
+          "how": "Des pages rapides, un code propre et des données structurées que Google sait lire."
+        },
+        {
+          "name": "Gestion de contenu (CMS)",
+          "how": "Vous modifiez vous-même textes, photos et prix, sans toucher au code."
+        },
+        {
+          "name": "Google Analytics et Tag Manager",
+          "how": "Vous savez d'où viennent vos visiteurs et ce qu'ils font sur le site."
+        }
+      ],
+      "line": "Un site conçu et développé pour votre activité : rapide, bien référencé sur Google, et dans toutes les langues dont vous avez besoin. Si vous voulez le mettre à jour vous-même, j'ajoute une interface simple pour ça."
+    },
+    {
+      "id": "shops",
+      "title": "Vente et réservation en ligne",
+      "products": [
+        {
+          "name": "E-commerce",
+          "how": "Catalogue, panier, paiement et emails de confirmation, sur votre propre site."
+        },
+        {
+          "name": "Systèmes de réservation",
+          "how": "Vos clients choisissent une date et un créneau selon vos disponibilités réelles."
+        },
+        {
+          "name": "Billetterie en ligne",
+          "how": "Des billets vendus en ligne, envoyés par email et scannés à l'entrée."
+        },
+        {
+          "name": "Abonnements",
+          "how": "Formules mensuelles ou annuelles, renouvelées et prélevées automatiquement."
+        },
+        {
+          "name": "Paiement Stripe",
+          "how": "Carte bancaire, Apple Pay et Google Pay, versés directement sur votre compte."
+        },
+        {
+          "name": "Suivi des commandes et réservations",
+          "how": "Toutes vos ventes et réservations réunies dans une seule liste."
+        }
+      ],
+      "line": "Vos clients achètent ou réservent sur votre site à toute heure, et paient par carte via Stripe, directement sur votre compte. Commandes et réservations arrivent au même endroit."
+    },
+    {
+      "id": "mobile",
+      "title": "Applications mobiles",
+      "products": [
+        {
+          "name": "Applications iPhone et Android",
+          "how": "Une seule application, développée une fois, qui fonctionne sur les deux."
+        },
+        {
+          "name": "Publication sur l'App Store et Google Play",
+          "how": "Je m'occupe des comptes, de la validation et des fiches de l'application."
+        },
+        {
+          "name": "Mode hors ligne",
+          "how": "L'application fonctionne sans réseau et se synchronise dès que la connexion revient."
+        },
+        {
+          "name": "Notifications push",
+          "how": "Rappels et actualités envoyés directement sur le téléphone."
+        },
+        {
+          "name": "Progressive web apps (PWA)",
+          "how": "Une application qui s'installe depuis le navigateur, sans passer par les stores."
+        },
+        {
+          "name": "Mises à jour à distance",
+          "how": "Les correctifs arrivent sur les téléphones sans attendre la validation des stores."
+        }
+      ],
+      "line": "Une application pour vos clients ou votre équipe, sur iPhone et Android, qui peut continuer à fonctionner sans réseau."
+    },
+    {
+      "id": "business",
+      "title": "Logiciels de gestion",
+      "products": [
+        {
+          "name": "Développement sur mesure",
+          "how": "Pensé pour votre façon de travailler, et pas l'inverse."
+        },
+        {
+          "name": "Back-offices",
+          "how": "Un seul endroit pour gérer vos données, vos utilisateurs et vos contenus."
+        },
+        {
+          "name": "Tableaux de bord",
+          "how": "Vos chiffres en temps réel, dans des graphiques lisibles en un coup d'œil."
+        },
+        {
+          "name": "Espaces clients",
+          "how": "Vos clients se connectent pour suivre leurs dossiers, leurs commandes ou leurs projets."
+        },
+        {
+          "name": "Rôles et droits d'accès",
+          "how": "Chacun ne voit et ne modifie que ce qui le concerne."
+        },
+        {
+          "name": "Intégrations CRM et ERP",
+          "how": "Vos outils communiquent entre eux : plus aucune double saisie."
+        }
+      ],
+      "line": "Le logiciel que votre équipe utilise tous les jours, construit autour de votre façon de travailler. Fini le papier, les fichiers Excel et les groupes WhatsApp."
+    },
+    {
+      "id": "events",
+      "title": "Événements et marques",
+      "products": [
+        {
+          "name": "Applications événementielles",
+          "how": "Programme, plans et infos pratiques dans la poche de chaque participant."
+        },
+        {
+          "name": "Inscriptions en ligne",
+          "how": "Formulaires, places limitées et emails de confirmation."
+        },
+        {
+          "name": "Votes et scores en direct",
+          "how": "Des résultats mis à jour en temps réel sur tous les écrans."
+        },
+        {
+          "name": "Expériences QR code",
+          "how": "Un QR code à scanner pour jouer, cumuler des points ou gagner un lot."
+        },
+        {
+          "name": "Jeux concours et tirages au sort",
+          "how": "Règlement clair, participations enregistrées, gagnants tirés au sort."
+        },
+        {
+          "name": "Gamification",
+          "how": "Points, défis et classements qui donnent envie de participer."
+        }
+      ],
+      "line": "Des expériences que le public vit sur son téléphone : jouer, voter, gagner. Un QR code suffit pour y accéder."
+    },
+    {
+      "id": "film",
+      "title": "3D et animations au scroll",
+      "products": [
+        {
+          "name": "Sites en 3D",
+          "how": "Votre produit en 3D, que l'on peut faire tourner et explorer."
+        },
+        {
+          "name": "Animations au scroll",
+          "how": "La page s'anime au fil du défilement, comme un court-métrage."
+        },
+        {
+          "name": "Configurateurs 3D",
+          "how": "Vos clients choisissent couleurs et options, et voient le résultat en direct."
+        },
+        {
+          "name": "Motion design",
+          "how": "Des animations qui guident le regard vers l'essentiel."
+        },
+        {
+          "name": "3D dans vos applications et outils",
+          "how": "De la 3D interactive dans votre application, votre boutique ou votre outil de vente."
+        },
+        {
+          "name": "Expériences WebGL",
+          "how": "Des visuels riches et fluides, directement dans le navigateur."
+        }
+      ],
+      "line": "Des sites, des applications et des outils qui montrent votre produit en 3D ou en mouvement, pour tout ce qu'il faut voir pour en avoir envie."
+    },
+    {
+      "id": "ai",
+      "title": "Intégration de l'IA",
+      "products": [
+        {
+          "name": "Chatbots IA",
+          "how": "Il répond à vos clients jour et nuit, à partir de vos propres informations."
+        },
+        {
+          "name": "Intégration de Gemini et Claude",
+          "how": "Des modèles d'IA connectés à votre site ou à vos outils."
+        },
+        {
+          "name": "Recherche dans vos documents (RAG)",
+          "how": "Vous posez une question, la réponse est tirée de vos propres fichiers."
+        },
+        {
+          "name": "Agents IA",
+          "how": "Des tâches réalisées étape par étape, et vous validez ce qui compte."
+        },
+        {
+          "name": "Lecture de documents",
+          "how": "Factures et formulaires lus et convertis automatiquement en données."
+        },
+        {
+          "name": "Automatisations IA",
+          "how": "Les tâches répétitives confiées à l'IA, sous le contrôle de votre équipe."
+        }
+      ],
+      "line": "L'IA intégrée à votre site ou à vos outils, là où elle vous fait vraiment gagner du temps : répondre à vos clients, chercher dans vos documents, lire vos factures."
+    },
+    {
+      "id": "hosting",
+      "title": "Serveurs et noms de domaine",
+      "products": [
+        {
+          "name": "Hébergement web",
+          "how": "Votre site sur un serveur rapide, surveillé et maintenu à jour."
+        },
+        {
+          "name": "Serveurs VPS et cloud",
+          "how": "Votre propre serveur, loué ou dans le cloud, configuré selon vos besoins et à votre nom."
+        },
+        {
+          "name": "Noms de domaine et DNS",
+          "how": "Votre nom de domaine réservé, configuré et renouvelé à temps."
+        },
+        {
+          "name": "Emails professionnels",
+          "how": "vous@votreentreprise.fr, configuré pour ne pas tomber dans les spams."
+        },
+        {
+          "name": "Certificats SSL",
+          "how": "Le cadenas dans la barre d'adresse, renouvelé automatiquement."
+        },
+        {
+          "name": "Sauvegardes et déploiements",
+          "how": "Vos données sauvegardées chaque jour, des mises en ligne sans interruption."
+        }
+      ],
+      "line": "Je mets en place l'infrastructure qui héberge votre projet et je m'assure qu'elle tourne. Le domaine, le serveur et les données restent à vous."
+    },
+    {
+      "id": "rescue",
+      "title": "Reprendre l'existant",
+      "products": [
+        {
+          "name": "Maintenance de site",
+          "how": "Mises à jour, corrections et petites évolutions, mois après mois."
+        },
+        {
+          "name": "Optimisation des performances",
+          "how": "Des pages qui se chargent vite et valident les Core Web Vitals de Google."
+        },
+        {
+          "name": "Audits SEO",
+          "how": "Ce qui vous pénalise sur Google, avec une solution pour chaque point."
+        },
+        {
+          "name": "Corrections de sécurité",
+          "how": "Failles corrigées, comptes et données protégés."
+        },
+        {
+          "name": "Correction de bugs",
+          "how": "J'identifie ce qui ne fonctionne pas et je le corrige."
+        },
+        {
+          "name": "Refonte de site",
+          "how": "Un nouveau design pour ce qui fonctionne déjà, sans repartir de zéro."
+        }
+      ],
+      "line": "Vous avez déjà un site ou une application et quelque chose ne va pas ? Je reprends le projet là où il en est."
+    }
+  ],
+  "h1a": "Tout ce que je crée,",
+  "h1b": "maintiens et répare.",
+  "intro": "Sites web, applications et logiciels de gestion. Chaque prix est fixé par écrit avant de commencer."
+}

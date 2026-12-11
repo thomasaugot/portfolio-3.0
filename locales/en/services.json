@@ -1,0 +1,128 @@
+{
+  "label": "Services",
+  "h1": "Everything I build, run and fix",
+  "cta": "Tell me about it",
+  "services": [
+    {
+      "id": "websites",
+      "title": "Websites",
+      "price": "From €1,500",
+      "products": [
+        {"name": "Company websites", "how": "Your business explained clearly, with a way to reach you on every page."},
+        {"name": "Landing pages", "how": "One page for one offer or campaign, built to turn visits into requests."},
+        {"name": "Multilingual websites", "how": "Each language at its own address, so Google shows the right one."},
+        {"name": "Technical SEO", "how": "Fast pages, clean code and structured data that Google understands."},
+        {"name": "Content management (CMS)", "how": "You edit texts, photos and prices yourself, no code involved."},
+        {"name": "Google Analytics and Tag Manager", "how": "You see where visitors come from and what they do."}
+      ],
+      "line": "A site designed and built for your business: fast, easy to find on Google, in as many languages as you need. If you want to update it yourself, I add a simple panel for that."
+    },
+    {
+      "id": "shops",
+      "title": "Shops and bookings",
+      "products": [
+        {"name": "E-commerce", "how": "Products, cart, checkout and order emails, on your own site."},
+        {"name": "Booking systems", "how": "Customers pick a date and time from your real availability."},
+        {"name": "Online ticketing", "how": "Tickets sold, emailed, and checked at the door with a QR code."},
+        {"name": "Subscriptions", "how": "Monthly or yearly plans, renewed and charged automatically."},
+        {"name": "Stripe payments", "how": "Card, Apple Pay and Google Pay, paid straight into your account."},
+        {"name": "Orders and bookings dashboard", "how": "Every sale and reservation in one list, ready to manage."}
+      ],
+      "line": "People buy, book or reserve on your site, day and night, and pay by card with Stripe, straight into your account. Orders and dates arrive in one place."
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile apps",
+      "products": [
+        {"name": "iPhone and Android apps", "how": "One app, built once, running on both."},
+        {"name": "App Store and Google Play publishing", "how": "I handle the accounts, the reviews and the store pages."},
+        {"name": "Offline mode", "how": "The app keeps working without signal and syncs when it returns."},
+        {"name": "Push notifications", "how": "Reminders and news that reach the phone directly."},
+        {"name": "Progressive web apps (PWA)", "how": "An app installed from the browser, no store needed."},
+        {"name": "Over-the-air updates", "how": "Fixes reach phones without waiting for a store review."}
+      ],
+      "line": "An app for your customers or your team, on iPhone and Android. It can keep working where there is no signal."
+    },
+    {
+      "id": "business",
+      "title": "Business tools",
+      "products": [
+        {"name": "Custom software", "how": "Built around the way you work, not the other way round."},
+        {"name": "Admin panels", "how": "One place to manage your data, users and content."},
+        {"name": "Dashboards", "how": "Your numbers, live, in charts your team reads at a glance."},
+        {"name": "Client portals", "how": "Your customers log in to see their files, orders or progress."},
+        {"name": "User roles and permissions", "how": "Each person sees and edits only what they should."},
+        {"name": "CRM and ERP integrations", "how": "Your tools talk to each other, so nobody types data twice."}
+      ],
+      "line": "The tool your team opens every day, built around how you already work. It replaces paper, Excel and WhatsApp groups."
+    },
+    {
+      "id": "events",
+      "title": "Events and brands",
+      "products": [
+        {"name": "Event apps", "how": "Programme, maps and news in every attendee's pocket."},
+        {"name": "Online registration", "how": "Sign-ups with forms, limited places and confirmation emails."},
+        {"name": "Live voting and scoreboards", "how": "Results that update on every screen as they happen."},
+        {"name": "QR code experiences", "how": "People scan a code to play, collect points or win a prize."},
+        {"name": "Contests and prize draws", "how": "Clear rules, entries collected, winners picked fairly."},
+        {"name": "Gamification", "how": "Points, challenges and rankings that keep people taking part."}
+      ],
+      "line": "Something people do together on their phone: play, vote, win. They open it from a QR code."
+    },
+    {
+      "id": "film",
+      "title": "3D and scroll-driven experiences",
+      "products": [
+        {"name": "3D websites", "how": "Your product as a real 3D object people can turn and explore."},
+        {"name": "Scroll animations", "how": "The page moves as people scroll, like a short film."},
+        {"name": "Product configurators", "how": "Customers choose colours and options and see the result live."},
+        {"name": "Motion design", "how": "Movement that guides the eye to what matters."},
+        {"name": "3D in apps and tools", "how": "Interactive 3D inside your app, your shop or your sales tool."},
+        {"name": "WebGL experiences", "how": "Rich visuals that run smoothly in the browser."}
+      ],
+      "line": "Websites, apps and tools that show your product in 3D or in motion, for things people need to see before they want them."
+    },
+    {
+      "id": "ai",
+      "title": "AI integration",
+      "products": [
+        {"name": "AI chatbots", "how": "Answers your customers day and night, from your own information."},
+        {"name": "Gemini and Claude integration", "how": "AI models plugged into your site or your tools."},
+        {"name": "Search in your documents (RAG)", "how": "Ask a question, get the answer from your own files."},
+        {"name": "AI agents", "how": "Tasks done step by step, with you approving what matters."},
+        {"name": "Document reading", "how": "Invoices and forms read and turned into data automatically."},
+        {"name": "AI automations", "how": "Repetitive work handed to AI and checked by your team."}
+      ],
+      "line": "AI built into your site or your tools, where it saves real time: answering customers, searching your documents, reading your invoices."
+    },
+    {
+      "id": "hosting",
+      "title": "Servers and domains",
+      "products": [
+        {"name": "Web hosting", "how": "Your site on a fast server, watched and kept up to date."},
+        {"name": "VPS and cloud servers", "how": "Your own server, rented or in the cloud, set up for what you need and in your name."},
+        {"name": "Domain names and DNS", "how": "Your address registered, pointed and renewed on time."},
+        {"name": "Professional email", "how": "you@yourbusiness.com, set up so mail stays out of spam."},
+        {"name": "SSL certificates", "how": "The padlock in the browser, renewed automatically."},
+        {"name": "Backups and deployments", "how": "Daily copies of your data, and updates without downtime."}
+      ],
+      "line": "I set up where everything lives and keep it running. The domain, the server and the data belong to you."
+    },
+    {
+      "id": "rescue",
+      "title": "Fix what exists",
+      "products": [
+        {"name": "Website maintenance", "how": "Updates, fixes and small changes, month after month."},
+        {"name": "Speed optimisation", "how": "Pages that load fast and pass Google's Core Web Vitals."},
+        {"name": "SEO audits", "how": "What keeps you down on Google, and the fix for each point."},
+        {"name": "Security fixes", "how": "Holes closed, accounts and data protected."},
+        {"name": "Bug fixing", "how": "What is broken gets found and repaired."},
+        {"name": "Redesigns", "how": "A new look on what already works, without starting over."}
+      ],
+      "line": "You already have a site or an app and something is wrong with it. I take the project over as it stands."
+    }
+  ],
+  "h1a": "Everything I build,",
+  "h1b": "run and fix.",
+  "intro": "Websites, apps and the tools behind them. Every price is fixed in writing before I begin."
+}

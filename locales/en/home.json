@@ -74,6 +74,10 @@
     "cms_meta": "[ CONTENT MANAGEMENT ]",
     "cms_title": "Your website, in your team's hands."
   },
+  "work_intro": {
+    "meta": "[ BUILT ]",
+    "title": "Some of what I've built."
+  },
   "showcase": {
     "sub": "Scroll-driven sites: one continuous film that plays as people scroll, with the content laid over it. This is Cinder, a concept smash-burger spot in Corralejo I built to show how it feels: the burger builds itself layer by layer as you scroll.",
     "caption": "Recorded from the live site. Your scroll is driving it.",
@@ -496,9 +500,9 @@
     "lede1": "Thomas, 30-something, ",
     "lede_accent": "fullstack developer",
     "lede2": " based in the Canary Islands, ",
-    "lede_italic": "where summer never ends.",
+    "lede_italic": "the islands of eternal spring.",
     "lede3": "",
-    "body": "Originally from Nantes, France, based in Spain for the past 6 years. A few lives before code (kitchens, aviation, customer service, all over the world) until I fell into it for good. Self-taught first, then bootcamp, now shipping real things every week. I work remotely, whatever the time zone.",
+    "body": "Originally from Nantes, France, based in Spain for the past 6 years. A few lives before code (kitchens, aviation, customer service, all over the world), then self-taught and a bootcamp. The frontend has always been my specialty: what drives me is building things people see and remember. But I never wanted to stop there. I learned the backend, the databases and the servers too, so I can take a product from the first idea to the day it goes live. I work remotely, whatever the time zone.",
     "facts": [
       {
         "k": "From",
@@ -522,7 +526,7 @@
       },
       {
         "k": "Off-hours",
-        "v": "Not built to stay put."
+        "v": "At the beach."
       }
     ],
     "trip": [
@@ -602,9 +606,9 @@
     }
   ],
   "contact": {
-    "heading1": "Tell me",
-    "heading_accent": "everything.",
-    "heading_italic": "I'm listening.",
+    "heading1": "Got an idea?",
+    "heading_accent": "Let's build it",
+    "heading_italic": "together.",
     "body": "Tell me what you have in mind. I read everything myself and reply within 24h.",
     "direct": "Or write directly:",
     "call_label": "Prefer a call?",
