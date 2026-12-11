@@ -251,6 +251,66 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     privateWork: true,
   },
 
+  "bea-miranda": {
+    brief: t(
+      "Bea Miranda is a food journalist trained at the Basque Culinary Center. Her work was spread across social networks and other people's platforms. She wanted one place of her own for her career, her magazine and her newsletter, where brands and media could write to her directly.",
+      "Bea Miranda es periodista gastronómica, formada en el Basque Culinary Center. Su trabajo estaba repartido entre redes sociales y plataformas de terceros. Quería un sitio propio para su trayectoria, su revista y su newsletter, donde marcas y medios pudieran escribirle directamente.",
+      "Bea Miranda est journaliste gastronomique, formée au Basque Culinary Center. Son travail était dispersé entre les réseaux sociaux et des plateformes tierces. Elle voulait un lieu à elle pour son parcours, sa revue et sa newsletter, où les marques et les médias puissent lui écrire directement.",
+    ),
+    built: [
+      b(
+        t("A site that reads like print", "Una web que se lee como una revista", "Un site qui se lit comme un imprimé"),
+        t(
+          "The home page is a numbered index, like the contents page of a magazine, and leads to her story, her publications and the ways to work with her. The whole site is in Spanish and English.",
+          "La portada es un índice numerado, como el sumario de una revista, y lleva a su historia, sus publicaciones y las formas de trabajar con ella. Toda la web está en español e inglés.",
+          "La page d'accueil est un index numéroté, comme le sommaire d'une revue, qui mène à son histoire, à ses publications et aux façons de travailler avec elle. Tout le site est en espagnol et en anglais.",
+        ),
+      ),
+      b(
+        t("Two ways to get in touch", "Dos maneras de estar en contacto", "Deux façons de garder le contact"),
+        t(
+          "The contact form goes straight to her inbox, and readers can join her newsletter, Cuadernos en Crudo, from any page.",
+          "El formulario de contacto llega directamente a su correo, y los lectores pueden apuntarse a su newsletter, Cuadernos en Crudo, desde cualquier página.",
+          "Le formulaire de contact arrive directement dans sa boîte mail, et les lecteurs peuvent s'abonner à sa newsletter, Cuadernos en Crudo, depuis n'importe quelle page.",
+        ),
+      ),
+      b(
+        t("Her visitor figures, without the jargon", "Sus visitas, sin tecnicismos", "Ses statistiques de visite, sans jargon"),
+        t(
+          "A private panel shows how many people visit, what they read, how they found her and where they are. She can pick any dates and download the figures as Excel or PDF, for instance to show a sponsor.",
+          "Un panel privado enseña cuánta gente entra, qué lee, cómo ha llegado y desde dónde. Puede elegir las fechas que quiera y descargar los datos en Excel o PDF, por ejemplo para enseñárselos a un patrocinador.",
+          "Un espace privé montre combien de personnes viennent, ce qu'elles lisent, comment elles sont arrivées et d'où elles viennent. Elle choisit les dates qu'elle veut et télécharge les chiffres en Excel ou en PDF, par exemple pour les montrer à un sponsor.",
+        ),
+      ),
+    ],
+    how: [
+      b(
+        t("No password and no database", "Sin contraseña y sin base de datos", "Ni mot de passe ni base de données"),
+        t(
+          "She signs in to the panel with a link sent by email. The link is signed and lasts fifteen minutes, so the server can check it without storing anything.",
+          "Entra al panel con un enlace que recibe por correo. El enlace va firmado y caduca a los quince minutos, así que el servidor puede comprobarlo sin guardar nada.",
+          "Elle se connecte au panneau avec un lien reçu par e-mail. Le lien est signé et expire au bout de quinze minutes : le serveur peut le vérifier sans rien stocker.",
+        ),
+      ),
+      b(
+        t("Figures from Google Analytics, shown simply", "Datos de Google Analytics, explicados de forma sencilla", "Les chiffres de Google Analytics, en plus simple"),
+        t(
+          "The panel reads Google Analytics from the server, so the access keys never reach the browser. Visitors are only counted once they accept cookies.",
+          "El panel consulta Google Analytics desde el servidor, así que las claves de acceso nunca llegan al navegador. Solo se cuentan las visitas de quien acepta las cookies.",
+          "Le panneau interroge Google Analytics depuis le serveur, les clés d'accès n'arrivent donc jamais dans le navigateur. Les visites ne sont comptées qu'après acceptation des cookies.",
+        ),
+      ),
+      b(
+        t("Quiet motion", "Movimiento discreto", "Un mouvement discret"),
+        t(
+          "GSAP and Lenis handle soft reveals, page transitions and smooth scrolling, and visitors who ask their device for less motion get less of it.",
+          "GSAP y Lenis se encargan de las apariciones suaves, las transiciones entre páginas y el scroll, y quien pide menos movimiento en su dispositivo lo tiene.",
+          "GSAP et Lenis gèrent les apparitions en douceur, les transitions entre les pages et le défilement, et les visiteurs qui demandent moins d'animations sur leur appareil en ont moins.",
+        ),
+      ),
+    ],
+    stack: "Next.js 16, React 19, TypeScript, Tailwind CSS 4, GSAP, Lenis, React Hook Form, Nodemailer, Google Analytics Data API, Docker",
+  },
   "dosxdosgrupoimagen-web": {
     brief: t(
       "Dos × Dos Grupo Imagen is a design studio that needed its corporate site redone, and a way for its own team to publish portfolio pieces and blog posts without asking a developer each time.",
@@ -391,9 +451,9 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       b(
         t("A customer app that shows only their plant", "Una app de cliente que solo muestra su planta", "Une application client qui n'affiche que sa centrale"),
         t(
-          "Customers get an installable PWA in Spanish or English, light or dark, with their production, battery state and savings, without knowing or caring which inverter is on the roof.",
-          "El cliente tiene una PWA instalable en español o inglés, en modo claro u oscuro, con su producción, el estado de la batería y su ahorro, sin saber ni tener que saber qué inversor hay en su tejado.",
-          "Le client dispose d'une PWA installable en espagnol ou en anglais, en mode clair ou sombre, avec sa production, l'état de sa batterie et ses économies, sans savoir ni avoir à savoir quel onduleur est sur son toit.",
+          "Customers get an installable PWA in Spanish or English, with their production, battery state and savings, without knowing or caring which inverter is on the roof.",
+          "El cliente tiene una PWA instalable en español o inglés, con su producción, el estado de la batería y su ahorro, sin saber ni tener que saber qué inversor hay en su tejado.",
+          "Le client dispose d'une PWA installable en espagnol ou en anglais, avec sa production, l'état de sa batterie et ses économies, sans savoir ni avoir à savoir quel onduleur est sur son toit.",
         ),
       ),
       b(
@@ -415,23 +475,23 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         ),
       ),
       b(
-        t("Sign-in by emailed code", "Acceso con código por correo", "Connexion par code envoyé par e-mail"),
+        t("Sign-in by emailed link", "Acceso con un enlace por correo", "Connexion par lien envoyé par e-mail"),
         t(
-          "Login is email and password, then a code sent by email, then a JWT stored in a cookie and in local storage. The client-side route guards are there for experience only: the real checks on admin and plant access happen on the server.",
-          "El acceso es correo y contraseña, luego un código enviado por correo y después un JWT guardado en cookie y en local storage. Las guardas de ruta del cliente son solo para la experiencia: las comprobaciones reales de acceso a administración y a cada planta ocurren en el servidor.",
-          "La connexion se fait par e-mail et mot de passe, puis un code envoyé par e-mail, puis un JWT stocké en cookie et en local storage. Les gardes de route côté client ne servent qu'à l'expérience : les vraies vérifications d'accès à l'administration et à chaque centrale se font côté serveur.",
+          "The customer types their email and gets a link that signs them in, so there is no password to remember. Whoever prefers one can switch it on in the settings. The client-side route guards are there for experience only: the real checks on admin and plant access happen on the server.",
+          "El cliente escribe su correo y recibe un enlace que le da acceso, así que no hay contraseña que recordar. Quien prefiera tener una puede activarla en los ajustes. Las guardas de ruta del cliente son solo para la experiencia: las comprobaciones reales de acceso a administración y a cada planta ocurren en el servidor.",
+          "Le client saisit son e-mail et reçoit un lien qui le connecte : aucun mot de passe à retenir. Ceux qui en préfèrent un peuvent l'activer dans les réglages. Les gardes de route côté client ne servent qu'à l'expérience : les vraies vérifications d'accès à l'administration et à chaque centrale se font côté serveur.",
         ),
       ),
       b(
         t("Offline-aware PWA", "PWA preparada para ir sin conexión", "PWA prête pour le hors ligne"),
         t(
-          "Redux Toolkit with persisted state, and a Workbox service worker: static assets cache first, dynamic data network first, and an offline page as fallback.",
-          "Redux Toolkit con estado persistido y un service worker de Workbox: recursos estáticos primero desde caché, datos dinámicos primero desde la red y una página sin conexión como alternativa.",
-          "Redux Toolkit avec état persisté et un service worker Workbox : ressources statiques d'abord depuis le cache, données dynamiques d'abord depuis le réseau, et une page hors ligne en secours.",
+          "React Query keeps the last readings on the device, so the app opens with data straight away. A Serwist service worker caches the app itself, never the API, and shows an offline page when there is no network.",
+          "React Query guarda las últimas lecturas en el dispositivo, así que la app se abre ya con datos. Un service worker de Serwist guarda en caché la propia app, nunca la API, y muestra una página sin conexión cuando no hay red.",
+          "React Query garde les dernières mesures sur l'appareil, si bien que l'application s'ouvre déjà avec des données. Un service worker Serwist met en cache l'application elle-même, jamais l'API, et affiche une page hors ligne quand il n'y a pas de réseau.",
         ),
       ),
     ],
-    stack: "Next.js 14, React 18, Tailwind CSS, HeroUI, Redux Toolkit, next-pwa (Workbox), Chart.js, Leaflet, i18next, WebView (iOS and Android)",
+    stack: "Next.js 16, React 19, TypeScript, Tailwind CSS, Zustand, TanStack Query, MapLibre, Recharts, GSAP, next-intl, Serwist (PWA), WebView (iOS and Android)",
   },
 
   "galaga-agency-website": {
@@ -442,49 +502,49 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ),
     built: [
       b(
-        t("Real-time 3D scenes", "Escenas 3D en tiempo real", "Des scènes 3D en temps réel"),
+        t("3D objects on every page", "Objetos 3D en cada página", "Des objets 3D sur les pages"),
         t(
-          "Dot fields, a tunnel, a particle logo and a shader menu, rendered live in the browser with Three.js and react-three-fiber.",
-          "Campos de puntos, un túnel, un logotipo de partículas y un menú con shader, dibujados en vivo en el navegador con Three.js y react-three-fiber.",
-          "Champs de points, un tunnel, un logo en particules et un menu à shader, rendus en direct dans le navigateur avec Three.js et react-three-fiber.",
+          "Each main page opens with its own 3D object, drawn live in the browser with Three.js, and the content arrives with scroll animations built in GSAP.",
+          "Cada página principal se abre con su propio objeto 3D, dibujado en vivo en el navegador con Three.js, y el contenido entra con animaciones de scroll hechas con GSAP.",
+          "Chaque page principale s'ouvre sur son propre objet 3D, dessiné en direct dans le navigateur avec Three.js, et le contenu arrive avec des animations au défilement en GSAP.",
         ),
       ),
       b(
-        t("Motion that answers the visitor", "Movimiento que responde al visitante", "Un mouvement qui répond au visiteur"),
+        t("A private statistics panel", "Un panel de estadísticas privado", "Un tableau de statistiques privé"),
         t(
-          "Scroll animations built with GSAP, and scenes that react to the mouse.",
-          "Animaciones de scroll con GSAP y escenas que reaccionan al ratón.",
-          "Animations au défilement avec GSAP et scènes qui réagissent à la souris.",
+          "Behind a login, the team sees visits, countries on a map, the most read pages, devices and social media, for any period it picks. The report downloads as PDF or CSV.",
+          "Tras un acceso privado, el equipo ve las visitas, los países en un mapa, las páginas más leídas, los dispositivos y las redes sociales, en el periodo que elija. El informe se descarga en PDF o CSV.",
+          "Derrière un accès privé, l'équipe voit les visites, les pays sur une carte, les pages les plus lues, les appareils et les réseaux sociaux, sur la période de son choix. Le rapport se télécharge en PDF ou en CSV.",
         ),
       ),
       b(
-        t("A bilingual site that measures itself", "Una web bilingüe que se mide a sí misma", "Un site bilingue qui se mesure lui-même"),
+        t("A bilingual site with its case studies", "Una web bilingüe con sus casos de éxito", "Un site bilingue avec ses études de cas"),
         t(
-          "Spanish and English with the page structure of the agency (services, about, work, contact), and Google Analytics and Tag Manager wired in to see what actually works.",
-          "Español e inglés con la estructura de la agencia (servicios, nosotros, trabajo, contacto) y Google Analytics y Tag Manager conectados para ver qué funciona de verdad.",
-          "Espagnol et anglais avec la structure de l'agence (services, à propos, travaux, contact), et Google Analytics et Tag Manager branchés pour voir ce qui marche vraiment.",
+          "Spanish and English, with the agency's services, its projects one by one and a contact page where visitors pick the service they need.",
+          "Español e inglés, con los servicios de la agencia, sus proyectos uno a uno y una página de contacto donde se elige el servicio que se necesita.",
+          "Espagnol et anglais, avec les services de l'agence, ses projets un par un et une page de contact où l'on choisit le service dont on a besoin.",
         ),
       ),
     ],
     how: [
       b(
-        t("Decoration kept apart from content", "La decoración separada del contenido", "La décoration séparée du contenu"),
+        t("The figures read by people, not analysts", "Cifras para personas, no para analistas", "Des chiffres pour tout le monde"),
         t(
-          "The WebGL scenes are their own decorative components, separate from the page content, which is plain Next.js App Router pages with next-intl for the two languages.",
-          "Las escenas WebGL son componentes decorativos propios, separados del contenido de la página, que son páginas normales del App Router de Next.js con next-intl para los dos idiomas.",
-          "Les scènes WebGL sont des composants décoratifs à part, séparés du contenu de la page, qui reste de simples pages App Router de Next.js avec next-intl pour les deux langues.",
+          "The panel asks Google Analytics for the data on the server and shows it as plain questions: where visitors come from, what they read, whether they come back.",
+          "El panel pide los datos a Google Analytics desde el servidor y los muestra como preguntas sencillas: de dónde vienen las visitas, qué leen, si vuelven.",
+          "Le tableau demande les données à Google Analytics depuis le serveur et les présente sous forme de questions simples : d'où viennent les visiteurs, ce qu'ils lisent, s'ils reviennent.",
         ),
       ),
       b(
-        t("Respect for reduced motion", "Respeto por el movimiento reducido", "Respect du mouvement réduit"),
+        t("LinkedIn without a connection", "LinkedIn sin conexión directa", "LinkedIn sans connexion directe"),
         t(
-          "The heavy shader and particle components check the reduced-motion preference before animating.",
-          "Los componentes pesados de shader y partículas comprueban la preferencia de movimiento reducido antes de animar.",
-          "Les composants lourds de shader et de particules vérifient la préférence de mouvement réduit avant d'animer.",
+          "The team uploads the statistics file LinkedIn gives them, and the panel turns it into the same charts, filtered by the same dates.",
+          "El equipo sube el archivo de estadísticas que da LinkedIn y el panel lo convierte en los mismos gráficos, filtrados por las mismas fechas.",
+          "L'équipe dépose le fichier de statistiques fourni par LinkedIn, et le tableau en fait les mêmes graphiques, filtrés sur les mêmes dates.",
         ),
       ),
     ],
-    stack: "Next.js 16, React 19, TypeScript, Tailwind CSS, Three.js, react-three-fiber, GSAP, next-intl, Google Analytics 4, Tag Manager",
+    stack: "Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, react-three-fiber, GSAP, Recharts, Google Analytics 4, Tag Manager",
   },
 
   "reloj-laboral-galaga": {
@@ -617,11 +677,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ),
     built: [
       b(
-        t("A clean, responsive site", "Una web limpia y adaptable", "Un site sobre et responsive"),
+        t("A page for each trade", "Una página por cada oficio", "Une page par métier"),
         t(
-          "A clear site that presents the business and its work and reads well on a phone.",
-          "Una web clara que presenta el negocio y su trabajo y se lee bien en el móvil.",
-          "Un site clair qui présente l'entreprise et ses réalisations et se lit bien sur téléphone.",
+          "Roof frames, carports, terraces, cladding: each service has its own page with photos of finished jobs, which open full screen and swipe on a phone.",
+          "Cubiertas, cocheras, terrazas, revestimientos: cada servicio tiene su propia página con fotos de trabajos terminados, que se abren a pantalla completa y se pasan con el dedo en el móvil.",
+          "Charpentes, carports, terrasses, bardages : chaque service a sa page avec les photos de chantiers terminés, qui s'ouvrent en plein écran et défilent au doigt sur téléphone.",
         ),
       ),
       b(
@@ -651,7 +711,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         ),
       ),
     ],
-    stack: "Next.js, TypeScript, Tailwind CSS, EmailJS, Vercel",
+    stack: "Next.js, React, Tailwind CSS, Framer Motion, EmailJS, Vercel",
   },
 
   "phoenix-on-the-beach": {
@@ -830,4 +890,22 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     stack: "Vite, React 19, TypeScript, Tailwind CSS 4, GSAP ScrollTrigger, Lenis, Gemini Omni, Vitest",
     concept: true,
   },
+}
+
+/** One project's long text in one language: what the case study page shows under the summary. */
+export interface CaseStudyText {
+  sections: { title: string; paragraph?: string; blocks?: { title: string; text: string }[] }[]
+}
+
+export function getCaseStudyText(slug: string, locale: Locale): CaseStudyText | null {
+  const study = CASE_STUDIES[slug]
+  if (!study) return null
+  const inLocale = (blocks: CaseBlock[]) => blocks.map((block) => ({ title: block.h[locale], text: block.p[locale] }))
+  return {
+    sections: [
+      { title: CASE_LABELS.brief[locale], paragraph: study.brief[locale] },
+      { title: CASE_LABELS.built[locale], blocks: inLocale(study.built) },
+      { title: CASE_LABELS.how[locale], blocks: inLocale(study.how) },
+    ],
+  }
 }

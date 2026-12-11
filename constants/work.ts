@@ -5,8 +5,8 @@
 export const WORK_SLUGS = [
   "materia-prima",
   "fronton-king",
-  // "bea-miranda", // hidden — re-enable later this year
   "binter-montajes-app",
+  "bea-miranda",
   "dosxdosgrupoimagen-web",
   "dosxdos-montadores-app",
   "energia-solar-canarias",

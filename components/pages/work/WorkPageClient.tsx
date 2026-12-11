@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl"
 import { usePageReady } from "@/hooks/usePageReady"
 import { PROJECTS } from "@/data/projects"
 import { WebMockup, MobileMockup } from "@/components/ui/ProjectMockup"
+import { VideoMockup } from "@/components/ui/VideoMockup"
 import { IconArrowOut } from "@/components/ui/Icons"
 import { ParticleHeading } from "@/components/ui/ParticleHeading"
 import { trackProjectClick } from "@/utils/gtm-events"
@@ -67,13 +68,15 @@ export function WorkPageClient() {
       <div className={`left-0 h-[calc(100svh-60px)] w-[56%] overflow-hidden bg-surface-2 max-[900px]:hidden ${parked ? "absolute bottom-0" : "fixed top-[60px]"}`}>
         <div className="absolute inset-0 pointer-events-none z-10 bg-[repeating-linear-gradient(45deg,rgba(212,255,58,0.007)_0_12px,transparent_12px_24px)]" />
 
-        {PROJECTS.map((p) => (
+        {PROJECTS.map((p, i) => (
           <div
             key={p.slug}
             aria-hidden={active.slug !== p.slug}
             className={`absolute inset-0 px-10 pt-6 pb-24 transition-[opacity,transform] duration-500 ease-out ${active.slug === p.slug ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`}
           >
-            {p.kind === "mobile" ? (
+            {p.video ? (
+              <VideoMockup project={{ ...p, video: p.video }} active={active.slug === p.slug} nearby={Math.abs(i - PROJECTS.indexOf(active)) <= 1} />
+            ) : p.kind === "mobile" ? (
               <MobileMockup mobile={p.cover} mobile2={p.cover2} priority={p.slug === PROJECTS[0].slug} />
             ) : (
               <WebMockup desktop={p.cover} mobile={p.mobileCover} sizes="56vw" priority={p.slug === PROJECTS[0].slug} />
@@ -129,7 +132,9 @@ export function WorkPageClient() {
               >
                 {/* phones and tablets: the project's own stage */}
                 <div className="relative mb-5 hidden aspect-[4/3] overflow-hidden border border-border bg-surface-2 max-[900px]:block">
-                  {p.kind === "mobile" ? (
+                  {p.video ? (
+                    <VideoMockup project={{ ...p, video: p.video }} size={p.kind === "mobile" ? "w-[30%]" : "relative w-[84%]"} />
+                  ) : p.kind === "mobile" ? (
                     <MobileMockup mobile={p.cover} size="w-[30%]" />
                   ) : (
                     <WebMockup desktop={p.cover} mobile={p.mobileCover} size="relative w-[84%]" sizes="84vw" />

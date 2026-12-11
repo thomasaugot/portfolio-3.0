@@ -4,6 +4,7 @@ import { WorkCaseStudy } from "@/components/pages/work/WorkCaseStudy"
 import { buildMetadata, type Locale } from "@/lib/seo"
 import type { Metadata } from "next"
 import { WORK_SLUGS, type WorkSlug } from "@/constants/work"
+import { getCaseStudyText } from "@/data/case-studies"
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>
@@ -42,8 +43,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function WorkPage({ params }: Props) {
-  const { slug } = await params
+  const { locale, slug } = await params
   if (!WORK_SLUGS.includes(slug as WorkSlug)) notFound()
+  const safe: Locale = (["en", "fr", "es"] as const).includes(locale as Locale) ? (locale as Locale) : "en"
 
-  return <WorkCaseStudy slug={slug} />
+  // The long text is picked here, on the server, so the browser only receives this project
+  // in this language and not every project in all three.
+  return <WorkCaseStudy slug={slug} study={getCaseStudyText(slug, safe)} />
 }

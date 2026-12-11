@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { WebMockup, MobileMockup } from "@/components/ui/ProjectMockup"
+import { VideoMockup } from "@/components/ui/VideoMockup"
 import { useMotionPreference } from "@/hooks/useMotionPreference"
 import { swapMockupScreens, initMockupFloat } from "@/utils/animations/mockup-carousel"
 import type { Project } from "@/types/project"
@@ -9,24 +10,30 @@ import type { Project } from "@/types/project"
 interface Props {
   project: Project
   index: number
+  /** describes the project on the main screenshot; the second device stays decorative */
+  alt?: string
   priority?: boolean
   className?: string
 }
 
 interface Layer { key: number; idx: number; role: "in" | "out" | "current" }
 
-function Screen({ project, idx, priority }: { project: Project; idx: number; priority?: boolean }) {
-  const { gallery } = project
+function Screen({ project, idx: slide, alt, priority }: { project: Project; idx: number; alt?: string; priority?: boolean }) {
+  const { gallery, video } = project
+  // a project with a recording opens on it; its screenshots follow
+  if (video && slide === 0) return <VideoMockup project={{ ...project, video }} priority={priority} />
+  const idx = video ? slide - 1 : slide
   const desktop = gallery.desktop[idx] ?? project.cover
   const mobile = gallery.mobile[idx] ?? project.mobileCover ?? project.cover
   const mobile2 = gallery.mobile[(idx + 1) % Math.max(gallery.mobile.length, 1)] ?? project.cover2
   if (project.kind === "mobile") {
-    return <MobileMockup mobile={mobile} mobile2={project.cover2 ? mobile2 : undefined} priority={priority} />
+    return <MobileMockup mobile={mobile} mobile2={project.cover2 ? mobile2 : undefined} alt={alt} priority={priority} />
   }
   return (
     <WebMockup
       desktop={desktop}
       mobile={project.mobileCover ? mobile : undefined}
+      alt={alt}
       priority={priority}
     />
   )
@@ -36,7 +43,7 @@ function Screen({ project, idx, priority }: { project: Project; idx: number; pri
  * Device mockup whose screenshots swap with a scan-line wipe when `index` changes.
  * Keeps at most two layers mounted (outgoing + incoming) during a transition.
  */
-export function MockupCarousel({ project, index, priority = false, className = "" }: Props) {
+export function MockupCarousel({ project, index, alt, priority = false, className = "" }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const { preference } = useMotionPreference()
   const reduced = preference === "reduced"
@@ -79,7 +86,7 @@ export function MockupCarousel({ project, index, priority = false, className = "
             data-anim={l.role === "in" ? "mockup-layer-in" : l.role === "out" ? "mockup-layer-out" : "mockup-layer"}
             className={`absolute inset-0 ${l.role === "in" ? "invisible" : ""}`}
           >
-            <Screen project={project} idx={l.idx} priority={priority && l.role !== "in"} />
+            <Screen project={project} idx={l.idx} alt={alt} priority={priority && l.role !== "in"} />
           </div>
         ))}
         {/* Scan line that leads the wipe */}

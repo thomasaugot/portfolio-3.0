@@ -13,6 +13,14 @@ export const PROJECTS: Project[] = [
     domain: "materiaprimamagazine.com",
     kind: "web",
     href: "https://materiaprimamagazine.com",
+    // Laptop: the site, then the panel (publish an article, change the season) and the site after each.
+    // Phone: a reader. Recorded on a local copy, with an invented article.
+    video: {
+      src: "/assets/videos/materia-prima-live-light.mp4",
+      poster: "/assets/videos/materia-prima-live-poster.webp",
+      mobile: { src: "/assets/videos/materia-prima-live-mobile-light.mp4", poster: "/assets/videos/materia-prima-live-mobile-poster.webp" },
+      label: "A tour of Materia Prima: the magazine, then its admin panel, where an article is published and the season colour is changed, and the magazine updated after each step. On the phone, a reader opens a section and a recipe",
+    },
     gallery: {
       desktop: [
         "/assets/images/portfolio/materia-prima/desktop/desktop-1.webp",
@@ -43,6 +51,18 @@ export const PROJECTS: Project[] = [
     href: "https://frontonking.com",
     href2: "https://app.frontonking.com",
     domain2: "app.frontonking.com",
+    // Laptop (about 50 s): the site, then the organisers' panel tab by tab.
+    // Phone (about 30 s): the public app. Recorded on a local copy with invented
+    // riders, heats and players.
+    video: {
+      src: "/assets/videos/fronton-king-live-v2.mp4",
+      poster: "/assets/videos/fronton-king-live-v2-poster.webp",
+      mobile: {
+        src: "/assets/videos/fronton-king-live-mobile.mp4",
+        poster: "/assets/videos/fronton-king-live-mobile-poster.webp",
+      },
+      label: "A tour of Frontón King: the event site, then the admin panel with the competition calendar, sea forecast, heat results, riders, venue map, sponsors, voting, fantasy game and photo approval. On the phone, the public app",
+    },
     gallery: {
       desktop: [
         "/assets/images/portfolio/fronton-king/desktop/desktop-1.webp",
@@ -64,36 +84,6 @@ export const PROJECTS: Project[] = [
       ],
     },
   },
-  /* Hidden — re-enable later this year,
-  {
-    n: "W/05",
-    slug: "bea-miranda",
-    client: "Bea Miranda",
-    tag: "Editorial Portfolio Site",
-    type: "Marketing site · Editorial",
-    year: "2026",
-    cover: "/assets/images/portfolio/bea-miranda/desktop/desktop-1.webp",
-    mobileCover: "/assets/images/portfolio/bea-miranda/mobile/mobile-1.webp",
-    domain: "beamiranda.es",
-    kind: "web",
-    href: "https://beamiranda.es",
-    gallery: {
-      desktop: [
-        "/assets/images/portfolio/bea-miranda/desktop/desktop-1.webp",
-        "/assets/images/portfolio/bea-miranda/desktop/desktop-2.webp",
-        "/assets/images/portfolio/bea-miranda/desktop/desktop-3.webp",
-        "/assets/images/portfolio/bea-miranda/desktop/desktop-4.webp",
-      ],
-      mobile: [
-        "/assets/images/portfolio/bea-miranda/mobile/mobile-1.webp",
-        "/assets/images/portfolio/bea-miranda/mobile/mobile-2.webp",
-        "/assets/images/portfolio/bea-miranda/mobile/mobile-3.webp",
-        "/assets/images/portfolio/bea-miranda/mobile/mobile-4.webp",
-        "/assets/images/portfolio/bea-miranda/mobile/mobile-5.webp",
-      ],
-    },
-  },
-  */
   {
     n: "W/02",
     slug: "halden",
@@ -107,9 +97,9 @@ export const PROJECTS: Project[] = [
     kind: "web",
     href: "https://halden-opal.vercel.app",
     video: {
-      src: "/assets/videos/halden-live-v2.mp4",
-      poster: "/assets/videos/halden-live-poster-v2.jpg",
-      mobile: { src: "/assets/videos/halden-live-mobile-v2.mp4", poster: "/assets/videos/halden-live-mobile-poster-v2.jpg" },
+      src: "/assets/videos/halden-live-light.mp4",
+      poster: "/assets/videos/halden-live-poster-v2.webp",
+      mobile: { src: "/assets/videos/halden-live-mobile-light.mp4", poster: "/assets/videos/halden-live-mobile-poster-v2.webp" },
       label: "The live Halden site being scrolled: down the cabin aisle, out through the window, alongside the jet above the clouds, back through the cabin, the route globe, the cabin log of the night, the boarding-pass booking form and the landing in Sydney",
     },
     gallery: {
@@ -136,25 +126,67 @@ export const PROJECTS: Project[] = [
     tag: "Field Operations Platform",
     type: "Full-stack · PWA",
     year: "2026",
-    cover: "/assets/images/portfolio/binter-montajes/desktop/desktop-1.webp",
-    mobileCover: "/assets/images/portfolio/binter-montajes/mobile/mobile-1.webp",
+    cover: "/assets/images/portfolio/binter-montajes/desktop/desktop-1-v2.webp",
+    mobileCover: "/assets/images/portfolio/binter-montajes/mobile/mobile-1-v2.webp",
     domain: "binter-montajes.app",
     kind: "web",
+    // The office side on the laptop, the installer's side on the phone. Recorded on invented data.
+    video: {
+      src: "/assets/videos/binter-live.mp4",
+      poster: "/assets/videos/binter-live-poster.webp",
+      mobile: { src: "/assets/videos/binter-live-mobile.mp4", poster: "/assets/videos/binter-live-mobile-poster.webp" },
+      label: "Recording of the Binter Montajes app: the office panel on a laptop and the installer clocking in on a phone",
+    },
     gallery: {
       desktop: [
-        "/assets/images/portfolio/binter-montajes/desktop/desktop-1.webp",
-        "/assets/images/portfolio/binter-montajes/desktop/desktop-2.webp",
-        "/assets/images/portfolio/binter-montajes/desktop/desktop-3.webp",
-        "/assets/images/portfolio/binter-montajes/desktop/desktop-4.webp",
-        "/assets/images/portfolio/binter-montajes/desktop/desktop-5.webp",
+        "/assets/images/portfolio/binter-montajes/desktop/desktop-1-v2.webp",
+        "/assets/images/portfolio/binter-montajes/desktop/desktop-2-v2.webp",
+        "/assets/images/portfolio/binter-montajes/desktop/desktop-3-v2.webp",
+        "/assets/images/portfolio/binter-montajes/desktop/desktop-4-v2.webp",
+        "/assets/images/portfolio/binter-montajes/desktop/desktop-5-v2.webp",
       ],
       mobile: [
-        "/assets/images/portfolio/binter-montajes/mobile/mobile-1.webp",
-        "/assets/images/portfolio/binter-montajes/mobile/mobile-2.webp",
-        "/assets/images/portfolio/binter-montajes/mobile/mobile-3.webp",
-        "/assets/images/portfolio/binter-montajes/mobile/mobile-4.webp",
-        "/assets/images/portfolio/binter-montajes/mobile/mobile-5.webp",
-        "/assets/images/portfolio/binter-montajes/mobile/mobile-6.webp",
+        "/assets/images/portfolio/binter-montajes/mobile/mobile-1-v2.webp",
+        "/assets/images/portfolio/binter-montajes/mobile/mobile-2-v2.webp",
+        "/assets/images/portfolio/binter-montajes/mobile/mobile-3-v2.webp",
+        "/assets/images/portfolio/binter-montajes/mobile/mobile-4-v2.webp",
+        "/assets/images/portfolio/binter-montajes/mobile/mobile-5-v2.webp",
+      ],
+    },
+  },
+  {
+    n: "W/05",
+    slug: "bea-miranda",
+    client: "Bea Miranda",
+    tag: "Editorial Portfolio Site",
+    type: "Marketing site · Editorial",
+    year: "2026",
+    cover: "/assets/images/portfolio/bea-miranda/desktop/desktop-1.webp",
+    mobileCover: "/assets/images/portfolio/bea-miranda/mobile/mobile-1.webp",
+    domain: "beamiranda.es",
+    kind: "web",
+    href: "https://beamiranda.es",
+    // Laptop: the site, then the private statistics panel (sign-in by emailed link, date ranges).
+    // Phone: the public site and its contact form. Recorded on a local copy, with invented figures.
+    video: {
+      src: "/assets/videos/bea-miranda-live.mp4",
+      poster: "/assets/videos/bea-miranda-live-poster.webp",
+      mobile: { src: "/assets/videos/bea-miranda-live-mobile.mp4", poster: "/assets/videos/bea-miranda-live-mobile-poster.webp" },
+      label: "A tour of Bea Miranda's site and her private statistics panel",
+    },
+    gallery: {
+      desktop: [
+        "/assets/images/portfolio/bea-miranda/desktop/desktop-1.webp",
+        "/assets/images/portfolio/bea-miranda/desktop/desktop-2.webp",
+        "/assets/images/portfolio/bea-miranda/desktop/desktop-3.webp",
+        "/assets/images/portfolio/bea-miranda/desktop/desktop-4.webp",
+      ],
+      mobile: [
+        "/assets/images/portfolio/bea-miranda/mobile/mobile-1.webp",
+        "/assets/images/portfolio/bea-miranda/mobile/mobile-2.webp",
+        "/assets/images/portfolio/bea-miranda/mobile/mobile-3.webp",
+        "/assets/images/portfolio/bea-miranda/mobile/mobile-4.webp",
+        "/assets/images/portfolio/bea-miranda/mobile/mobile-5.webp",
       ],
     },
   },
@@ -170,6 +202,14 @@ export const PROJECTS: Project[] = [
     domain: "dospordosgrupoimagen.com",
     kind: "web",
     href: "https://www.dospordosgrupoimagen.com/",
+    // Laptop: the site, then the panel (publish an article, move a project to the top) and the site after each.
+    // Phone: a visitor. Recorded on a local copy, with the studio's own published content.
+    video: {
+      src: "/assets/videos/dosxdos-web-live.mp4",
+      poster: "/assets/videos/dosxdos-web-live-poster.webp",
+      mobile: { src: "/assets/videos/dosxdos-web-live-mobile.mp4", poster: "/assets/videos/dosxdos-web-live-mobile-poster.webp" },
+      label: "A tour of the Dos × Dos site: the home page, the portfolio and a project, then the admin panel, where an article is published and a project is moved to the top, and the site updated after each step. On the phone, a visitor opens a project, an article and the contact form",
+    },
     gallery: {
       desktop: [
         "/assets/images/portfolio/dosxdos-web/desktop/desktop-1.png",
@@ -200,6 +240,12 @@ export const PROJECTS: Project[] = [
     cover2: "/assets/images/portfolio/dosxdos-montadores/mobile/mobile-2.webp",
     domain: "",
     kind: "mobile",
+    video: {
+      src: "/assets/videos/dxd-montadores.mp4",
+      poster: "/assets/videos/dxd-montadores-poster.webp",
+      label: "The Dos×Dos Montadores app on a phone: sign-in, the routes by island, the jobs on a route, the detail of a job, then the notifications",
+      galleryAfter: 9.9,
+    },
     gallery: {
       desktop: [],
       mobile: [
@@ -224,10 +270,10 @@ export const PROJECTS: Project[] = [
     kind: "web",
     href: "https://cinder-rouge.vercel.app",
     video: {
-      src: "/assets/videos/cinder-live.mp4",
+      src: "/assets/videos/cinder-live-light.mp4",
       rate: 1.75,
-      poster: "/assets/videos/cinder-live-poster.jpg",
-      mobile: { src: "/assets/videos/cinder-live-mobile.mp4", poster: "/assets/videos/cinder-live-mobile-poster.jpg" },
+      poster: "/assets/videos/cinder-live-poster.webp",
+      mobile: { src: "/assets/videos/cinder-live-mobile-light.mp4", poster: "/assets/videos/cinder-live-mobile-poster.webp" },
       label: "The live Cinder site being scrolled: the CINDER letters open into the smash on the flat-top, the burger builds itself, island producers are labelled on the layers, then the menu, ordering and opening hours slide over the film",
     },
     gallery: {
@@ -247,6 +293,17 @@ export const PROJECTS: Project[] = [
     domain: "energiasolarcanarias.com",
     kind: "web",
     href: "https://app.energiasolarcanarias.com/",
+    // Laptop: the admin panel (fleet, map, one plant, giving a customer access, alerts, users).
+    // Phone: a customer looking at their own plant. Recorded on a local copy, with invented plants and customers.
+    video: {
+      src: "/assets/videos/energia-solar-live.mp4",
+      poster: "/assets/videos/energia-solar-live-poster.webp",
+      mobile: {
+        src: "/assets/videos/energia-solar-live-mobile.mp4",
+        poster: "/assets/videos/energia-solar-live-mobile-poster.webp",
+      },
+      label: "A tour of the Energía Solar Canarias app: the admin panel with the plants on a list and a map, one plant's live energy flow, charts and equipment, a customer being given access, alerts and users. On the phone, a customer checking their own plant",
+    },
     gallery: {
       desktop: [
         "/assets/images/portfolio/energia-solar-canarias/desktop/desktop-1.webp",
@@ -276,6 +333,14 @@ export const PROJECTS: Project[] = [
     domain: "galagaagency.com",
     kind: "web",
     href: "https://galagaagency.com/",
+    // Laptop: the site, then the private statistics panel. Phone: the menu, the work and the contact form.
+    // Recorded on a local copy, with invented figures.
+    video: {
+      src: "/assets/videos/galaga-live.mp4",
+      poster: "/assets/videos/galaga-live-poster.webp",
+      mobile: { src: "/assets/videos/galaga-live-mobile.mp4", poster: "/assets/videos/galaga-live-mobile-poster.webp" },
+      label: "A tour of the Galaga Agency website and its private statistics panel, with invented figures",
+    },
     gallery: {
       desktop: [
         "/assets/images/portfolio/galaga-agency/desktop/desktop-1.png",
@@ -306,6 +371,17 @@ export const PROJECTS: Project[] = [
     mobileCover: "/assets/images/portfolio/reloj-laboral-galaga/mobile/mobile-1.png",
     domain: "reloj-laboral.app",
     kind: "web",
+    // Laptop: the admin panel (requests, live monitor, absences, vacation, telework, reports, overtime, inspector portal).
+    // Phone: an employee clocking in and asking for vacation. Recorded on a local copy, with an invented company.
+    video: {
+      src: "/assets/videos/reloj-laboral-live.mp4",
+      poster: "/assets/videos/reloj-laboral-live-poster.webp",
+      mobile: {
+        src: "/assets/videos/reloj-laboral-live-mobile.mp4",
+        poster: "/assets/videos/reloj-laboral-live-mobile-poster.webp",
+      },
+      label: "A tour of Reloj Laboral: the admin panel with vacation and telework requests being approved, who is working right now, absences, monthly reports, overtime and the labour inspector's portal. On the phone, an employee clocks in, asks for vacation and checks their week",
+    },
     gallery: {
       desktop: [
         "/assets/images/portfolio/reloj-laboral-galaga/desktop/desktop-1.png",
@@ -337,6 +413,14 @@ export const PROJECTS: Project[] = [
     domain: "areco-nextjs.galagaagency.com",
     kind: "web",
     href: "https://areco-nextjs.galagaagency.com",
+    // Laptop: the site, then the Sanity panel where the home page headline is edited and published.
+    // Phone: the public site and its contact form. Recorded on a local copy, nothing was sent or saved.
+    video: {
+      src: "/assets/videos/areco-live.mp4",
+      poster: "/assets/videos/areco-live-poster.webp",
+      mobile: { src: "/assets/videos/areco-live-mobile.mp4", poster: "/assets/videos/areco-live-mobile-poster.webp" },
+      label: "A tour of the ARECO site and the panel where its content is edited",
+    },
     gallery: {
       desktop: [
         "/assets/images/portfolio/areco/desktop/desktop-1.webp",
@@ -363,6 +447,14 @@ export const PROJECTS: Project[] = [
     domain: "cmdurand.fr",
     kind: "web",
     href: "https://www.cmdurand.fr/",
+    // Laptop and phone: the services, one service page with its photos, the gallery and the quote form.
+    // Recorded on a local copy; the form never really sends.
+    video: {
+      src: "/assets/videos/durand-live.mp4",
+      poster: "/assets/videos/durand-live-poster.webp",
+      mobile: { src: "/assets/videos/durand-live-mobile.mp4", poster: "/assets/videos/durand-live-mobile-poster.webp" },
+      label: "A tour of the Charpente Menuiserie Durand website: services, photos of finished jobs and the quote form",
+    },
     gallery: {
       desktop: [
         "/assets/images/portfolio/charpente-menuiserie-durand/desktop/desktop-1.png",
@@ -394,6 +486,12 @@ export const PROJECTS: Project[] = [
     domain: "phoenixonthebeach2026.es",
     kind: "web",
     href: "https://phoenixonthebeach2026.es",
+    video: {
+      src: "/assets/videos/pob-cms-2.mp4",
+      poster: "/assets/videos/pob-cms-2-poster.webp",
+      label: "A laptop showing the Phoenix on the Beach public leaderboard, then its admin panel where a round's results are entered and saved, then the leaderboard updated. In front, the public leaderboard on a phone",
+      galleryAfter: 13.7,
+    },
     gallery: {
       desktop: [
         "/assets/images/portfolio/phoenix-on-the-beach/desktop/desktop-1.webp",

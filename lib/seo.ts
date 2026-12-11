@@ -10,24 +10,26 @@ export const LOCALES: Locale[] = ["en", "fr", "es"]
 // ─── Per-locale SEO copy ────────────────────────────────────────────────
 // Each locale targets its primary geographic market. Equal weight all three.
 
+// The home titles carry the words a client types ("desarrollador web", "Canarias"), not the
+// stack: nobody looking for a website searches for "full-stack" or "React". Name goes last.
 export const HOME_SEO: Record<Locale, { title: string; description: string; ogTitle: string }> = {
   en: {
-    title: "Thomas Augot — Full-stack developer (React, Next.js, Node) for hire",
+    title: "Web developer in the Canary Islands | Thomas Augot",
     description:
-      "Full-stack developer for hire. I ship production-ready web and mobile apps with React, Next.js, and Node. Based in Fuerteventura, Canary Islands — working with clients across the Canary Islands, Spain, and France.",
-    ogTitle: "Thomas Augot — Full-stack developer for hire",
+      "I build websites, web apps and mobile apps for businesses in Fuerteventura, the Canary Islands and beyond. Fixed price, from €1,500. Reply within 24h.",
+    ogTitle: "Web developer in the Canary Islands | Thomas Augot",
   },
   fr: {
-    title: "Thomas Augot — Développeur full-stack freelance (React, Next.js, Node)",
+    title: "Développeur web freelance aux Canaries | Thomas Augot",
     description:
-      "Développeur full-stack freelance. Je conçois et livre des applications web et mobiles avec React, Next.js et Node. Basé aux Canaries, je travaille avec des clients à Nantes, en Pays de la Loire et partout en France.",
-    ogTitle: "Thomas Augot — Développeur full-stack freelance",
+      "Création de sites web et d'applications web et mobiles pour les entreprises, aux Canaries et en France. Prix fixe, dès 1 500 €. Réponse sous 24 h.",
+    ogTitle: "Développeur web freelance aux Canaries | Thomas Augot",
   },
   es: {
-    title: "Thomas Augot — Desarrollador full-stack freelance (React, Next.js, Node)",
+    title: "Desarrollador web en Canarias | Webs y apps | Thomas Augot",
     description:
-      "Desarrollador full-stack freelance. Construyo aplicaciones web y móviles con React, Next.js y Node. Con base en Fuerteventura, trabajo con clientes en Canarias y toda España.",
-    ogTitle: "Thomas Augot — Desarrollador full-stack freelance",
+      "Diseño y desarrollo páginas web, aplicaciones web y apps móviles para empresas en Fuerteventura y toda Canarias. Precio cerrado, desde 1.500 €.",
+    ogTitle: "Desarrollador web en Canarias | Thomas Augot",
   },
 }
 
@@ -48,15 +50,15 @@ export const BLOG_SEO: Record<Locale, { title: string; description: string }> = 
 
 export const WORK_SEO: Record<Locale, { title: string; description: string }> = {
   en: {
-    title: "Work — Selected projects",
+    title: "Websites and apps for businesses: my projects",
     description: "Selected full-stack projects — production web apps, mobile apps, dashboards, and corporate sites shipped end-to-end.",
   },
   fr: {
-    title: "Projets — Sélection",
+    title: "Sites web et applications : mes projets",
     description: "Sélection de projets full-stack — applications web et mobiles en production, dashboards et sites corporate livrés de bout en bout.",
   },
   es: {
-    title: "Proyectos — Selección",
+    title: "Páginas web y apps a medida: mis proyectos",
     description: "Selección de proyectos full-stack — aplicaciones web y móviles en producción, dashboards y sitios corporativos entregados de extremo a extremo.",
   },
 }

@@ -9,6 +9,7 @@ import { VideoMockup } from "@/components/ui/VideoMockup"
 import { ParticleHeading } from "@/components/ui/ParticleHeading"
 import { TransitionLink } from "@/components/ui/TransitionLink"
 import { TechTag } from "@/components/ui/TechTag"
+import type { CaseStudyText } from "@/data/case-studies"
 
 interface WorkItem {
   n: string
@@ -24,7 +25,7 @@ interface WorkItem {
 
 const AUTO_MS = 3200
 
-function NavDots({ images, imgIdx, setImgIdx, paused, cycle, onPause, onResume }: { images: string[]; imgIdx: number; setImgIdx: (i: number) => void; paused: boolean; cycle: number; onPause: () => void; onResume: () => void }) {
+function NavDots({ images, imgIdx, setImgIdx, paused, cycle, slideMs, onPause, onResume }: { images: string[]; imgIdx: number; setImgIdx: (i: number) => void; paused: boolean; cycle: number; slideMs: number; onPause: () => void; onResume: () => void }) {
   const goPrev = () => setImgIdx((imgIdx - 1 + images.length) % images.length)
   const goNext = () => setImgIdx((imgIdx + 1) % images.length)
   return (
@@ -41,6 +42,7 @@ function NavDots({ images, imgIdx, setImgIdx, paused, cycle, onPause, onResume }
               <span
                 key={cycle}
                 aria-hidden="true"
+                style={{ animationDuration: `${slideMs}ms` }}
                 className={`absolute inset-0 origin-left bg-primary animate-[carousel-fill_3.2s_linear_forwards] ${paused ? "[animation-play-state:paused]" : ""}`}
               />
             )}
@@ -54,7 +56,7 @@ function NavDots({ images, imgIdx, setImgIdx, paused, cycle, onPause, onResume }
   )
 }
 
-export function WorkCaseStudy({ slug }: { slug: string }) {
+export function WorkCaseStudy({ slug, study }: { slug: string; study: CaseStudyText | null }) {
   usePageReady()
   const t = useTranslations("home")
   const locale = useLocale()
@@ -66,15 +68,21 @@ export function WorkCaseStudy({ slug }: { slug: string }) {
   const [imgIdx, setImgIdxState] = useState(0)
   const [paused, setPaused] = useState(false)
   const [cycle, setCycle] = useState(0) // bumps on every change so the progress fill restarts
-  const total = (project?.kind === "mobile" ? gallery.mobile : gallery.desktop).length
   const setImgIdx = useCallback((i: number) => { setImgIdxState(i); setCycle((c) => c + 1) }, [])
+  const screens = project?.kind === "mobile" ? gallery.mobile : gallery.desktop
+  // a recording followed by the gallery is the first slide, and stays until it has played through
+  const galleryAfter = project?.video?.galleryAfter
+  const images = project?.video && galleryAfter ? [project.video.poster, ...screens] : screens
+  const loopOnly = !!project?.video && !galleryAfter
+  const total = images.length
+  const slideMs = galleryAfter && imgIdx === 0 ? galleryAfter * 1000 : AUTO_MS
 
   // Auto-advance, paused only while the pointer rests on the dot controls.
   useEffect(() => {
-    if (paused || total < 2) return
-    const id = window.setTimeout(() => setImgIdx((imgIdx + 1) % total), AUTO_MS)
+    if (paused || loopOnly || total < 2) return
+    const id = window.setTimeout(() => setImgIdx((imgIdx + 1) % total), slideMs)
     return () => window.clearTimeout(id)
-  }, [imgIdx, paused, total, cycle, setImgIdx])
+  }, [imgIdx, paused, loopOnly, total, slideMs, cycle, setImgIdx])
 
   // the stage stays in the window while the text scrolls, then leaves with it
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -99,9 +107,10 @@ export function WorkCaseStudy({ slug }: { slug: string }) {
   const prev = PROJECTS[projectIdx - 1]
   const next = PROJECTS[projectIdx + 1]
 
-  const images = project.kind === "mobile" ? gallery.mobile : gallery.desktop
-  // a video project shows one loop, so there is nothing to page through
-  const canNav = !project.video && images.length > 1
+  // a recording on its own is one loop: there is nothing to page through
+  const canNav = !loopOnly && images.length > 1
+  // what the screenshots show, for screen readers and image search
+  const imageAlt = `${item.client}: ${item.tag}`
 
   return (
     <>
@@ -113,15 +122,15 @@ export function WorkCaseStudy({ slug }: { slug: string }) {
         <div className="relative w-full h-full bg-surface-2 px-10 pt-6 pb-20">
           <div className="absolute inset-0 pointer-events-none z-10 bg-[repeating-linear-gradient(45deg,rgba(212,255,58,0.007)_0_12px,transparent_12px_24px)]" />
 
-          {project.video ? (
+          {project.video && loopOnly ? (
             <VideoMockup project={{ ...project, video: project.video }} priority />
           ) : (
-            <MockupCarousel project={project} index={imgIdx} priority />
+            <MockupCarousel project={project} index={imgIdx} alt={imageAlt} priority />
           )}
 
           {canNav && (
             <div className="absolute bottom-0 left-0 right-0 z-30 flex items-center justify-center pb-6">
-              <NavDots images={images} imgIdx={imgIdx} setImgIdx={setImgIdx} paused={paused} cycle={cycle} onPause={() => setPaused(true)} onResume={() => setPaused(false)} />
+              <NavDots images={images} imgIdx={imgIdx} setImgIdx={setImgIdx} paused={paused} cycle={cycle} slideMs={slideMs} onPause={() => setPaused(true)} onResume={() => setPaused(false)} />
             </div>
           )}
         </div>
@@ -191,19 +200,41 @@ export function WorkCaseStudy({ slug }: { slug: string }) {
           <div className="hidden max-[900px]:block relative bg-surface-2">
             <div className="absolute inset-0 pointer-events-none bg-[repeating-linear-gradient(45deg,rgba(212,255,58,0.007)_0_12px,transparent_12px_24px)]" />
             <div className={project.kind === "mobile" ? "relative aspect-3/4" : "relative aspect-4/3"}>
-              {project.video ? (
+              {project.video && loopOnly ? (
                 <VideoMockup project={{ ...project, video: project.video }} />
               ) : (
-                <MockupCarousel project={project} index={imgIdx} />
+                <MockupCarousel project={project} index={imgIdx} alt={imageAlt} />
               )}
             </div>
 
             {canNav && (
               <div className="relative z-20 flex justify-center pb-4">
-                <NavDots images={images} imgIdx={imgIdx} setImgIdx={setImgIdx} paused={paused} cycle={cycle} onPause={() => setPaused(true)} onResume={() => setPaused(false)} />
+                <NavDots images={images} imgIdx={imgIdx} setImgIdx={setImgIdx} paused={paused} cycle={cycle} slideMs={slideMs} onPause={() => setPaused(true)} onResume={() => setPaused(false)} />
               </div>
             )}
           </div>
+
+          {/* The long text: the brief, what was built, how it is built */}
+          {study?.sections.map((section) => (
+            <section key={section.title}>
+              <h2 className="font-display text-[clamp(22px,2vw,30px)] font-semibold tracking-[-0.03em] leading-[1.1] text-text mb-4">
+                {section.title}
+              </h2>
+              {section.paragraph && (
+                <p className="text-body text-text-muted leading-[1.75]">{section.paragraph}</p>
+              )}
+              {section.blocks && (
+                <div className="flex flex-col gap-6">
+                  {section.blocks.map((block) => (
+                    <div key={block.title}>
+                      <h3 className="text-body font-semibold text-text leading-[1.4] mb-1">{block.title}</h3>
+                      <p className="text-body text-text-muted leading-[1.75]">{block.text}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          ))}
 
         </div>
       </div>
